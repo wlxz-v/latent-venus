@@ -10,14 +10,14 @@
 
 ## Latest Release: `B_RC27` — Universal Multi-Language OSD Menu
 
-> **What changed in `B_RC27`**: Removed `3K 16:9 120p` (`S15` / `0x010F`) due to an **intermittent recording freeze** on real camera (`S9MOD.PKG` canonically repacked `49,136 → 46,056 B`, **`14 → 13`** profiles). Superseded `B_RC26` remains in Git history.
+> **What changed in `B_RC27`**: Fixed power-switch warm-reboot OSD failure (`S9AUTO.BIN` `1,148 → 1,492 B`, `ref_tsk` liveness check + stale P06 hook scrub + fresh MPL allocation, 2026-12-22), and removed `3K 16:9 120p` (`S15` / `0x010F`) due to an **intermittent recording freeze** on real camera (`S9MOD.PKG` canonically repacked `49,136 → 46,056 B`, **`14 → 13`** profiles). Superseded `B_RC26` remains in Git history.
 
 Pick **one** language archive and copy its 4 files (`S9AUTO.BIN`, `S9CORE.BIN`, `S9MOD.PKG`, `S9MOD.CFG`) to the SD card root:
 
 | Language Pack | Archive | `S9CORE.BIN` | Zip SHA-256 |
 | --- | --- | ---: | --- |
-| **English UI** | [`03_osd_firmware_pack/S9_0210_B_RC27_EN.zip`](03_osd_firmware_pack/S9_0210_B_RC27_EN.zip) (`37,267 B`) | `53,124 B` (`124 B` soft / `12,412 B` hard free) | `070847730c4be69f1c32bc93bee02a5b087c5298001af09a6c6ef7b4215d81c8` |
-| **Chinese UI** | [`03_osd_firmware_pack/S9_0210_B_RC27.zip`](03_osd_firmware_pack/S9_0210_B_RC27.zip) (`37,145 B`) | `53,148 B` (`100 B` soft / `12,388 B` hard free) | `33fc08bbfc995a384db5db6607de75c630d839ff1c79be1244550aef6d443794` |
+| **English UI** | [`03_osd_firmware_pack/S9_0210_B_RC27_EN.zip`](03_osd_firmware_pack/S9_0210_B_RC27_EN.zip) (`36,792 B`) | `53,124 B` (`124 B` soft / `12,412 B` hard free) | `75727170996543468e4d58b765e39955f3be7c287cbf414552735957b2a111ca` |
+| **Chinese UI** | [`03_osd_firmware_pack/S9_0210_B_RC27.zip`](03_osd_firmware_pack/S9_0210_B_RC27.zip) (`36,683 B`) | `53,148 B` (`100 B` soft / `12,388 B` hard free) | `278debbe4ede185c18369029445387c2d0b37a6cdb0689f2c277e4617e1a6586` |
 
 - **Full notes**: [`03_osd_firmware_pack/RELEASE_NOTES_B_RC27_EN.md`](03_osd_firmware_pack/RELEASE_NOTES_B_RC27_EN.md)
 - **Status**: **Offline verified (Unicorn A64 emulation + static checks PASS); on-camera verification pending**
@@ -26,6 +26,7 @@ Pick **one** language archive and copy its 4 files (`S9AUTO.BIN`, `S9CORE.BIN`, 
 
 | What's in `B_RC27` | Details |
 | --- | --- |
+| **Warm-Reboot OSD Fix** | Updated `S9AUTO.BIN` (`1,492 B`): `ref_tsk` liveness check + stale P06 hook scrub + fresh MPL pool allocation (prevents `ST_M3_FB_POOL=0x53396F17`) |
 | **Removed Unstable Mode** | Dropped `3K 16:9 120p` (`S15` / `0x010F`, intermittent recording freeze); `S9MOD.PKG` = `46,056 B` (`13` profiles) |
 | **Option B Footer `W/P/S` Capsule** | Color-coded wake/plane/recovery indicator (`x=578..814, y=591..622`); auto-hidden in hex mode |
 | **Compact Status Default** | `READY` / `ERROR` (EN) or `状态正常` / `状态异常` (CN), true red `#D81E28` on error; toggleable to hex |

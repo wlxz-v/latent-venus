@@ -45,10 +45,12 @@ latent-venus/                              [根目录：总项目]
 ├── 03_osd_firmware_pack/                  [③ 通用多语言 OSD 扩展菜单固件包（英文 / 中文可选）]
 │   ├── README.md                          中英双语索引、语言包选择、SHA-256 记录与手动部署步骤
 │   ├── RELEASE_NOTES_B_RC27_EN.md         B_RC27 英文详细发布说明
-│   ├── S9_0210_B_RC27_EN.zip              B_RC27 英文界面包 37,267 B（纯 ASCII，离线已验证）
+│   ├── S9_0210_B_RC27_EN.zip              B_RC27 英文界面包 36,792 B（纯 ASCII，含热重启修复，离线已验证）
 │   ├── S9_0210_B_RC27_EN.json             B_RC27 英文版 SHA-256 清单
-│   ├── S9_0210_B_RC27.zip                 B_RC27 中文界面包 37,145 B（离线已验证）
+│   ├── S9_0210_B_RC27.zip                 B_RC27 中文界面包 36,683 B（含热重启修复，离线已验证）
 │   ├── S9_0210_B_RC27.json                B_RC27 中文版 SHA-256 清单
+│   ├── src/                               S9AUTO.BIN 热重启修复源码与重打包脚本
+│   ├── tests/                             ARM64 全链冷启/热重启仿真测试（9/9 PASS）
 │   ├── previews/                          宣传海报与 Unicorn A64 实跑截图（中/英）
 │   └── S9MOD_OSD_最新固件包.zip           历史原档 135,748 B（2026-12-16 中文版基线，保留未改动）
 └── 04_osd_developer_docs/                 [④ OSD 开发者文档（2026-12-16 基线镜像：4 份双语核心 + 8 份关联手册）]
@@ -68,12 +70,13 @@ latent-venus/                              [根目录：总项目]
    - [sd_playback_fix](02_sd_autostart_packs/sd_playback_fix/README.md)：`S9AUTO.BIN`（1,896 B）单文件包，修复 V60 UHS-II / 闪迪 180M 等高速卡拍完回放黑屏卡顿 3~4 秒与冷启首次回放慢（**2026-12-20 DC-S9 2.1 真机已验证**）。
 3. **通用多语言 OSD 扩展菜单固件包（[03_osd_firmware_pack/README.md](03_osd_firmware_pack/README.md)）**
    当前主推 **`B_RC27`** 通用扩展 OSD 菜单（较 RC26 **移除实测存在偶发性录制卡死的 `3K 16:9 120p` / `0x010F`**）——同一套核心能力与 `S9MOD.PKG` / `S9AUTO.BIN` / `S9MOD.CFG`，**只需按需选择对应语言包解压至 SD 卡根目录**（不写机身 Flash，不同语言包与独立自启包切勿混用）：
-   - **英文界面包（English UI）**：[S9_0210_B_RC27_EN.zip](03_osd_firmware_pack/S9_0210_B_RC27_EN.zip)（`37,267 B`，`S9CORE.BIN` `53,124 B`，软余量 `124 B` / 硬余量 `12,412 B`，纯 ASCII 字符串池编译，SHA-256 `07084773…15d81c8`）
-   - **中文界面包（Chinese UI）**：[S9_0210_B_RC27.zip](03_osd_firmware_pack/S9_0210_B_RC27.zip)（`37,145 B`，`S9CORE.BIN` `53,148 B`，软余量 `100 B` / 硬余量 `12,388 B`，SHA-256 `33fc08bb…d443794`）
+   - **英文界面包（English UI）**：[S9_0210_B_RC27_EN.zip](03_osd_firmware_pack/S9_0210_B_RC27_EN.zip)（`36,792 B`，`S9CORE.BIN` `53,124 B`，软余量 `124 B` / 硬余量 `12,412 B`，纯 ASCII 字符串池编译，SHA-256 `75727170…2a111ca`）
+   - **中文界面包（Chinese UI）**：[S9_0210_B_RC27.zip](03_osd_firmware_pack/S9_0210_B_RC27.zip)（`36,683 B`，`S9CORE.BIN` `53,148 B`，软余量 `100 B` / 硬余量 `12,388 B`，SHA-256 `278debbe…e1a6586`）
    - **历史基线原档（2026-12-16 中文版）**：[S9MOD_OSD_最新固件包.zip](03_osd_firmware_pack/S9MOD_OSD_最新固件包.zip)（`135,748 B`，`S9MOD.TXT` 双配置 A/B，保留未改动；据 [102 SOP](04_osd_developer_docs/102_OSD功能开发模块验证SOP.md) 第 11 节，2026-12-16 已由机主确认完成真机验证，现场 JSON 证据待上游补录）。
 
 ### 当前通用 OSD（`B_RC27`）功能简介
 
+- **热重启修复（2026-12-22）**：修复仅拨电源开关热重启（不拔电池）后 OSD 无法呼出的问题——新版 `S9AUTO.BIN`（`1,492 B`）通过 `ref_tsk(0x10F959E80)` 校验 worker 存活，热重启时自动清理旧 P06 钩子并重新 `cre_mpl`/`get_mpl` 保留池，避免 2.5 MB FB 分配触发 `ST_M3_FB_POOL (0x53396F17)`。
 - **RC27 变更**：因真机实测存在**偶发性录制卡死**，已从 `S9MOD.PKG`、`CARRIER_MAP` 与双语菜单中彻底移除 `3K 16:9 120p`（`S15` / `0x010F`），总档位 `14 → 13`（`S9MOD.PKG` `49,136 → 46,056 B`）。
 - **四栏多语言多级菜单**：视频模式 / 画质解锁 / 扩展设置 / 系统管理（`VIDEO` / `QUALITY` / `SETUP` / `SYSTEM`），底部说明栏与状态栏随所选语言包完整本地化。
 - **方案 B 底栏 `W/P/S` 彩色诊断胶囊**：替换 RC24 不可见的 `1×1` 像素点（`y=631` 净空），页脚 `x=578..814` 直观显示唤醒门 / 图层态 / 恢复动作；十六进制模式下自动隐藏防重叠。
@@ -136,6 +139,7 @@ python -X utf8 "./01_state8_base/tools/selftest_base.py"
 python -X utf8 "./02_sd_autostart_packs/prores_alli/src/build_pack.py"
 python -X utf8 "./02_sd_autostart_packs/prores_alli/tests/test_prores_alli_pack.py"
 python -X utf8 "./02_sd_autostart_packs/sd_playback_fix/tests/test_sd_playback_fix_pack.py"
+python -X utf8 "./03_osd_firmware_pack/tests/test_osd_s9auto_warmboot.py"
 ```
 
 #### 3. 部署通用多语言 OSD 固件包（`B_RC27`，手动）
@@ -211,10 +215,12 @@ latent-venus/                              [Repository root]
 ├── 03_osd_firmware_pack/                  [3. Universal multi-language OSD extended-menu firmware pack (EN / CN)]
 │   ├── README.md                          Bilingual index, language-pack selector, SHA-256 & deployment steps
 │   ├── RELEASE_NOTES_B_RC27_EN.md         Detailed English release notes for B_RC27
-│   ├── S9_0210_B_RC27_EN.zip              B_RC27 English UI pack, 37,267 B (pure ASCII, offline verified)
+│   ├── S9_0210_B_RC27_EN.zip              B_RC27 English UI pack, 36,792 B (pure ASCII, warm-reboot fix, offline verified)
 │   ├── S9_0210_B_RC27_EN.json             SHA-256 manifest (EN)
-│   ├── S9_0210_B_RC27.zip                 B_RC27 Chinese UI pack, 37,145 B (offline verified)
+│   ├── S9_0210_B_RC27.zip                 B_RC27 Chinese UI pack, 36,683 B (warm-reboot fix, offline verified)
 │   ├── S9_0210_B_RC27.json                SHA-256 manifest (CN)
+│   ├── src/                               S9AUTO.BIN warm-reboot fix source & repacker
+│   ├── tests/                             Full-chain ARM64 cold/warm-reboot tests (9/9 PASS)
 │   ├── previews/                          Promo posters & real Unicorn A64 screenshots (EN / CN)
 │   └── S9MOD_OSD_最新固件包.zip           Legacy 2026-12-16 Chinese baseline archive (135,748 B, unchanged)
 └── 04_osd_developer_docs/                 [4. OSD developer docs (2026-12-16 baseline mirror: 4 bilingual core + 8 manuals)]
@@ -231,12 +237,13 @@ latent-venus/                              [Repository root]
    - [prores_alli](02_sd_autostart_packs/prores_alli/README.md): two-file pack (`S9AUTO.BIN` 1,520 B + `S9PRMR.DAT` 2,928 B) unlocking ProRes and 43 All-Intra video modes.
    - [sd_playback_fix](02_sd_autostart_packs/sd_playback_fix/README.md): single-file pack (`S9AUTO.BIN` 1,896 B) eliminating the 3–4 s black-screen playback stall on V60 UHS-II / SanDisk 180M UHS-I cards (**real-device verified on DC-S9 FW 2.1 on 2026-12-20**).
 3. **Universal multi-language OSD extended-menu firmware pack ([03_osd_firmware_pack/README.md](03_osd_firmware_pack/README.md))** — **`B_RC27`** (**removed `3K 16:9 120p` / `0x010F` due to intermittent recording freeze**) ships the same extended OSD engine and `S9MOD.PKG` / `S9AUTO.BIN` / `S9MOD.CFG` payloads across languages; **pick your preferred language archive and copy its 4 files to the SD card root** (zero Flash writes; never mix language packs or standalone packs):
-   - **English UI**: [S9_0210_B_RC27_EN.zip](03_osd_firmware_pack/S9_0210_B_RC27_EN.zip) (`37,267 B`, `S9CORE.BIN` `53,124 B`, `124 B` soft / `12,412 B` hard headroom, pure-ASCII string pool, SHA-256 `07084773…15d81c8`).
-   - **Chinese UI**: [S9_0210_B_RC27.zip](03_osd_firmware_pack/S9_0210_B_RC27.zip) (`37,145 B`, `S9CORE.BIN` `53,148 B`, `100 B` soft / `12,388 B` hard headroom, SHA-256 `33fc08bb…d443794`).
+   - **English UI**: [S9_0210_B_RC27_EN.zip](03_osd_firmware_pack/S9_0210_B_RC27_EN.zip) (`36,792 B`, `S9CORE.BIN` `53,124 B`, `124 B` soft / `12,412 B` hard headroom, pure-ASCII string pool, SHA-256 `75727170…2a111ca`).
+   - **Chinese UI**: [S9_0210_B_RC27.zip](03_osd_firmware_pack/S9_0210_B_RC27.zip) (`36,683 B`, `S9CORE.BIN` `53,148 B`, `100 B` soft / `12,388 B` hard headroom, SHA-256 `278debbe…e1a6586`).
    - **Legacy baseline (2026-12-16, Chinese-only)**: [S9MOD_OSD_最新固件包.zip](03_osd_firmware_pack/S9MOD_OSD_最新固件包.zip) (`135,748 B`, `S9MOD.TXT`, Config A/B, preserved unmodified; owner-confirmed on-camera 2026-12-16 per section 11 of [102 SOP](04_osd_developer_docs/102_OSD_Dev_SOP_EN.md), field JSON evidence pending upstream).
 
 ### Current Universal OSD (`B_RC27`) Highlights
 
+- **Warm-reboot fix (2026-12-22)**: fixed OSD failing to open after a power-switch OFF→ON warm reboot (without battery pull) — updated `S9AUTO.BIN` (`1,492 B`) validates live worker ownership via `ref_tsk(0x10F959E80)`, scrubs stale P06 hooks, and reallocates a fresh MPL pool via `cre_mpl`/`get_mpl` so the 2.5 MB FB never overlaps `pool_base` (`ST_M3_FB_POOL = 0x53396F17`).
 - **RC27 fix**: removed `3K 16:9 120p` (`S15` / `0x010F`) due to an **intermittent recording freeze** on real camera — `S9MOD.PKG` repacked canonically (`49,136 → 46,056 B`, `14 → 13` profiles), `CARRIER_MAP` & UI catalogs updated.
 - **Four-tab multi-language menu**: Video Mode / Quality Unlocks / Extended Setup / System & Reset (`VIDEO` / `QUALITY` / `SETUP` / `SYSTEM`), fully localized per selected language pack.
 - **Option B footer `W/P/S` diagnostic capsule**: replaces RC24's invisible `1×1` dots at `y=631` with a color-coded capsule (`x=578..814, y=591..622`); auto-hidden in hex mode.
@@ -282,6 +289,7 @@ python -X utf8 "./01_state8_base/tools/selftest_base.py"
 python -X utf8 "./02_sd_autostart_packs/prores_alli/src/build_pack.py"
 python -X utf8 "./02_sd_autostart_packs/prores_alli/tests/test_prores_alli_pack.py"
 python -X utf8 "./02_sd_autostart_packs/sd_playback_fix/tests/test_sd_playback_fix_pack.py"
+python -X utf8 "./03_osd_firmware_pack/tests/test_osd_s9auto_warmboot.py"
 ```
 
 #### 3. Deploy the universal multi-language OSD pack (`B_RC27`, manual)

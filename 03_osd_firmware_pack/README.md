@@ -10,12 +10,14 @@
 
 | 语言 / 版本 | 压缩包 | 大小 | `S9CORE.BIN` | 状态 |
 | --- | --- | ---: | ---: | --- |
-| **English UI（纯英文）** | [S9_0210_B_RC27_EN.zip](S9_0210_B_RC27_EN.zip) | `37,267 B` | `53,124 B`（软余量 `124 B`） | 离线已验证；待真机实测 |
-| **中文界面（简体中文）** | [S9_0210_B_RC27.zip](S9_0210_B_RC27.zip) | `37,145 B` | `53,148 B`（软余量 `100 B`） | 离线已验证；待真机实测 |
+| **English UI（纯英文）** | [S9_0210_B_RC27_EN.zip](S9_0210_B_RC27_EN.zip) | `36,792 B` | `53,124 B`（软余量 `124 B`） | 离线已验证；热重启 `S9AUTO.BIN` 已真机验证 |
+| **中文界面（简体中文）** | [S9_0210_B_RC27.zip](S9_0210_B_RC27.zip) | `36,683 B` | `53,148 B`（软余量 `100 B`） | 离线已验证；热重启 `S9AUTO.BIN` 已真机验证 |
 | **历史基线（2026-12-16 中文版）** | [S9MOD_OSD_最新固件包.zip](S9MOD_OSD_最新固件包.zip) | `135,748 B` | `43,588 B` | 原档保留；2026-12-16 机主确认真机通过 |
 
-### 最新版本：`B_RC27` 通用多语言扩展菜单（2026-12-21）
+### 最新版本：`B_RC27` 通用多语言扩展菜单（2026-12-22 热重启修复）
 
+> **热重启修复（2026-12-22，`S9AUTO.BIN` `1,148 B → 1,492 B`）**：修复 DC-S9 **只拨电源开关热重启（不拔电池）后 OSD 无法呼出**的问题。根因为热重启保留主 DRAM（`0x11E5AA840 = 'S9LP'` 与旧 P06 钩子仍在）但 T-Kernel 内存池与任务表重置；旧版 `S9AUTO.BIN` 跳过 `cre_mpl`/`get_mpl` 直接复用旧 `pool_base`，导致 `S9CORE` 分配 2.5 MB OSD 帧缓冲时与 `pool_base` 重叠（`ST_M3_FB_POOL = 0x53396F17`）并自卸 P06 按键钩子。新版 `S9AUTO.BIN`（源码 [src/s9auto_osd_loader.py](src/s9auto_osd_loader.py) / 构建 [src/build_osd_packs.py](src/build_osd_packs.py) / 测试 [tests/test_osd_s9auto_warmboot.py](tests/test_osd_s9auto_warmboot.py)）通过 `CB` + `M3+0x408` + `ref_tsk(0x10F959E80)` 校验 worker 存活：同次启动重入零覆写幂等返回；热重启失效时先清理指向旧池的 P06 双钩子（`0x11C9E6D90` / `0x11C973550`），再向新 T-Kernel 重新 `cre_mpl`/`get_mpl` 并清零 `CB` 头后加载 `S9CORE.BIN`。仅更新 `S9AUTO.BIN`，`S9CORE.BIN` / `S9MOD.PKG` / `S9MOD.CFG` 逐字节不变。
+>
 > **RC27 变更**：因真机实测存在**偶发性录制卡死**，彻底移除 **`3K 16:9 120p`（`S15 3K169 120P`，`0x010F`）**——经 `kit.s9mod.pkg.without_profiles(["S15_3k169_120p"])` 重打包 `S9MOD.PKG`（`49,136 → 46,056 B`，`14 → 13` 档），同步更新 `CARRIER_MAP` 与中英文 UI 配置（系统页显示 `13`）。旧 `RC26` 包已移出工作区（可从 Git 历史追溯）。
 
 - 校验清单：[S9_0210_B_RC27_EN.json](S9_0210_B_RC27_EN.json)（英文） · [S9_0210_B_RC27.json](S9_0210_B_RC27.json)（中文）
@@ -26,12 +28,12 @@
 
 | 文件 | 大小 | SHA-256 | 说明 |
 | --- | ---: | --- | --- |
-| `S9_0210_B_RC27_EN.zip` | `37,267 B` | `070847730c4be69f1c32bc93bee02a5b087c5298001af09a6c6ef7b4215d81c8` | 英文 UI 完整包（4 文件） |
+| `S9_0210_B_RC27_EN.zip` | `36,792 B` | `75727170996543468e4d58b765e39955f3be7c287cbf414552735957b2a111ca` | 英文 UI 完整包（4 文件，含热重启修复 `S9AUTO.BIN`） |
 | `S9CORE.BIN`（EN） | `53,124 B` | `1fbd50f10250950895c04a971bdc314b91e03540cb6740985ce6dd36d15d8deb` | 纯 ASCII 字符串池（软余量 `124 B` / 硬余量 `12,412 B`） |
-| `S9_0210_B_RC27.zip` | `37,145 B` | `33fc08bbfc995a384db5db6607de75c630d839ff1c79be1244550aef6d443794` | 中文 UI 完整包（4 文件） |
+| `S9_0210_B_RC27.zip` | `36,683 B` | `278debbe4ede185c18369029445387c2d0b37a6cdb0689f2c277e4617e1a6586` | 中文 UI 完整包（4 文件，含热重启修复 `S9AUTO.BIN`） |
 | `S9CORE.BIN`（CN） | `53,148 B` | `5e90dadb32669bd5b431520a9d74fe19b7d87d454c2245dbfeb7e13407027635` | 中文界面核心（软余量 `100 B` / 硬余量 `12,388 B`） |
 | `S9MOD.PKG`（共用） | `46,056 B` | `1158bb20d25874c1e057770ae15d3235a7a623aad6d3536c71dc019436ce2d49` | 10 档视频 + 3 档增强解锁（已移除 `0x010F`） |
-| `S9AUTO.BIN`（共用） | `1,148 B` | `068fcbf9a0cb7a88432dd85a84e4b335dfb81cfaad7e17f681306fb9487c1536` | Stage-1 加载器（勿用独立 `sd_playback_fix/S9AUTO.BIN` 覆盖） |
+| `S9AUTO.BIN`（共用） | `1,492 B` | `4a09c8eb826f8abdeb00b0368a243417f84401f347eeca0f4c76ec20de7e12c7` | Stage-1 加载器（已修热重启池存活与 P06 残钩清理，body `1,476 B` / 余量 `540 B`，勿用独立 `sd_playback_fix/S9AUTO.BIN` 覆盖） |
 | `S9MOD.CFG`（共用） | `28 B` | `9324b33216dd675de81bf7fef6aa4f8363ae1bb068f60dcb8be8791aba75bce5` | 默认配置（双语字节一致） |
 
 #### 部署步骤（`B_RC27` / `B_RC27_EN`）
@@ -110,6 +112,7 @@
 6. **离线验证**：`test_rc26_sdfix.py` 16/16、`test_rc26_en_ui.py`、`test_rc25_wake_2xq.py`、`test_rc25_layout.py`、`test_flags.py`（72 ops）、`routes_b.py`、`test_rc7_latency.py` 5/5 全部通过；真机待测项：同步 IPC 实际耗时、释放失败引用计数、高速卡冷启首进回放、底栏 LCD 观感及 `2xQ` 手感。
 
 #### 离线验证（`B_RC27` / `B_RC27_EN`）
+- `tests/test_osd_s9auto_warmboot.py`：**9/9 PASS**（冷启、热重启同址/异址、同次重入幂等、残钩边界隔离、异常分支、原 `ST_M3_FB_POOL=0x53396F17` 缺陷复现，以及含真实 `B_RC27` 中/英 `S9CORE.BIN` 入口与 worker 的全链 ARM64 彩排至 `stage=0x0E`）
 - `test_rc27_verify.py` / `test_rc27_en_verify.py`：**PASS**（13 档、`0x010F` 零残留、`y=631` 净空、胶囊/精简状态/红字告警、十六进制隐藏胶囊、`2xQ`、英文纯 ASCII 门禁）
 - `test_rc26_sdfix.py`：**16/16 PASS** · `test_flags.py`：**PASS**（72 ops，`10..12`）· `routes_b.py`：**PASS** · `test_rc7_latency.py`：**5/5 PASS**（`DRAW_SHA256 786f055e…` EN / `01b63d1a…` CN）
 
@@ -146,12 +149,14 @@
 
 | Edition | Archive | Size | `S9CORE.BIN` | Status |
 | --- | --- | ---: | ---: | --- |
-| **English UI (pure ASCII)** | [S9_0210_B_RC27_EN.zip](S9_0210_B_RC27_EN.zip) | `37,267 B` | `53,124 B` (`124 B` soft free) | Offline verified; on-camera pending |
-| **Chinese UI (Simplified)** | [S9_0210_B_RC27.zip](S9_0210_B_RC27.zip) | `37,145 B` | `53,148 B` (`100 B` soft free) | Offline verified; on-camera pending |
+| **English UI (pure ASCII)** | [S9_0210_B_RC27_EN.zip](S9_0210_B_RC27_EN.zip) | `36,792 B` | `53,124 B` (`124 B` soft free) | Offline verified; warm-reboot `S9AUTO.BIN` verified on-camera |
+| **Chinese UI (Simplified)** | [S9_0210_B_RC27.zip](S9_0210_B_RC27.zip) | `36,683 B` | `53,148 B` (`100 B` soft free) | Offline verified; warm-reboot `S9AUTO.BIN` verified on-camera |
 | **Legacy baseline (2026-12-16 CN)** | [S9MOD_OSD_最新固件包.zip](S9MOD_OSD_最新固件包.zip) | `135,748 B` | `43,588 B` | Preserved unmodified; owner-confirmed on-camera |
 
-### Latest Release: `B_RC27` Universal Multi-Language Extended OSD (2026-12-21)
+### Latest Release: `B_RC27` Universal Multi-Language Extended OSD (2026-12-22 Warm-Reboot Fix)
 
+> **Warm-reboot fix (2026-12-22, `S9AUTO.BIN` `1,148 B → 1,492 B`)**: Fixed OSD failing to open after a **power-switch warm reboot (OFF→ON without pulling the battery)**. Main DRAM retains `0x11E5AA840 = 'S9LP'` and P06 hooks across warm reboot while T-Kernel's MPL heap & task table reset; the old `S9AUTO.BIN` skipped `cre_mpl`/`get_mpl`, causing `S9CORE`'s 2.5 MB FB allocation to overlap `pool_base` (`ST_M3_FB_POOL = 0x53396F17`) and uninstall the P06 key hook. The updated `S9AUTO.BIN` ([src/s9auto_osd_loader.py](src/s9auto_osd_loader.py) / [src/build_osd_packs.py](src/build_osd_packs.py) / [tests/test_osd_s9auto_warmboot.py](tests/test_osd_s9auto_warmboot.py)) verifies worker liveness via `CB` + `M3+0x408` + `ref_tsk(0x10F959E80)`, returns idempotently without overwriting live code on same-boot re-entry, and on warm reboot scrubs stale P06 hooks (`0x11C9E6D90` / `0x11C973550`), allocates a fresh MPL pool via `cre_mpl`/`get_mpl`, zeroes the `CB` header, and loads `S9CORE.BIN`. Only `S9AUTO.BIN` changed; `S9CORE.BIN` / `S9MOD.PKG` / `S9MOD.CFG` are byte-identical.
+>
 > **What changed in `B_RC27`**: Removed **`3K 16:9 120p` (`S15` / `0x010F`)** due to an **intermittent recording freeze** on real camera, via canonical `pkg.without_profiles(["S15_3k169_120p"])` repack (`49,136 → 46,056 B`, `14 → 13` profiles). Superseded `B_RC26` remains in Git history.
 
 - Checksums: [S9_0210_B_RC27_EN.json](S9_0210_B_RC27_EN.json) (EN) · [S9_0210_B_RC27.json](S9_0210_B_RC27.json) (CN)
@@ -162,12 +167,12 @@
 
 | File | Size | SHA-256 | Notes |
 | --- | ---: | --- | --- |
-| `S9_0210_B_RC27_EN.zip` | `37,267 B` | `070847730c4be69f1c32bc93bee02a5b087c5298001af09a6c6ef7b4215d81c8` | English UI pack (4 files) |
+| `S9_0210_B_RC27_EN.zip` | `36,792 B` | `75727170996543468e4d58b765e39955f3be7c287cbf414552735957b2a111ca` | English UI pack (4 files, incl. warm-reboot `S9AUTO.BIN` fix) |
 | `S9CORE.BIN` (EN) | `53,124 B` | `1fbd50f10250950895c04a971bdc314b91e03540cb6740985ce6dd36d15d8deb` | Pure-ASCII pool (`124 B` soft / `12,412 B` hard free) |
-| `S9_0210_B_RC27.zip` | `37,145 B` | `33fc08bbfc995a384db5db6607de75c630d839ff1c79be1244550aef6d443794` | Chinese UI pack (4 files) |
+| `S9_0210_B_RC27.zip` | `36,683 B` | `278debbe4ede185c18369029445387c2d0b37a6cdb0689f2c277e4617e1a6586` | Chinese UI pack (4 files, incl. warm-reboot `S9AUTO.BIN` fix) |
 | `S9CORE.BIN` (CN) | `53,148 B` | `5e90dadb32669bd5b431520a9d74fe19b7d87d454c2245dbfeb7e13407027635` | Chinese UI core (`100 B` soft / `12,388 B` hard free) |
 | `S9MOD.PKG` (shared) | `46,056 B` | `1158bb20d25874c1e057770ae15d3235a7a623aad6d3536c71dc019436ce2d49` | 10 video modes + 3 quality unlocks (`0x010F` removed) |
-| `S9AUTO.BIN` (shared) | `1,148 B` | `068fcbf9a0cb7a88432dd85a84e4b335dfb81cfaad7e17f681306fb9487c1536` | Stage-1 loader (do not replace with standalone `sd_playback_fix/S9AUTO.BIN`) |
+| `S9AUTO.BIN` (shared) | `1,492 B` | `4a09c8eb826f8abdeb00b0368a243417f84401f347eeca0f4c76ec20de7e12c7` | Stage-1 loader (warm-reboot pool liveness + P06 hook scrub fix, `1,476 B` body / `540 B` headroom; do not replace with standalone `sd_playback_fix/S9AUTO.BIN`) |
 | `S9MOD.CFG` (shared) | `28 B` | `9324b33216dd675de81bf7fef6aa4f8363ae1bb068f60dcb8be8791aba75bce5` | Default config |
 
 #### Manual Deployment (`B_RC27` / `B_RC27_EN`)

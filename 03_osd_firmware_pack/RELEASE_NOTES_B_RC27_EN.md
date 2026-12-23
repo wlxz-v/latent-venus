@@ -2,14 +2,19 @@
 
 > **Target body & firmware**: Panasonic LUMIX DC-S9 · Firmware `0210`  
 > **Language Packs** (pick one archive; shared features & `S9MOD.PKG` / `S9AUTO.BIN` / `S9MOD.CFG`):
-> - **English UI**: [`S9_0210_B_RC27_EN.zip`](S9_0210_B_RC27_EN.zip) (`37,267 B`) · SHA-256 `070847730c4be69f1c32bc93bee02a5b087c5298001af09a6c6ef7b4215d81c8`
-> - **Chinese UI**: [`S9_0210_B_RC27.zip`](S9_0210_B_RC27.zip) (`37,145 B`) · SHA-256 `33fc08bbfc995a384db5db6607de75c630d839ff1c79be1244550aef6d443794`
+> - **English UI**: [`S9_0210_B_RC27_EN.zip`](S9_0210_B_RC27_EN.zip) (`36,792 B`) · SHA-256 `75727170996543468e4d58b765e39955f3be7c287cbf414552735957b2a111ca`
+> - **Chinese UI**: [`S9_0210_B_RC27.zip`](S9_0210_B_RC27.zip) (`36,683 B`) · SHA-256 `278debbe4ede185c18369029445387c2d0b37a6cdb0689f2c277e4617e1a6586`
 >
 > **Status**: **Offline verified (Unicorn A64 emulation + static checks PASS); real-camera field test pending**  
 > **Safety model**: 100% RAM-only at runtime — zero writes to Flash or EEPROM (`0x10F810000..0x10F9163FF` isolated). Remove the SD card files and cold-boot (battery out 30 s) to restore stock behavior.
 
 ## What Changed in `B_RC27` (vs `B_RC26`)
 
+- **Fixed warm-reboot OSD failure (`S9AUTO.BIN`, 2026-12-22)**:
+  - On DC-S9 power-switch OFF→ON without battery pull, main DRAM retains `0x11E5AA840 = 'S9LP'` and P06 hooks while T-Kernel resets its MPL memory pools and task table. The previous `1,148 B` `S9AUTO.BIN` skipped `cre_mpl`/`get_mpl`, causing `S9CORE`'s 2.5 MB framebuffer allocation to overlap `pool_base` (`ST_M3_FB_POOL = 0x53396F17`) and uninstall the P06 key hook.
+  - Replaced `S9AUTO.BIN` (`1,148 B` → **`1,492 B`**, body `1,476 B`, `540 B` headroom under `2,016 B` limit; reproducible source in [`src/s9auto_osd_loader.py`](src/s9auto_osd_loader.py)): verifies live worker ownership via `CB` + `M3+0x408` + `ref_tsk(0x10F959E80)`, returns idempotently without overwriting live memory on same-boot re-entry, and on warm reboot scrubs stale P06 hooks (`0x11C9E6D90` / `0x11C973550`), allocates a fresh MPL pool via `cre_mpl`/`get_mpl`, zeroes the `CB` header, and boots `S9CORE.BIN` cleanly.
+  - `S9CORE.BIN`, `S9MOD.PKG`, and `S9MOD.CFG` are 100% byte-identical.
+  - **On-camera verified (2026-12-23, DC-S9 FW 0210)**: both battery-pull cold boot and repeated power-switch OFF→ON warm reboots cleanly open the OSD menu.
 - **Removed `3K 16:9 120p` (`S15 3K169 120P`, `0x010F`)** — caused an **intermittent recording freeze** on real camera:
   - Removed cleanly from `S9MOD.PKG` via canonical `kit.s9mod.pkg.without_profiles(["S15_3k169_120p"])` repack (`49,136 B` → **`46,056 B`**, `14` → **`13`** profiles, `op_off`/`data_off`/FNV-1a32 recomputed and verified).
   - Removed `0x010F` from `CARRIER_MAP` in `candidate_b.py` (CN & EN).
@@ -37,31 +42,32 @@
 
 ## Package Checksums
 
-### English UI (`S9_0210_B_RC27_EN.zip`, `37,267 B`)
+### English UI (`S9_0210_B_RC27_EN.zip`, `36,792 B`)
 | File | Size | SHA-256 |
 | --- | ---: | --- |
 | `S9CORE.BIN` | `53,124 B` | `1fbd50f10250950895c04a971bdc314b91e03540cb6740985ce6dd36d15d8deb` |
 | `S9MOD.PKG` | `46,056 B` | `1158bb20d25874c1e057770ae15d3235a7a623aad6d3536c71dc019436ce2d49` |
-| `S9AUTO.BIN` | `1,148 B` | `068fcbf9a0cb7a88432dd85a84e4b335dfb81cfaad7e17f681306fb9487c1536` |
+| `S9AUTO.BIN` | `1,492 B` | `4a09c8eb826f8abdeb00b0368a243417f84401f347eeca0f4c76ec20de7e12c7` |
 | `S9MOD.CFG` | `28 B` | `9324b33216dd675de81bf7fef6aa4f8363ae1bb068f60dcb8be8791aba75bce5` |
-| `S9_0210_B_RC27_EN.zip` | `37,267 B` | `070847730c4be69f1c32bc93bee02a5b087c5298001af09a6c6ef7b4215d81c8` |
+| `S9_0210_B_RC27_EN.zip` | `36,792 B` | `75727170996543468e4d58b765e39955f3be7c287cbf414552735957b2a111ca` |
 
 > EN soft budget headroom: **`124 B`** (`53,124 / 53,248 B`); hard limit headroom: **`12,412 B`** (`53,124 / 65,536 B`).
 
-### Chinese UI (`S9_0210_B_RC27.zip`, `37,145 B`)
+### Chinese UI (`S9_0210_B_RC27.zip`, `36,683 B`)
 | File | Size | SHA-256 |
 | --- | ---: | --- |
 | `S9CORE.BIN` | `53,148 B` | `5e90dadb32669bd5b431520a9d74fe19b7d87d454c2245dbfeb7e13407027635` |
 | `S9MOD.PKG` | `46,056 B` | `1158bb20d25874c1e057770ae15d3235a7a623aad6d3536c71dc019436ce2d49` |
-| `S9AUTO.BIN` | `1,148 B` | `068fcbf9a0cb7a88432dd85a84e4b335dfb81cfaad7e17f681306fb9487c1536` |
+| `S9AUTO.BIN` | `1,492 B` | `4a09c8eb826f8abdeb00b0368a243417f84401f347eeca0f4c76ec20de7e12c7` |
 | `S9MOD.CFG` | `28 B` | `9324b33216dd675de81bf7fef6aa4f8363ae1bb068f60dcb8be8791aba75bce5` |
-| `S9_0210_B_RC27.zip` | `37,145 B` | `33fc08bbfc995a384db5db6607de75c630d839ff1c79be1244550aef6d443794` |
+| `S9_0210_B_RC27.zip` | `36,683 B` | `278debbe4ede185c18369029445387c2d0b37a6cdb0689f2c277e4617e1a6586` |
 
 > CN soft budget headroom: **`100 B`** (`53,148 / 53,248 B`); hard limit headroom: **`12,388 B`** (`53,148 / 65,536 B`).
 
 ## Verification Status
 
 **Offline checks (all PASS on both `S9_0210_B_RC27_EN.zip` and `S9_0210_B_RC27.zip`):**
+- `tests/test_osd_s9auto_warmboot.py`: **9/9 PASS** (cold boot, same-addr & shifted-addr warm reboot, live-worker re-entry idempotency, foreign-hook guard, error paths, exact `ST_M3_FB_POOL=0x53396F17` bug reproduction, and full end-to-end ARM64 rehearsal through real EN & CN `B_RC27` `S9CORE.BIN` entry + worker to `stage=0x0E`)
 - `test_rc27_verify.py` (CN) & `test_rc27_en_verify.py` (EN): **PASS** (`13` profiles, `0x010F` absent, `y=631` clean, capsule/status/red error, hex hides capsule, `2xQ` full state machine, EN pure-ASCII guard)
 - `test_rc26_sdfix.py`: **16/16 PASS** (EN & CN)
 - `test_flags.py`: **PASS** (72 ops, indices `10..12`, `53,124 B` EN / `53,148 B` CN)
