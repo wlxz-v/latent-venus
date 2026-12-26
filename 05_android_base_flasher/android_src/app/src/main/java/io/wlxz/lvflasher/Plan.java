@@ -41,7 +41,8 @@ final class Plan {
     long moduleTarget;
     byte[] module;
     long STAGE_SRC, STAGE_BACK, POINTER, POINTER_STOCK, MODULE_RECEIPT, MODULE_CTX, TRAMP_WITNESS,
-            WITNESS, STATE, FNV_BASIS, ST_MAGIC, BLOCK_SIZE, CHUNK;
+            WITNESS, STATE, RECORD_STATE, FNV_BASIS, ST_MAGIC, BLOCK_SIZE, CHUNK;
+    static final long RAM_LO = 0x10F926000L, RAM_HI = 0x120000000L;
     int MAGIC, SENTINEL, STAGE_DONE;
     long[] SECTORS, BLOCKS;
     List<Step> install = new ArrayList<>();
@@ -68,6 +69,7 @@ final class Plan {
         stage="S9PERS.BIN";
         p.module = read(am, m.getString("file"));
         shaCheck(p.module, m.getString("sha256"), "模块镜像");
+        checkModuleImage(p.module);
         JSONObject c = p.root.getJSONObject("constants");
         p.STAGE_SRC = c.getLong("STAGE_SRC");
         p.STAGE_BACK = c.getLong("STAGE_BACK");
@@ -78,6 +80,11 @@ final class Plan {
         p.TRAMP_WITNESS = c.getLong("TRAMP_WITNESS");
         p.WITNESS = c.getLong("WITNESS");
         p.STATE = c.getLong("STATE");
+        // STATE 是状态码常量（0x53394E50），不是地址；参数块地址是 RECORD_STATE。
+        p.RECORD_STATE = c.optLong("RECORD_STATE", p.MODULE_CTX);
+        if (!(RAM_LO <= p.RECORD_STATE && p.RECORD_STATE <= RAM_HI)) {
+            throw new IOException("RECORD_STATE 不在 RAM 窗口：0x" + Long.toHexString(p.RECORD_STATE));
+        }
         p.FNV_BASIS = c.getLong("FNV_BASIS");
         p.ST_MAGIC = c.getLong("ST_MAGIC");
         p.BLOCK_SIZE = c.getLong("BLOCK_SIZE");
@@ -119,6 +126,41 @@ final class Plan {
             if (c2 != 0) throw new IOException("卸载链 " + n + " 未回到 0");
         }
         return p;
+    }
+
+    /**
+     * 模块镜像自洽性预检（交接蹦床的放行条件，必须在手机上就拦住）：
+     * 魔数 0x31433953("S9C1")、固件门 0x0210、体长 4 字节对齐且 1..0x7DF、
+     * 头 +0x08 的 FNV-1a32 必须等于体区实算值。任一不符，蹦床会拒绝放行并返回 S9M3..S9M6。
+     */
+    static void checkModuleImage(byte[] img) throws IOException {
+        if (img.length < 16) throw new IOException("模块镜像过短：" + img.length);
+        int magic = le32(img, 0), bodyLen = le32(img, 4), fnv = le32(img, 8), tag = le32(img, 12);
+        if (magic != 0x31433953) {
+            throw new IOException(String.format(Locale.US, "模块魔数不符 0x%08X（应为 0x31433953）", magic));
+        }
+        if (tag != 0x210) {
+            throw new IOException(String.format(Locale.US, "模块固件门不符 0x%X（应为 0x210）", tag));
+        }
+        if (bodyLen < 1 || bodyLen - 1 > 0x7DE || (bodyLen & 3) != 0) {
+            throw new IOException("模块体长非法 " + bodyLen);
+        }
+        if (16 + bodyLen > img.length) {
+            throw new IOException("模块体长超出文件 " + bodyLen + " > " + (img.length - 16));
+        }
+        int h = 0x811C9DC5;
+        for (int i = 16; i < 16 + bodyLen; i++) {
+            h ^= (img[i] & 0xFF);
+            h *= 0x1000193;
+        }
+        if (h != fnv) {
+            throw new IOException(String.format(Locale.US, "模块 FNV-1a32 不符：头=0x%08X 实算=0x%08X", fnv, h));
+        }
+    }
+
+    static int le32(byte[] b, int off) {
+        return (b[off] & 0xFF) | ((b[off + 1] & 0xFF) << 8)
+                | ((b[off + 2] & 0xFF) << 16) | ((b[off + 3] & 0xFF) << 24);
     }
 
     private Blk blk(JSONObject o) throws Exception {

@@ -8,6 +8,8 @@
 
 > **Sibling project**: [lumix-s9-mod](https://github.com/wlxz-v/lumix-s9-mod) focuses on **100% RAM-only runtime firmware modulation** (ProRes / All-Intra unlocks, true 0% noise reduction and sharpening, custom sensor readout modes). **latent-venus** provides the **persistent State 8 flash base**, **standalone SD-card autostart packs**, and the **universal 5-tab multi-language extended OSD firmware pack** (`B_RC37_EN` / `B_RC37`).
 
+> ⚠️ **Important: requires a full-featured Type-C or USB 3.0 port and a data cable; otherwise flashing will fail.**
+
 ## Latest Release: `B_RC37_EN` (English UI) & `B_RC37` (Chinese UI) — 18 Profiles · 5 Tabs
 
 | Edition | Archive | `S9CORE.BIN` | Zip SHA-256 |
@@ -15,9 +17,9 @@
 | **English UI · Latest (`B_RC37_EN`, 18 profiles)** | [`03_osd_firmware_pack/S9_0210_B_RC37_EN.zip`](03_osd_firmware_pack/S9_0210_B_RC37_EN.zip) | `53,204 B` (`44 B` soft / `12,332 B` hard free) | `0bd628f67b83f93e95da257a7451a352effe1155279ec5d49f80b110903e39e1` |
 | **Chinese UI · Latest (`B_RC37`, 18 profiles)** | [`03_osd_firmware_pack/S9_0210_B_RC37.zip`](03_osd_firmware_pack/S9_0210_B_RC37.zip) | `53,156 B` (`92 B` soft / `12,380 B` hard free) | `a1ea2aca74a8feedafdc21d944ac9cbaa650b8264b51367a5361c0036eeee7d0` |
 | **Previous Fallback (`B_RC31_EN` / `B_RC31`, 15 profiles)** | [`EN`](03_osd_firmware_pack/S9_0210_B_RC31_EN.zip) / [`CN`](03_osd_firmware_pack/S9_0210_B_RC31.zip) | `49.5 KB` | Excludes 6:5 modes, gyro tab & RC37 fixes |
-| **Android Base Flasher App (`v2.2.0`, Bilingual CN/EN)** | [`05_android_base_flasher/LatentVenus-BaseFlasher-2.2.0.apk`](05_android_base_flasher/LatentVenus-BaseFlasher-2.2.0.apk) (`118,179 B`) | Embedded `lv-plan/1` + 17 sectors | `d048555b33d204dde5bdafe3e764e56204ace077af59cf793d18086f0601faa9` |
+| **Android Base Flasher App (`v2.2.1`, Bilingual CN/EN)** | [`05_android_base_flasher/LatentVenus-BaseFlasher-2.2.1.apk`](05_android_base_flasher/LatentVenus-BaseFlasher-2.2.1.apk) (`117,967 B`) | Embedded `lv-plan/1` + 17 sectors | `f762d3eec30b01b22fe66f83276c5f05212db1c4307e48a733494d7920e202f5` |
 
-### New: Android Base Flasher App (`v2.2.0` · Bilingual CN/EN · Material Design 3)
+### New: Android Base Flasher App (`v2.2.1` · Bilingual CN/EN · Material Design 3)
 
 - **Purpose**: Standalone Android USB OTG companion app for **LUMIX DC-S9 (FW 0210)** requiring no PC — supports **independent RAM `0x9340` serial switching** (Enable Serial `9340=1` / Disable Serial `9340=0` to restore normal USB) and **State 8 base flashing / State 0 stock restore / read-only probe & 7-sector backup** ([full guide & source](05_android_base_flasher/README.md)).
 - **Design & Localization**: Built in standard **Google Material Design 3 (Material You)** with Light & Dark themes, automatic system-locale detection (English / Chinese) plus an instant **`中 / EN`** toggle in the top app bar. Features a 3-tab layout (Connect / Base / Logs), 3-node USB mode topology, 4-step keycap guide, 9-node `State 0 → 8` live progress track, and color-coded full-screen logs.
@@ -60,7 +62,7 @@
 | `02_sd_autostart_packs/gyro_ibis_logger/` | Standalone gyro + IBIS logger pack (`S9AUTO.BIN` `1,384 B` + `S9GYRO.DAT` `33,280 B` + `S9GYRO.CFG`; `@yshui1`, PR #5) | `6K30` (1.3), `6KOG` (1.5), `6K65` (1.7) **camera-tested**; also co-packaged with `B_RC37` (default `OFF`) |
 | `03_osd_firmware_pack/` | Universal 5-tab multi-language OSD (`B_RC37_EN` / `B_RC37`, 18 profiles + gyro coexistence) + fallbacks | **Unicorn + Hesperus v0.8.1 PASS**; real-camera `PENDING_CAPTURE` |
 | `04_osd_developer_docs/` | 12 mirrored upstream manuals (2026-12-16 baseline) | Reference mirror |
-| `05_android_base_flasher/` | Standalone Android USB OTG base flasher & RAM `0x9340` serial switch (`v2.2.0`, Material Design 3, Bilingual CN/EN + source) | Offline build & payload SHA-256 verified; real-phone OTG ongoing |
+| `05_android_base_flasher/` | Standalone Android USB OTG base flasher & RAM `0x9340` serial switch (`v2.2.1`, Material Design 3, Bilingual CN/EN + source) | Offline build & payload SHA-256 verified; real-phone OTG ongoing |
 
 ## Hard Safety Boundaries
 - Never write the EEPROM forbidden range `0x10F810000..0x10F9163FF`.
@@ -75,7 +77,7 @@
 | **`@blink1xxxx1`** | [`lumix-s9-mod` PR #4](https://github.com/wlxz-v/lumix-s9-mod/pull/4) (head `eed6470`, split from `still_master_leica_v2_1.json`) | Authored **true 14-bit RAW photo readout** (`S14_raw14bit_photo`, 4 qwords, real-camera `PASS_SENSOR_PATH_14BIT` 2026-12-15); bundled in `S9MOD.PKG` as `S18` (`0x0112`, `QUALITY → RAW14bit`) |
 | **`@JimiZhou`** | [`PR #2`](https://github.com/wlxz-v/latent-venus/pull/2) (`5745124`, merged by **`@scope-mobile`** at `4fd6f1d`) | Authored `02_sd_autostart_packs/sd_playback_fix/` (`S9AUTO.BIN`, `1,896 B`), eliminating V60 / SanDisk 180M playback stalls and enabling boot-time UHS-II for V60 |
 | **`hesperus-emulator`** | [`hesperus-project/hesperus-emulator`](https://github.com/hesperus-project/hesperus-emulator) (`GPL-3.0-or-later`, used at `v0.8.1`) | Special thanks to `hesperus-project` for the open-source Rust LUMIX DC-S9 hardware-level emulator (3-core RTOS + 1-core Linux 4.19). Used for `sd_playback_fix` cold-boot testing and `B_RC33–B_RC37` / `B_RC37_EN` verification (including catching the `S21` transient `C+0x5928` false-disarm bug during `B_RC37` QA). This repository only cites/invokes it externally and ships none of its source or binaries |
-| **`@wlxz-v`** | Project maintainer | State 8 persistent base, `prores_alli`, `B_RC26–B_RC37` / `B_RC37_EN` (6:5 full-height modes, dedicated `GYRO` tab, `RC31r` wake self-heal, `RC37` downward-fps fix & default-OFF guard), and Android Base Flasher `v2.2.0` |
+| **`@wlxz-v`** | Project maintainer | State 8 persistent base, `prores_alli`, `B_RC26–B_RC37` / `B_RC37_EN` (6:5 full-height modes, dedicated `GYRO` tab, `RC31r` wake self-heal, `RC37` downward-fps fix & default-OFF guard), and Android Base Flasher `v2.2.1` |
 
 ## Portability
 No absolute paths are used anywhere in this repository. All links and commands are relative to the repository root.

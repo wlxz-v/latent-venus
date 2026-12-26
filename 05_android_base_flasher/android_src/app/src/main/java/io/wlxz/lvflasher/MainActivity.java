@@ -39,7 +39,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Latent Venus Base Flasher —— Material Design 3 中英双语版（v2.2.0）。
+ * Latent Venus Base Flasher —— Material Design 3 中英双语版（v2.2.1）。
  *
  * 三段式 M3 导航架构：
  * - 连接 / Connect：Hero 实时状态卡 + 三节点 USB 拓扑图 + 串口开/关控制 + 交互式四步引导
@@ -48,7 +48,7 @@ import java.util.regex.Pattern;
  */
 public class MainActivity extends Activity {
 
-    private static final String VERSION = "2.2.0";
+    private static final String VERSION = "2.2.1";
     private static final Pattern STATE_LOG_RE = Pattern.compile("State\\s+([0-8])");
 
     // 跨语言切换（recreate）保留的会话日志与运行状态

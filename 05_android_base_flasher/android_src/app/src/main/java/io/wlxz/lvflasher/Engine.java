@@ -39,6 +39,8 @@ final class Engine {
     final ConsoleLink link;
     final Log log;
     File backupDir;
+    /** FNV 蹦床是否已就位（清暂存区后失效，需重写）。 */
+    private boolean fnvReady;
 
     Engine(Context ctx, Plan plan, ConsoleLink link, Log log) {
         this.ctx = ctx;
@@ -334,11 +336,20 @@ final class Engine {
         if (!Arrays.equals(echo, raw)) throw new IOException("请求块回读不符");
         eqBytes(plan.TRAMP_WITNESS, new byte[32]);
         point(plan.handoff.load);
+        int nativeVal = Integer.MIN_VALUE;
         try {
             longCmd("avio_lut_read_test", 8000, null);
-            longCmd("echo ${_STAT}", 6000, null);
+            nativeVal = parseNative(longCmd("echo ${_STAT}", 6000, NATIVE_RE));
         } finally {
             restorePointer();
+        }
+        // 蹦床见证区：[0]=进入阶段 [1]=阶段(2=校验过 3=调用中) [2]=放行状态 [6]=模块返回值
+        byte[] witness = dqBytes(plan.TRAMP_WITNESS, 32);
+        int stage = getLe32(witness, 4), trampStatus = getLe32(witness, 8), moduleRet = getLe32(witness, 24);
+        if (trampStatus != (int) plan.ST_MAGIC) {
+            throw new IOException(String.format(Locale.US,
+                    "交接蹦床未放行：status=0x%08X stage=%d native=0x%08X 模块返回=0x%08X（%s）",
+                    trampStatus, stage, nativeVal, moduleRet, trampGate(trampStatus)));
         }
         byte[] receipt = dqBytes(plan.MODULE_RECEIPT, 16);
         int op = getLe32(receipt, 0), status = getLe32(receipt, 4), len = getLe32(receipt, 8), sec = getLe32(receipt, 12);
@@ -348,6 +359,19 @@ final class Engine {
                     op, status, len, sec, expectOp, ST_OK, length, sector));
         }
         return new int[]{op, status, len, sec};
+    }
+
+    /** 交接蹦床放行状态码释义（S9M0=放行，S9M3..S9M6=四道门依次失败）。 */
+    static String trampGate(int status) {
+        switch (status) {
+            case 0x53396D00: return "已放行";
+            case 0x53396D03: return "模块魔数不符（非 S9C1）";
+            case 0x53396D04: return "模块固件门不符（非 FW 0210）";
+            case 0x53396D05: return "模块体长非法（须 4 字节对齐且 1..0x7DF）";
+            case 0x53396D06: return "模块 FNV-1a32 与头不符";
+            case 0: return "蹦床根本没执行（见证区仍全零：蹦床未写入或指针没跳过去）";
+            default: return "未知状态";
+        }
     }
 
     /** 写一页 512 字节到扇区地址，然后经模块读回逐字节比对。 */
@@ -388,6 +412,7 @@ final class Engine {
     }
 
     void clearScratch() throws IOException {
+        fnvReady = false;
         for (long[] r : new long[][]{{HOLE_LO, HOLE_HI}, {FNV_LO, FNV_HI}}) {
             byte[] zeros = new byte[(int) (r[1] - r[0])];
             writeRam(r[0], zeros);
@@ -400,6 +425,11 @@ final class Engine {
     /** 装载 S9PERS 模块镜像到 TARGET，回读比对，然后用 probe 请求自检。 */
     void loadModule() throws IOException {
         clearScratch();
+        // 交接蹦床必须先落到 plan.handoff.load：clearScratch() 刚把整片空地清零，
+        // 不写就是让指针跳进一片 0（udf #0）——相机必崩。
+        writeTramp(plan.handoff);
+        log.log("交接蹦床已写入并回读一致（" + plan.handoff.length + " 字节 @0x"
+                + Long.toHexString(plan.handoff.load) + "）");
         writeRam(plan.moduleTarget, plan.module);
         byte[] back = readRam(plan.moduleTarget, plan.module.length);
         if (!Arrays.equals(back, plan.module)) throw new IOException("模块镜像回读不符");
@@ -417,19 +447,26 @@ final class Engine {
 
     /** 调一次 S9FREAD 算一段 flash 的 FNV（进位状态由调用方给）。 */
     FnvChunk runChunk(long src, long length, int fnvState) throws IOException {
-        writeTramp(plan.fnv);
+        if (!fnvReady) {
+            writeTramp(plan.fnv);
+            fnvReady = true;
+        }
         byte[] param = new byte[40];
         putLe(param, 0, src);
         putLe(param, 8, length);
         putLe32(param, 16, fnvState);
-        putLe(param, 24, 0);
-        putLe(param, 32, 0);
-        // 见证区与本机不同段（fnv.witness=0x11E5AA700，参数块在 STATE），32 字节即使与时代模块共用也无害
-        eqBytes(plan.STATE, param);
+        putLe(param, 24, 0);   // 目的指针：0 = 只算指纹、不回拷数据
+        putLe(param, 32, 0);   // done 计数，由蹦床回写
+        // 参数块地址是 RECORD_STATE（0x11E5AAA00）；plan.STATE 是状态码常量 0x53394E50，绝不能当地址用。
+        eqBytes(plan.RECORD_STATE, param);
+        byte[] paramBack = dqBytes(plan.RECORD_STATE, 40);
+        if (!Arrays.equals(paramBack, param)) {
+            throw new IOException("FNV 参数块回读不符 @0x" + Long.toHexString(plan.RECORD_STATE));
+        }
         Plan.Blk fb = plan.fnv;
         int nativeVal = invoke(fb.load, fb.witness, 32, 12000);
         byte[] witness = dqBytes(fb.witness, 16);
-        byte[] out = dqBytes(plan.STATE, 40);
+        byte[] out = dqBytes(plan.RECORD_STATE, 40);
         FnvChunk r = new FnvChunk();
         r.observed = getLe32(out, 16);
         r.done = (int) getLe(out, 32);
@@ -440,7 +477,7 @@ final class Engine {
         }
         if (stage != plan.STAGE_DONE || nativeVal != plan.SENTINEL) {
             throw new IOException(String.format(Locale.US, "分片执行异常 @0x%X：stage=0x%X native=0x%X lastret=0x%X",
-                    src, stage, nativeVal, getLe32(witness, 8)));
+                    src, stage, nativeVal, getLe32(witness, 8)) + (stage == 0xFF ? "（flash 读失败）" : ""));
         }
         if (r.done != length) throw new IOException("分片字节数不符 " + r.done + " != " + length);
         return r;

@@ -8,6 +8,8 @@
 
 ## 中文
 
+> ⚠️ **重要提示：需要全功能 TYPE-C 或 USB 3.0 接口及数据线，否则会导致无法刷入。**
+
 > **兄弟项目**：[lumix-s9-mod](https://github.com/wlxz-v/lumix-s9-mod) 专注 **100% RAM-only 运行期固件调制**（ProRes / All-Intra 解锁、真 0% 降噪与锐化、自定义传感器读出模式等）；本仓库 **latent-venus** 负责 **Flash State 8 持久化底座、SD 卡自启功能包、以及通用 5 栏多语言 OSD 扩展菜单固件包（最新 `B_RC37_EN` / `B_RC37`，18 档，集成 PR #5 陀螺仪记录器共存且默认关闭）**。
 
 ### 可移植性约定
@@ -50,9 +52,9 @@ latent-venus/                              [根目录：总项目]
 │   ├── S9_0210_B_RC31_EN.zip / .zip       上一版回退包（15 档，不含 6:5 与陀螺仪共存）
 │   └── previews/                          宣传图与 Hesperus / Unicorn 实跑截图（EN / CN）
 ├── 04_osd_developer_docs/                 [④ OSD 开发者文档（2026-12-16 基线镜像：4 份双语核心 + 8 份关联手册）]
-└── 05_android_base_flasher/               [⑤ Android 手机端底座刷写 App（v2.2.0 · 中英双语 · Material Design 3）]
+└── 05_android_base_flasher/               [⑤ Android 手机端底座刷写 App（v2.2.1 · 中英双语 · Material Design 3）]
     ├── README.md                          中英双语安装与四步使用指南
-    ├── LatentVenus-BaseFlasher-2.2.0.apk  免电脑 USB OTG 底座刷写与串口开关 APK（118,179 B）
+    ├── LatentVenus-BaseFlasher-2.2.1.apk  免电脑 USB OTG 底座刷写与串口开关 APK（117,967 B）
     └── android_src/                       零依赖纯 Java Android 工程源码（AGP 8.5.2 / minSdk 24）
 ```
 
@@ -63,9 +65,9 @@ latent-venus/                              [根目录：总项目]
 | **English UI · 最新（`B_RC37_EN`）** | [S9_0210_B_RC37_EN.zip](03_osd_firmware_pack/S9_0210_B_RC37_EN.zip) (`47,271 B`) | `53,204 B`（软余量 `44 B`） | `0bd628f67b83f93e95da257a7451a352effe1155279ec5d49f80b110903e39e1` |
 | **中文界面 · 最新（`B_RC37`）** | [S9_0210_B_RC37.zip](03_osd_firmware_pack/S9_0210_B_RC37.zip) (`47,066 B`) | `53,156 B`（软余量 `92 B`） | `a1ea2aca74a8feedafdc21d944ac9cbaa650b8264b51367a5361c0036eeee7d0` |
 | **回退版本（`B_RC31_EN` / `B_RC31`）** | [EN](03_osd_firmware_pack/S9_0210_B_RC31_EN.zip) / [CN](03_osd_firmware_pack/S9_0210_B_RC31.zip) | `49.5 KB` | 15 档（不含 6:5、陀螺仪 Tab 与 RC37 修复） |
-| **Android 手机端底座刷写 App（`v2.2.0` · 中英双语）** | [LatentVenus-BaseFlasher-2.2.0.apk](05_android_base_flasher/LatentVenus-BaseFlasher-2.2.0.apk) (`118,179 B`) | 内置 `lv-plan/1` + 17 扇区 | `d048555b33d204dde5bdafe3e764e56204ace077af59cf793d18086f0601faa9` |
+| **Android 手机端底座刷写 App（`v2.2.1` · 中英双语）** | [LatentVenus-BaseFlasher-2.2.1.apk](05_android_base_flasher/LatentVenus-BaseFlasher-2.2.1.apk) (`117,967 B`) | 内置 `lv-plan/1` + 17 扇区 | `f762d3eec30b01b22fe66f83276c5f05212db1c4307e48a733494d7920e202f5` |
 
-#### 新增：Android 手机端底座刷写 App（`v2.2.0` · 中英双语 · Material Design 3）
+#### 新增：Android 手机端底座刷写 App（`v2.2.1` · 中英双语 · Material Design 3）
 
 - **定位**：免电脑通过 Android USB OTG 直连 **LUMIX DC-S9（FW 0210）**，提供**独立 RAM 串口开关（`0x9340` 开/关，恢复正常 USB）**与 **State 8 持久化底座刷入 / State 0 原厂还原 / 只读探测与七扇区备份**，详见 [05_android_base_flasher/README.md](05_android_base_flasher/README.md)。
 - **界面与双语**：采用标准 **Google Material Design 3（Material You）** 视觉语言（浅色/深色双主题），自动跟随系统语言并在顶栏提供一键 **`中 / EN`** 实时切换；三页导航（连接 / 底座 / 日志）集成三节点 USB 模式拓扑图、四步按键键帽引导、九节点 `State 0 → 8` 实时进度轨道与语义着色日志。
@@ -106,7 +108,7 @@ latent-venus/                              [根目录：总项目]
 | `02_sd_autostart_packs/gyro_ibis_logger/` | 独立陀螺仪 + IBIS 记录包 v1.7（`1,384 B` + `33,280 B` + CFG；@yshui1 · PR #5） | `6K30` (1.3)、`6KOG` (1.5)、`6K65` (1.7) **已上机**；已并入 `B_RC37` 共存（默认 `OFF`） |
 | `03_osd_firmware_pack/` | 通用 5 栏多语言 OSD（`B_RC37_EN` / `B_RC37`，18 档 + 陀螺仪共存） | **Unicorn + Hesperus v0.8.1 PASS**；真机 `PENDING_CAPTURE` |
 | `04_osd_developer_docs/` | 12 份开发者手册（2026-12-16 基线镜像） | 参考镜像 |
-| `05_android_base_flasher/` | Android 手机端底座刷写与串口开关 App（`v2.2.0`，Material Design 3，中英双语，含源码） | 离线构建与载荷 SHA-256 校验通过；真机 OTG 持续适配中 |
+| `05_android_base_flasher/` | Android 手机端底座刷写与串口开关 App（`v2.2.1`，Material Design 3，中英双语，含源码） | 离线构建与载荷 SHA-256 校验通过；真机 OTG 持续适配中 |
 
 ### 安全红线
 
@@ -122,17 +124,19 @@ latent-venus/                              [根目录：总项目]
 | **`@blink1xxxx1`** | [`lumix-s9-mod` PR #4](https://github.com/wlxz-v/lumix-s9-mod/pull/4)（head `eed6470`，拆自 `still_master_leica_v2_1.json`） | 贡献**真 14-bit RAW 静态读出**（`S14_raw14bit_photo`，4 qwords，2026-12-15 真机 `PASS_SENSOR_PATH_14BIT`）；并入本仓 `S9MOD.PKG` 作为 `S18`（`0x0112`，`QUALITY → RAW14bit`） |
 | **`@JimiZhou`** | [`PR #2`](https://github.com/wlxz-v/latent-venus/pull/2)（`5745124`，由 **`@scope-mobile`** 于 `4fd6f1d` 合并） | 贡献 `02_sd_autostart_packs/sd_playback_fix/`（`S9AUTO.BIN` `1,896 B`），修复 V60 / 闪迪 180M 等高速卡回放黑屏卡顿并实现 V60 开机直进 UHS-II |
 | **`hesperus-emulator`** | [`hesperus-project/hesperus-emulator`](https://github.com/hesperus-project/hesperus-emulator)（`GPL-3.0-or-later`，验证版本 `v0.8.1`） | 特别感谢 `hesperus-project` 开源的 Rust 版 LUMIX DC-S9 硬件级仿真器（3 核 RTOS + 1 核 Linux 4.19）。用于 `sd_playback_fix` 冷启仿真与 `B_RC33–B_RC37` / `B_RC37_EN` 离线验证（并在 `B_RC37` 回归中捕获 `S21` 因 `C+0x5928` 瞬态写回触发的误撤防 Bug）。本仓库仅在验证流程中引用/调用，不包含其源码或二进制 |
-| **`@wlxz-v`** | 项目维护者 | 负责 State 8 持久化底座、`prores_alli`、`B_RC26–B_RC37` / `B_RC37_EN`（6:5 满高模式、独立 `GYRO` 栏、`RC31r` 唤醒自愈、`RC37` 原厂降帧修复与默认关闭护栏）及 Android Base Flasher `v2.2.0` |
+| **`@wlxz-v`** | 项目维护者 | 负责 State 8 持久化底座、`prores_alli`、`B_RC26–B_RC37` / `B_RC37_EN`（6:5 满高模式、独立 `GYRO` 栏、`RC31r` 唤醒自愈、`RC37` 原厂降帧修复与默认关闭护栏）及 Android Base Flasher `v2.2.1` |
 
 ---
 
 ## English
 
+> ⚠️ **Important: requires a full-featured Type-C or USB 3.0 port and a data cable; otherwise flashing will fail.**
+
 See the standalone English overview in **[README_EN.md](README_EN.md)** and the full bilingual **`RC31 → RC37`** changelog & checksums in **[03_osd_firmware_pack/RELEASE_NOTES_B_RC37.md](03_osd_firmware_pack/RELEASE_NOTES_B_RC37.md)**.
 
 - **Latest English UI (`B_RC37_EN`, pure ASCII, 18 profiles, 5 tabs)**: [`03_osd_firmware_pack/S9_0210_B_RC37_EN.zip`](03_osd_firmware_pack/S9_0210_B_RC37_EN.zip) (`47,271 B`, SHA-256 `0bd628f67b83f93e95da257a7451a352effe1155279ec5d49f80b110903e39e1`)
 - **Latest Chinese UI (`B_RC37`, 18 profiles, 5 tabs)**: [`03_osd_firmware_pack/S9_0210_B_RC37.zip`](03_osd_firmware_pack/S9_0210_B_RC37.zip) (`47,066 B`, SHA-256 `a1ea2aca74a8feedafdc21d944ac9cbaa650b8264b51367a5361c0036eeee7d0`)
-- **Android Base Flasher App (`v2.2.0`, Bilingual CN/EN, Material Design 3)**: [`05_android_base_flasher/LatentVenus-BaseFlasher-2.2.0.apk`](05_android_base_flasher/LatentVenus-BaseFlasher-2.2.0.apk) (`118,179 B`, SHA-256 `d048555b33d204dde5bdafe3e764e56204ace077af59cf793d18086f0601faa9`) — USB OTG serial switch (`0x9340` ON/OFF) & State 8 base flash/restore ([docs](05_android_base_flasher/README.md)).
+- **Android Base Flasher App (`v2.2.1`, Bilingual CN/EN, Material Design 3)**: [`05_android_base_flasher/LatentVenus-BaseFlasher-2.2.1.apk`](05_android_base_flasher/LatentVenus-BaseFlasher-2.2.1.apk) (`117,967 B`, SHA-256 `f762d3eec30b01b22fe66f83276c5f05212db1c4307e48a733494d7920e202f5`) — USB OTG serial switch (`0x9340` ON/OFF) & State 8 base flash/restore ([docs](05_android_base_flasher/README.md)).
 - **Verification**: `OFFLINE_UNIT_UNICORN: PASS` · `HESPERUS_EMU_PASS` (2 emulator-only snapshot shims) · real-camera `PENDING_CAPTURE`.
 - **Contributors & Acknowledgements**: `@yshui1` ([PR #5](https://github.com/wlxz-v/latent-venus/pull/5) `gyro_ibis_logger` v1.7, MIT), `@blink1xxxx1` ([`lumix-s9-mod` PR #4](https://github.com/wlxz-v/lumix-s9-mod/pull/4) true 14-bit RAW photo `S18`), `@JimiZhou` ([PR #2](https://github.com/wlxz-v/latent-venus/pull/2) `sd_playback_fix`, merged by `@scope-mobile`), and [`hesperus-emulator`](https://github.com/hesperus-project/hesperus-emulator) (`v0.8.1`, `GPL-3.0-or-later`) — see [README_EN.md#contributors--acknowledgements](README_EN.md#contributors--acknowledgements).
 - **Portability**: zero absolute paths anywhere in this repository.
