@@ -1,0 +1,78 @@
+{
+  "CN": {
+    "S9_0210_Test2R6_CN.zip": {
+      "bytes": 77987,
+      "sha256": "2d1043b85222f5bcbedc0855401dfc612fd20058456f206c26949933f57831b9"
+    },
+    "S9AUTO.BIN": {
+      "bytes": 1636,
+      "sha256": "327db3a7b49c3ee84a24919d1a098c3ee299bb2e1f5d8e6d4ed028d137c7a8f8"
+    },
+    "S9CORE.BIN": {
+      "bytes": 44584,
+      "sha256": "871f28a034fd95f107a2cbd4becbcf43e73d3b04eca55be663f16dc60d7244fb"
+    },
+    "S9FONT.BIN": {
+      "bytes": 20088,
+      "sha256": "ee72c799b5e25b86f0e9169e95160292ecfec36c862549fbc5b1159d3bc28f5e"
+    },
+    "S9GYRA.BIN": {
+      "bytes": 1396,
+      "sha256": "28c69f85e635b159e96c6978243e796be1c0895773fe4888da01d552ff8dc7f4"
+    },
+    "S9GYRO.CFG": {
+      "bytes": 116,
+      "sha256": "715a182e6a6d7d91c2925e1d38b9b40dce763ca207d21eddb6577b4f5ce5ebc0"
+    },
+    "S9GYRO.DAT": {
+      "bytes": 352768,
+      "sha256": "6d717b111b013dfa733f46aa19565fea295aa523092f2625de434d06b25df3c2"
+    },
+    "S9MOD.CFG": {
+      "bytes": 28,
+      "sha256": "9324b33216dd675de81bf7fef6aa4f8363ae1bb068f60dcb8be8791aba75bce5"
+    },
+    "S9MOD.PKG": {
+      "bytes": 115344,
+      "sha256": "cfd70eb492e5691a539326ae555910b5ce46d4ebb870d3611ca2eebf9078105d"
+    }
+  },
+  "EN": {
+    "S9_0210_Test2R6_EN.zip": {
+      "bytes": 78152,
+      "sha256": "dff707bbb123c3a75ecb245f7755b54453f88b4d7981b21c68f9140b35dde8fd"
+    },
+    "S9AUTO.BIN": {
+      "bytes": 1636,
+      "sha256": "327db3a7b49c3ee84a24919d1a098c3ee299bb2e1f5d8e6d4ed028d137c7a8f8"
+    },
+    "S9CORE.BIN": {
+      "bytes": 44644,
+      "sha256": "2aac313d13ef84fdc10be457cf48a9aedd8e3596c71cedb7ea45201b15fb04ca"
+    },
+    "S9FONT.BIN": {
+      "bytes": 20088,
+      "sha256": "ee72c799b5e25b86f0e9169e95160292ecfec36c862549fbc5b1159d3bc28f5e"
+    },
+    "S9GYRA.BIN": {
+      "bytes": 1396,
+      "sha256": "28c69f85e635b159e96c6978243e796be1c0895773fe4888da01d552ff8dc7f4"
+    },
+    "S9GYRO.CFG": {
+      "bytes": 116,
+      "sha256": "715a182e6a6d7d91c2925e1d38b9b40dce763ca207d21eddb6577b4f5ce5ebc0"
+    },
+    "S9GYRO.DAT": {
+      "bytes": 352768,
+      "sha256": "6d717b111b013dfa733f46aa19565fea295aa523092f2625de434d06b25df3c2"
+    },
+    "S9MOD.CFG": {
+      "bytes": 28,
+      "sha256": "9324b33216dd675de81bf7fef6aa4f8363ae1bb068f60dcb8be8791aba75bce5"
+    },
+    "S9MOD.PKG": {
+      "bytes": 115344,
+      "sha256": "cfd70eb492e5691a539326ae555910b5ce46d4ebb870d3611ca2eebf9078105d"
+    }
+  }
+}

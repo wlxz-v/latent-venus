@@ -1,0 +1,2831 @@
+{
+  "method": "Unicorn ARM64 real dispatcher instructions + abstract hardware-facing helper stubs",
+  "rows": [
+    {
+      "lang": "CN",
+      "case": "no-base / LT refused",
+      "start": [],
+      "target": "LT",
+      "expected": [],
+      "status_hex": "53396F1D",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "no-base / RAW refused",
+      "start": [],
+      "target": "RAW",
+      "expected": [],
+      "status_hex": "53396F1D",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "S0B / LT on",
+      "start": [
+        0
+      ],
+      "target": "LT",
+      "expected": [
+        "S0B",
+        "LT"
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "LT",
+        "S0B"
+      ],
+      "synced_masks": [
+        3
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "S0B / RAW on",
+      "start": [
+        0
+      ],
+      "target": "RAW",
+      "expected": [
+        "S0B",
+        "RAW"
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "RAW",
+        "S0B"
+      ],
+      "synced_masks": [
+        5
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "S0B+LT / LT off -> S0B",
+      "start": [
+        0,
+        1
+      ],
+      "target": "LT",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "S0B+RAW / RAW off -> S0B",
+      "start": [
+        0,
+        2
+      ],
+      "target": "RAW",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "S0B+LT / RAW swaps",
+      "start": [
+        0,
+        1
+      ],
+      "target": "RAW",
+      "expected": [
+        "S0B",
+        "RAW"
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "RAW",
+        "S0B"
+      ],
+      "synced_masks": [
+        5
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "S0B+RAW / LT swaps",
+      "start": [
+        0,
+        2
+      ],
+      "target": "LT",
+      "expected": [
+        "S0B",
+        "LT"
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "LT",
+        "S0B"
+      ],
+      "synced_masks": [
+        3
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "S0B+LT / S0B off cleans LT",
+      "start": [
+        0,
+        1
+      ],
+      "target": "S0B",
+      "expected": [],
+      "status_hex": "00000000",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_CLEANUP",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "S0B+RAW / S0B off cleans RAW",
+      "start": [
+        0,
+        2
+      ],
+      "target": "S0B",
+      "expected": [],
+      "status_hex": "00000000",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_CLEANUP",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "S0B alone / S0B off",
+      "start": [
+        0
+      ],
+      "target": "S0B",
+      "expected": [],
+      "status_hex": "00000000",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_CLEANUP",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "stock / S0B on unchanged",
+      "start": [],
+      "target": "S0B",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_CLEANUP",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "R2 S0B / LT residual: cleaned then LT on",
+      "start": [
+        0
+      ],
+      "target": "LT",
+      "expected": [
+        0,
+        1
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "LT",
+        "S0B"
+      ],
+      "synced_masks": [
+        3
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "R2 S0B / RAW residual: cleaned then RAW on",
+      "start": [
+        0
+      ],
+      "target": "RAW",
+      "expected": [
+        0,
+        2
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "RAW",
+        "S0B"
+      ],
+      "synced_masks": [
+        5
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "R2 S0B+LT / RAW residual: LT off, RAW cleaned and on",
+      "start": [
+        0,
+        1
+      ],
+      "target": "RAW",
+      "expected": [
+        0,
+        2
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "RAW",
+        "S0B"
+      ],
+      "synced_masks": [
+        5
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "R2 S0B+LT / RAW residual: base off clears both pair",
+      "start": [
+        0,
+        1
+      ],
+      "target": "S0B",
+      "expected": [],
+      "status_hex": "00000000",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_CLEANUP",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "R2 S0B+RAW / LT residual: base off clears both pair",
+      "start": [
+        0,
+        2
+      ],
+      "target": "S0B",
+      "expected": [],
+      "status_hex": "00000000",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_CLEANUP",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "R2 S0B+LT / RAW residual: repeated RAW toggle replaces LT",
+      "start": [
+        0,
+        1
+      ],
+      "target": "RAW",
+      "expected": [
+        0,
+        2
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "RAW",
+        "S0B"
+      ],
+      "synced_masks": [
+        5
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "R2 S0B+RAW / LT residual: base off with both residuals",
+      "start": [
+        0,
+        2
+      ],
+      "target": "S0B",
+      "expected": [],
+      "status_hex": "00000000",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_CLEANUP",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "precheck fail / LT not applied",
+      "start": [
+        0
+      ],
+      "target": "LT",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "53396F1D",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "apply fail / LT not applied",
+      "start": [
+        0
+      ],
+      "target": "LT",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "53396F1E",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "apply no-op / LT not applied",
+      "start": [
+        0
+      ],
+      "target": "LT",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "53396F1E",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "partial apply fail / LT rolled back clean",
+      "start": [
+        0
+      ],
+      "target": "LT",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "53396F1E",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "partial apply fail / RAW rolled back clean",
+      "start": [
+        0
+      ],
+      "target": "RAW",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "53396F1E",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "swap partial apply fail / RAW clean, sibling stays off",
+      "start": [
+        0,
+        1
+      ],
+      "target": "RAW",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "53396F1E",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "partial apply fail + rollback restore fail -> RESTORE status",
+      "start": [
+        0
+      ],
+      "target": "LT",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "53396F1A",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_restore_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "S0B lost after apply / rollback target",
+      "start": [
+        0
+      ],
+      "target": "LT",
+      "expected": [],
+      "status_hex": "53396F1D",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "restore fail on LT off",
+      "start": [
+        0,
+        1
+      ],
+      "target": "LT",
+      "expected": [
+        "S0B",
+        "LT"
+      ],
+      "status_hex": "53396F1A",
+      "active": [
+        "LT",
+        "S0B"
+      ],
+      "synced_masks": [
+        3
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "Test2 w0fix idx2=0x001A legacy on receives idx",
+      "start": [],
+      "target": "idx2(0x001A)",
+      "expected": [
+        2
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "idx2(0x001A)"
+      ],
+      "synced_masks": [
+        4
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "Test2 w0fix idx2=0x001A legacy off receives idx",
+      "start": [
+        2
+      ],
+      "target": "idx2(0x001A)",
+      "expected": [],
+      "status_hex": "00000000",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "Test2 w0fix idx3=0x0112 14bit photo on",
+      "start": [],
+      "target": "idx3(0x0112)",
+      "expected": [
+        3
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "idx3(0x0112)"
+      ],
+      "synced_masks": [
+        8
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "Test2 w0fix idx3=0x0112 14bit photo off",
+      "start": [
+        3
+      ],
+      "target": "idx3(0x0112)",
+      "expected": [],
+      "status_hex": "00000000",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "Test2 w0fix idx4=0x0113 ARRI K1 on",
+      "start": [],
+      "target": "idx4(0x0113)",
+      "expected": [
+        4
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "idx4(0x0113)"
+      ],
+      "synced_masks": [
+        16
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "Test2 w0fix idx4=0x0113 K1 -> idx5=0x0114 SOFT swap",
+      "start": [
+        4
+      ],
+      "target": "idx5(0x0114)",
+      "expected": [
+        5
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "idx5(0x0114)"
+      ],
+      "synced_masks": [
+        32
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_applied",
+        "__m3_profile_id",
+        "__m3_find_profile",
+        "__indep_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "Test2 w0fix idx5=0x0114 SOFT -> idx4=0x0113 K1 swap",
+      "start": [
+        5
+      ],
+      "target": "idx4(0x0113)",
+      "expected": [
+        4
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "idx4(0x0113)"
+      ],
+      "synced_masks": [
+        16
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_applied",
+        "__m3_profile_id",
+        "__m3_find_profile",
+        "__indep_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "Test2 w0fix idx6=0x011C 1/16000 on",
+      "start": [],
+      "target": "idx6(0x011C)",
+      "expected": [
+        6
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "idx6(0x011C)"
+      ],
+      "synced_masks": [
+        64
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "Test2 w0fix idx6=0x011C 1/16000 off",
+      "start": [
+        6
+      ],
+      "target": "idx6(0x011C)",
+      "expected": [],
+      "status_hex": "00000000",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "Test2 real idx7 RAW on with S0B",
+      "start": [
+        0
+      ],
+      "target": "idx7(0x011E)",
+      "expected": [
+        0,
+        7
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "idx0(0x000B)",
+        "idx7(0x011E)"
+      ],
+      "synced_masks": [
+        129
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "Test2 real idx7 RAW off",
+      "start": [
+        0,
+        7
+      ],
+      "target": "idx7(0x011E)",
+      "expected": [
+        0
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "idx0(0x000B)"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "CN",
+      "case": "Test2 real idx2 0x001A is not routed to pair",
+      "start": [
+        0
+      ],
+      "target": "idx2(0x001A)",
+      "expected": [
+        0,
+        2
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "idx0(0x000B)",
+        "idx2(0x001A)"
+      ],
+      "synced_masks": [
+        5
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "no-base / LT refused",
+      "start": [],
+      "target": "LT",
+      "expected": [],
+      "status_hex": "53396F1D",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "no-base / RAW refused",
+      "start": [],
+      "target": "RAW",
+      "expected": [],
+      "status_hex": "53396F1D",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "S0B / LT on",
+      "start": [
+        0
+      ],
+      "target": "LT",
+      "expected": [
+        "S0B",
+        "LT"
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "LT",
+        "S0B"
+      ],
+      "synced_masks": [
+        3
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "S0B / RAW on",
+      "start": [
+        0
+      ],
+      "target": "RAW",
+      "expected": [
+        "S0B",
+        "RAW"
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "RAW",
+        "S0B"
+      ],
+      "synced_masks": [
+        5
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "S0B+LT / LT off -> S0B",
+      "start": [
+        0,
+        1
+      ],
+      "target": "LT",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "S0B+RAW / RAW off -> S0B",
+      "start": [
+        0,
+        2
+      ],
+      "target": "RAW",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "S0B+LT / RAW swaps",
+      "start": [
+        0,
+        1
+      ],
+      "target": "RAW",
+      "expected": [
+        "S0B",
+        "RAW"
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "RAW",
+        "S0B"
+      ],
+      "synced_masks": [
+        5
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "S0B+RAW / LT swaps",
+      "start": [
+        0,
+        2
+      ],
+      "target": "LT",
+      "expected": [
+        "S0B",
+        "LT"
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "LT",
+        "S0B"
+      ],
+      "synced_masks": [
+        3
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "S0B+LT / S0B off cleans LT",
+      "start": [
+        0,
+        1
+      ],
+      "target": "S0B",
+      "expected": [],
+      "status_hex": "00000000",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_CLEANUP",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "S0B+RAW / S0B off cleans RAW",
+      "start": [
+        0,
+        2
+      ],
+      "target": "S0B",
+      "expected": [],
+      "status_hex": "00000000",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_CLEANUP",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "S0B alone / S0B off",
+      "start": [
+        0
+      ],
+      "target": "S0B",
+      "expected": [],
+      "status_hex": "00000000",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_CLEANUP",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "stock / S0B on unchanged",
+      "start": [],
+      "target": "S0B",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_CLEANUP",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "R2 S0B / LT residual: cleaned then LT on",
+      "start": [
+        0
+      ],
+      "target": "LT",
+      "expected": [
+        0,
+        1
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "LT",
+        "S0B"
+      ],
+      "synced_masks": [
+        3
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "R2 S0B / RAW residual: cleaned then RAW on",
+      "start": [
+        0
+      ],
+      "target": "RAW",
+      "expected": [
+        0,
+        2
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "RAW",
+        "S0B"
+      ],
+      "synced_masks": [
+        5
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "R2 S0B+LT / RAW residual: LT off, RAW cleaned and on",
+      "start": [
+        0,
+        1
+      ],
+      "target": "RAW",
+      "expected": [
+        0,
+        2
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "RAW",
+        "S0B"
+      ],
+      "synced_masks": [
+        5
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "R2 S0B+LT / RAW residual: base off clears both pair",
+      "start": [
+        0,
+        1
+      ],
+      "target": "S0B",
+      "expected": [],
+      "status_hex": "00000000",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_CLEANUP",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "R2 S0B+RAW / LT residual: base off clears both pair",
+      "start": [
+        0,
+        2
+      ],
+      "target": "S0B",
+      "expected": [],
+      "status_hex": "00000000",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_CLEANUP",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "R2 S0B+LT / RAW residual: repeated RAW toggle replaces LT",
+      "start": [
+        0,
+        1
+      ],
+      "target": "RAW",
+      "expected": [
+        0,
+        2
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "RAW",
+        "S0B"
+      ],
+      "synced_masks": [
+        5
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "R2 S0B+RAW / LT residual: base off with both residuals",
+      "start": [
+        0,
+        2
+      ],
+      "target": "S0B",
+      "expected": [],
+      "status_hex": "00000000",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_CLEANUP",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "precheck fail / LT not applied",
+      "start": [
+        0
+      ],
+      "target": "LT",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "53396F1D",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "apply fail / LT not applied",
+      "start": [
+        0
+      ],
+      "target": "LT",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "53396F1E",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "apply no-op / LT not applied",
+      "start": [
+        0
+      ],
+      "target": "LT",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "53396F1E",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "partial apply fail / LT rolled back clean",
+      "start": [
+        0
+      ],
+      "target": "LT",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "53396F1E",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "partial apply fail / RAW rolled back clean",
+      "start": [
+        0
+      ],
+      "target": "RAW",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "53396F1E",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "swap partial apply fail / RAW clean, sibling stays off",
+      "start": [
+        0,
+        1
+      ],
+      "target": "RAW",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "53396F1E",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "partial apply fail + rollback restore fail -> RESTORE status",
+      "start": [
+        0
+      ],
+      "target": "LT",
+      "expected": [
+        "S0B"
+      ],
+      "status_hex": "53396F1A",
+      "active": [
+        "S0B"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_restore_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "S0B lost after apply / rollback target",
+      "start": [
+        0
+      ],
+      "target": "LT",
+      "expected": [],
+      "status_hex": "53396F1D",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "restore fail on LT off",
+      "start": [
+        0,
+        1
+      ],
+      "target": "LT",
+      "expected": [
+        "S0B",
+        "LT"
+      ],
+      "status_hex": "53396F1A",
+      "active": [
+        "LT",
+        "S0B"
+      ],
+      "synced_masks": [
+        3
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "Test2 w0fix idx2=0x001A legacy on receives idx",
+      "start": [],
+      "target": "idx2(0x001A)",
+      "expected": [
+        2
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "idx2(0x001A)"
+      ],
+      "synced_masks": [
+        4
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "Test2 w0fix idx2=0x001A legacy off receives idx",
+      "start": [
+        2
+      ],
+      "target": "idx2(0x001A)",
+      "expected": [],
+      "status_hex": "00000000",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "Test2 w0fix idx3=0x0112 14bit photo on",
+      "start": [],
+      "target": "idx3(0x0112)",
+      "expected": [
+        3
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "idx3(0x0112)"
+      ],
+      "synced_masks": [
+        8
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "Test2 w0fix idx3=0x0112 14bit photo off",
+      "start": [
+        3
+      ],
+      "target": "idx3(0x0112)",
+      "expected": [],
+      "status_hex": "00000000",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "Test2 w0fix idx4=0x0113 ARRI K1 on",
+      "start": [],
+      "target": "idx4(0x0113)",
+      "expected": [
+        4
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "idx4(0x0113)"
+      ],
+      "synced_masks": [
+        16
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "Test2 w0fix idx4=0x0113 K1 -> idx5=0x0114 SOFT swap",
+      "start": [
+        4
+      ],
+      "target": "idx5(0x0114)",
+      "expected": [
+        5
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "idx5(0x0114)"
+      ],
+      "synced_masks": [
+        32
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_applied",
+        "__m3_profile_id",
+        "__m3_find_profile",
+        "__indep_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "Test2 w0fix idx5=0x0114 SOFT -> idx4=0x0113 K1 swap",
+      "start": [
+        5
+      ],
+      "target": "idx4(0x0113)",
+      "expected": [
+        4
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "idx4(0x0113)"
+      ],
+      "synced_masks": [
+        16
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_applied",
+        "__m3_profile_id",
+        "__m3_find_profile",
+        "__indep_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "Test2 w0fix idx6=0x011C 1/16000 on",
+      "start": [],
+      "target": "idx6(0x011C)",
+      "expected": [
+        6
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "idx6(0x011C)"
+      ],
+      "synced_masks": [
+        64
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "Test2 w0fix idx6=0x011C 1/16000 off",
+      "start": [
+        6
+      ],
+      "target": "idx6(0x011C)",
+      "expected": [],
+      "status_hex": "00000000",
+      "active": [],
+      "synced_masks": [
+        0
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_profile_id",
+        "__indep_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "Test2 real idx7 RAW on with S0B",
+      "start": [
+        0
+      ],
+      "target": "idx7(0x011E)",
+      "expected": [
+        0,
+        7
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "idx0(0x000B)",
+        "idx7(0x011E)"
+      ],
+      "synced_masks": [
+        129
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__m3_find_profile",
+        "__indep_patch_applied",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__indep_patch_applied",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "Test2 real idx7 RAW off",
+      "start": [
+        0,
+        7
+      ],
+      "target": "idx7(0x011E)",
+      "expected": [
+        0
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "idx0(0x000B)"
+      ],
+      "synced_masks": [
+        1
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "ENTER_PAIR",
+        "__indep_patch_applied",
+        "__m3_restore_profile",
+        "__m3_verify_stock",
+        "__indep_patch_applied",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    },
+    {
+      "lang": "EN",
+      "case": "Test2 real idx2 0x001A is not routed to pair",
+      "start": [
+        0
+      ],
+      "target": "idx2(0x001A)",
+      "expected": [
+        0,
+        2
+      ],
+      "status_hex": "00000000",
+      "active": [
+        "idx0(0x000B)",
+        "idx2(0x001A)"
+      ],
+      "synced_masks": [
+        5
+      ],
+      "persists": 1,
+      "ok": true,
+      "trace": [
+        "__m3_profile_id",
+        "__m3_verify_stock",
+        "__m3_precheck_profile",
+        "__m3_apply_profile",
+        "__m3_sync_indep_mask",
+        "__m3_persist_save"
+      ]
+    }
+  ]
+}

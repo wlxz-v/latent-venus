@@ -1,0 +1,46 @@
+{
+  "CN": {
+    "pkg_bytes": 115344,
+    "pkg_sha256": "cfd70eb492e5691a539326ae555910b5ce46d4ebb870d3611ca2eebf9078105d",
+    "core_sha256": "871f28a034fd95f107a2cbd4becbcf43e73d3b04eca55be663f16dc60d7244fb",
+    "guard_x16": 0,
+    "guard_err": null,
+    "build_rows_err": null,
+    "M3_MODE_COUNT": 16,
+    "M3_INDEP_COUNT": 8,
+    "M3_ROWCOUNT": 25,
+    "tab1_profile_ids_in_row_order": [
+      "0x000B",
+      "0x011D",
+      "0x001A",
+      "0x0112",
+      "0x0113",
+      "0x0114",
+      "0x011C",
+      "0x011E"
+    ],
+    "ok": true
+  },
+  "EN": {
+    "pkg_bytes": 115344,
+    "pkg_sha256": "cfd70eb492e5691a539326ae555910b5ce46d4ebb870d3611ca2eebf9078105d",
+    "core_sha256": "2aac313d13ef84fdc10be457cf48a9aedd8e3596c71cedb7ea45201b15fb04ca",
+    "guard_x16": 0,
+    "guard_err": null,
+    "build_rows_err": null,
+    "M3_MODE_COUNT": 16,
+    "M3_INDEP_COUNT": 8,
+    "M3_ROWCOUNT": 25,
+    "tab1_profile_ids_in_row_order": [
+      "0x000B",
+      "0x011D",
+      "0x001A",
+      "0x0112",
+      "0x0113",
+      "0x0114",
+      "0x011C",
+      "0x011E"
+    ],
+    "ok": true
+  }
+}

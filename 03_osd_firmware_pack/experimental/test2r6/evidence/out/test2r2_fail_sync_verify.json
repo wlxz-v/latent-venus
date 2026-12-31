@@ -1,0 +1,278 @@
+{
+  "old_reproduces_bugs": {
+    "CN": {
+      "ok": true,
+      "detail": {
+        "B1": {
+          "rc_ok": false,
+          "err": null,
+          "lt_now_stock": true,
+          "pre_mask": 3,
+          "pre_sd": 3,
+          "mask": 3,
+          "sd_mask": 3
+        },
+        "B2": {
+          "rc_ok": false,
+          "err": null,
+          "raw_turned_off": true,
+          "pre_mask": 129,
+          "mask": 129,
+          "sd_mask": 129
+        },
+        "B5": {
+          "rc_ok": true,
+          "rc": "0x53396f1c",
+          "k1_now_stock": true,
+          "err": null,
+          "pre_mask": 16,
+          "mask": 16,
+          "sd_mask": 16
+        },
+        "B3": {
+          "rc_ok": true,
+          "rc": "0x53396f1a",
+          "err": null,
+          "mask": 129,
+          "sd_mask": 1
+        },
+        "normal_seq": [
+          [
+            "0xb",
+            "0x0",
+            null,
+            "0x1",
+            "0x1"
+          ],
+          [
+            "0x11d",
+            "0x0",
+            null,
+            "0x3",
+            "0x3"
+          ],
+          [
+            "0x11e",
+            "0x0",
+            null,
+            "0x81",
+            "0x81"
+          ],
+          [
+            "0x11d",
+            "0x0",
+            null,
+            "0x3",
+            "0x3"
+          ]
+        ]
+      }
+    },
+    "EN": {
+      "ok": true,
+      "detail": {
+        "B1": {
+          "rc_ok": false,
+          "err": null,
+          "lt_now_stock": true,
+          "pre_mask": 3,
+          "pre_sd": 3,
+          "mask": 3,
+          "sd_mask": 3
+        },
+        "B2": {
+          "rc_ok": false,
+          "err": null,
+          "raw_turned_off": true,
+          "pre_mask": 129,
+          "mask": 129,
+          "sd_mask": 129
+        },
+        "B5": {
+          "rc_ok": true,
+          "rc": "0x53396f1c",
+          "k1_now_stock": true,
+          "err": null,
+          "pre_mask": 16,
+          "mask": 16,
+          "sd_mask": 16
+        },
+        "B3": {
+          "rc_ok": true,
+          "rc": "0x53396f1a",
+          "err": null,
+          "mask": 129,
+          "sd_mask": 1
+        },
+        "normal_seq": [
+          [
+            "0xb",
+            "0x0",
+            null,
+            "0x1",
+            "0x1"
+          ],
+          [
+            "0x11d",
+            "0x0",
+            null,
+            "0x3",
+            "0x3"
+          ],
+          [
+            "0x11e",
+            "0x0",
+            null,
+            "0x81",
+            "0x81"
+          ],
+          [
+            "0x11d",
+            "0x0",
+            null,
+            "0x3",
+            "0x3"
+          ]
+        ]
+      }
+    }
+  },
+  "new_all_pass": {
+    "CN": {
+      "ok": true,
+      "detail": {
+        "B1": {
+          "rc_ok": true,
+          "err": null,
+          "lt_now_stock": true,
+          "pre_mask": 3,
+          "pre_sd": 3,
+          "mask": 129,
+          "sd_mask": 129
+        },
+        "B2": {
+          "rc_ok": true,
+          "err": null,
+          "raw_turned_off": true,
+          "pre_mask": 129,
+          "mask": 0,
+          "sd_mask": 0
+        },
+        "B5": {
+          "rc_ok": true,
+          "rc": "0x53396f1c",
+          "k1_now_stock": true,
+          "err": null,
+          "pre_mask": 16,
+          "mask": 0,
+          "sd_mask": 0
+        },
+        "B3": {
+          "rc_ok": true,
+          "rc": "0x53396f1a",
+          "err": null,
+          "mask": 1,
+          "sd_mask": 1
+        },
+        "normal_seq": [
+          [
+            "0xb",
+            "0x0",
+            null,
+            "0x1",
+            "0x1"
+          ],
+          [
+            "0x11d",
+            "0x0",
+            null,
+            "0x3",
+            "0x3"
+          ],
+          [
+            "0x11e",
+            "0x0",
+            null,
+            "0x81",
+            "0x81"
+          ],
+          [
+            "0x11d",
+            "0x0",
+            null,
+            "0x3",
+            "0x3"
+          ]
+        ]
+      }
+    },
+    "EN": {
+      "ok": true,
+      "detail": {
+        "B1": {
+          "rc_ok": true,
+          "err": null,
+          "lt_now_stock": true,
+          "pre_mask": 3,
+          "pre_sd": 3,
+          "mask": 129,
+          "sd_mask": 129
+        },
+        "B2": {
+          "rc_ok": true,
+          "err": null,
+          "raw_turned_off": true,
+          "pre_mask": 129,
+          "mask": 0,
+          "sd_mask": 0
+        },
+        "B5": {
+          "rc_ok": true,
+          "rc": "0x53396f1c",
+          "k1_now_stock": true,
+          "err": null,
+          "pre_mask": 16,
+          "mask": 0,
+          "sd_mask": 0
+        },
+        "B3": {
+          "rc_ok": true,
+          "rc": "0x53396f1a",
+          "err": null,
+          "mask": 1,
+          "sd_mask": 1
+        },
+        "normal_seq": [
+          [
+            "0xb",
+            "0x0",
+            null,
+            "0x1",
+            "0x1"
+          ],
+          [
+            "0x11d",
+            "0x0",
+            null,
+            "0x3",
+            "0x3"
+          ],
+          [
+            "0x11e",
+            "0x0",
+            null,
+            "0x81",
+            "0x81"
+          ],
+          [
+            "0x11d",
+            "0x0",
+            null,
+            "0x3",
+            "0x3"
+          ]
+        ]
+      }
+    }
+  }
+}

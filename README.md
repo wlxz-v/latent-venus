@@ -1,5 +1,33 @@
 # latent-venus — DC-S9 FW 0210 · State 8 持久化底座 + SD 卡自启包 + 通用 5 栏多语言 OSD 扩展菜单
 
+## 🎁 2027 新年礼物 · 给仍相信固件有温度的 S9 创作者
+
+> **Latent Venus 实验档 `S9_0210_Test2R6` 发布：ProRes LT ＋ ProRes RAW 同包登场。**
+>
+> 一份提前拆开的新年礼物：**五档满高 ProRes LT** 给创作更多画幅与自由，**原生 ProRes RAW 菜单**为 RAW 工作流迈出实验性一步，两者装进同一份中英双语实验档。它们是**互斥的兄弟档、由系统自动切换，不能同时开启录制**：一个主打多画幅满高，一个探索 C4K 23.98p RAW 路径；同一包内，按创作需要选择。
+>
+> 这份礼物先献给铺路的人。**特别致谢 [`@vetmiker` · PR #9](https://github.com/wlxz-v/latent-venus/pull/9)**：贡献五档满高 ProRes LT 的核心实现与测试套件，让 LT 从想法变成可用的创作档；同场致意 **[`@yshui1` · PR #5/#12](https://github.com/wlxz-v/latent-venus/pull/12)**（陀螺仪 / IBIS、全格式 `UNIV`、12-bit S35）、**[`@andrewkng` · PR #11](https://github.com/wlxz-v/latent-venus/pull/11)**（ARRI LogC3 实时 Log View Assist）、**[`@YlmfGo` · PR #8](https://github.com/wlxz-v/latent-venus/pull/8)**（热重启 OSD 唤醒）。回望 `v1.1.0`，这些相关社区更新也一起介绍：全格式陀螺仪 / IBIS 自动识别、实时监看、唤醒链路修复等，让 S9 的创作能力更完整。
+>
+> **实验档，不是新正式版。** `v1.1.0` 仍是最新稳定正式版；Test2R6 保持版本号 `1.2.5test`。R6 修复 RAW 激活后按原生菜单键回到初始设置 / 重启的对外跳转偏移，Hesperus 中菜单打开与连续导航稳定、状态机 **80/80**；**真机 R6 回测尚未完成**，RAW 实际录制与 NLE 兼容、LT 逐档 HUD 仍待真机确认，普通 Apple ProRes 直选的已知异常也未在本版修复。
+>
+> **提前拆礼物前，请先读[实验说明、风险与验收清单](03_osd_firmware_pack/experimental/test2r6/README.md)。** 下载：[中文实验档 CN ZIP](03_osd_firmware_pack/experimental/test2r6/S9_0210_Test2R6_CN.zip) · [English experimental ZIP](03_osd_firmware_pack/experimental/test2r6/S9_0210_Test2R6_EN.zip)
+
+| 中文宣传图 | English banner |
+| :---: | :---: |
+| [![[Test2R6 中文宣传图]](03_osd_firmware_pack/previews/promo_test2r6_zh_16x9.png)](03_osd_firmware_pack/experimental/test2r6/README.md) | [![[Test2R6 English banner]](03_osd_firmware_pack/previews/promo_test2r6_en_16x9.png)](03_osd_firmware_pack/experimental/test2r6/README.md) |
+
+## 🎁 A 2027 New Year Gift — for the S9 creators who still believe firmware can feel like magic
+
+> **Latent Venus experimental build `S9_0210_Test2R6` is here: ProRes LT + ProRes RAW, both in one package.**
+>
+> An early New Year gift: **five full-height ProRes LT modes** for more creative freedom on set, plus a **native ProRes RAW menu path** as an experimental step into RAW workflows—wrapped together in one bilingual experimental package. They are **mutually exclusive sibling profiles with automatic switching, never simultaneous recording**: one champions full-height formats, the other explores a C4K 23.98p RAW path. One package, two paths—choose what the shot needs.
+>
+> First, a gift of thanks to those who paved the way. **Special tribute to [`@vetmiker` · PR #9](https://github.com/wlxz-v/latent-venus/pull/9)**: the core implementation and test suite for five full-height ProRes LT modes turned an idea into a usable creative format. Also honoring **[`@yshui1` · PR #5/#12](https://github.com/wlxz-v/latent-venus/pull/12)** (gyro/IBIS, full-format `UNIV`, 12-bit S35), **[`@andrewkng` · PR #11](https://github.com/wlxz-v/latent-venus/pull/11)** (ARRI LogC3 live Log View Assist), and **[`@YlmfGo` · PR #8](https://github.com/wlxz-v/latent-venus/pull/8)** (warm-reboot OSD wake). Looking back at `v1.1.0`, these related community updates deserve the spotlight too: full-format gyro/IBIS auto-detection, live monitoring, wake-chain repairs, and more.
+>
+> **Experimental, not a new stable release.** `v1.1.0` remains the latest official release; Test2R6 keeps version `1.2.5test`. R6 fixes the external-branch offset that returned to initial setup or rebooted after pressing the native menu key with RAW active. In Hesperus the menu opens and survives continuous navigation, with the state machine at **80/80**. **R6 real-camera retesting is still pending**; actual RAW recording and NLE compatibility, per-rate LT HUD confirmation, and the known direct stock Apple ProRes selection issue remain open.
+>
+> **Before unwrapping, read the [experimental notes, risks, and acceptance checklist](03_osd_firmware_pack/experimental/test2r6/README.md).** Download: [Chinese experimental ZIP](03_osd_firmware_pack/experimental/test2r6/S9_0210_Test2R6_CN.zip) · [English experimental ZIP](03_osd_firmware_pack/experimental/test2r6/S9_0210_Test2R6_EN.zip)
+
 > **Latent Venus** 是一个 LUMIX DC-S9（FW 0210）/ Venus Engine 固件研究项目。名字取自摄影中的「潜影」（latent image）——能力早已存在于机器之中，只是等待显影。
 
 [中文](#中文) · [English](#english) · [Standalone English Edition (README_EN.md)](README_EN.md) · [v1.1.0 发布说明 (CN/EN)](03_osd_firmware_pack/RELEASE_NOTES_1.1.0.md)
@@ -70,7 +98,8 @@ latent-venus/                                  [根目录：总项目]
 │   ├── prores_fullheight/                     [5 档满高 ProRes LT + 原厂 3 格矢量磁贴 UI + apcs 回放放行源码 · PR #9]
 │   ├── warmboot/ src/ tests/                  [v1.0.6 热重启唤醒修复移植与测试 · PR #8]
 │   ├── decode_s9log.py                        S9LOG.BIN / S9LOG_PREV.BIN 解码器
-│   ├── previews/                              v1.1.0 宣传图（ZH/EN）与 Hesperus 实测截图
+│   ├── experimental/test2r6/                  [🎁 2027 新年礼物实验档 S9_0210_Test2R6 · ProRes LT + RAW · 证据]
+│   ├── previews/                              v1.1.0 / Test2R6 宣传图（ZH/EN）与 Hesperus 实测截图
 │   └── S9_0210_1.0.9_*.zip ...                历史版本归档（1.0.9 / 1.0.6 / 1.0.5 / 1.0.3 / 1.0.1 / Beta / RC37 / RC31）
 ├── 04_osd_developer_docs/                     [④ OSD 开发者文档（12 份手册）]
 └── 05_android_base_flasher/                   [⑤ Android 手机端底座刷写 App（v2.2.1 · 双语 · Material Design 3）]
@@ -104,6 +133,7 @@ latent-venus/                                  [根目录：总项目]
 | `02_sd_autostart_packs/arri_va_fix/` | ARRI LogC3 实时 Log View Assist（@andrewkng · PR #11） | **真机已验证实时监看；已合入 `v1.1.0`** |
 | `02_sd_autostart_packs/gyro_ibis_logger/` | 陀螺仪 + IBIS 记录器 v1.7 / `UNIV` / `12-bit S35`（@yshui1 · PR #5/#12） | `6K30`/`6KOG`/`6K65` 已上机；`UNIV` 已合入 `v1.1.0` |
 | `03_osd_firmware_pack/` | 通用 5 栏多语言 OSD（**`v1.1.0`**，**8 文件**，5 档满高 ProRes LT + 原厂 3 格磁贴 UI + `apcs` 回放放行 + ARRI VA + `UNIV` + `S9AUTO` v3 唤醒修复 + 4 HFR + SDR104 + `1/16000s`） | **实机验证正常** |
+| `03_osd_firmware_pack/experimental/test2r6/` | 🎁 **2027 新年礼物实验档 `S9_0210_Test2R6`**（`1.2.5test`，CN/EN 8 文件；ProRes LT + ProRes RAW 同包、互斥双档） | **实验档**：Hesperus 状态机 80/80、RAW shim 逐支校验通过；真机 R6 回测待完成 |
 | `04_osd_developer_docs/` | 12 份开发者手册（2026-12-16 基线镜像） | 参考镜像 |
 | `05_android_base_flasher/` | Android 手机端底座刷写与串口开关 App（`v2.2.1`，双语，Material Design 3） | 离线构建与校验通过；OTG 持续适配中 |
 

@@ -1,5 +1,13 @@
 # 03_osd_firmware_pack — S9 通用 5 栏多语言 OSD 固件包 / Universal 5-Tab Multi-Language OSD Pack
 
+## 🎁 2027 新年礼物 · `S9_0210_Test2R6` 实验档
+
+**ProRes LT ＋ ProRes RAW 同包登场。** 一份提前拆开的新年礼物：五档满高 ProRes LT 的创作自由，加上原生 ProRes RAW 菜单的实验性一步，装进同一份 CN/EN 实验档；两档互斥、自动切换，不能同时录制。特别致谢 **[`@vetmiker` · PR #9](https://github.com/wlxz-v/latent-venus/pull/9)** 贡献五档满高 ProRes LT 的核心实现与测试；同场致意 **`@yshui1`（PR #5/#12）**、**`@andrewkng`（PR #11）**、**`@YlmfGo`（PR #8）**，全格式陀螺仪 / IBIS `UNIV`、ARRI LogC3 实时监看与热重启唤醒修复等相关社区更新也一起介绍。
+
+**这是实验档，不是新的正式版**：`v1.1.0` 仍是最新稳定版，Test2R6 保持 `1.2.5test`。R6 修正 RAW 激活后按原生菜单键回到初始设置 / 重启的跳转偏移，Hesperus 状态机 **80/80**、RAW shim 逐支校验通过；**真机 R6 回测、RAW 实际录制与 NLE 兼容、LT 逐档 HUD 待确认**，普通 Apple ProRes 直选已知异常未修复。请先读 **[实验说明、已知问题与验收清单](experimental/test2r6/README.md)**。下载 **[CN 实验档](experimental/test2r6/S9_0210_Test2R6_CN.zip)** · **[EN experimental build](experimental/test2r6/S9_0210_Test2R6_EN.zip)**。
+
+![Test2R6 2027 新年礼物中文宣传图](previews/promo_test2r6_zh_16x9.png)
+
 [中文](#中文) · [English](#english) · [v1.1.0 发布说明 (CN/EN)](RELEASE_NOTES_1.1.0.md)
 
 ![Latent Venus v1.1.0 宣传图](previews/promo_v110_zh_16x9.png)
@@ -14,6 +22,7 @@
 
 | 语言 / 版本 | 压缩包 | 大小 | `S9CORE.BIN` | 状态 |
 | --- | --- | ---: | ---: | --- |
+| **🎁 实验档（2027 新年礼物 · `Test2R6`）** | [CN](experimental/test2r6/S9_0210_Test2R6_CN.zip) / [EN](experimental/test2r6/S9_0210_Test2R6_EN.zip) | `77,987 / 78,152 B`（各 8 文件） | `44,584 / 44,644 B` | **实验档 · `1.2.5test`**：ProRes LT ＋ ProRes RAW 同包（互斥双档）；Hesperus 状态机 80/80、RAW shim 分支校验通过；**真机 R6 回测待完成** |
 | **中文界面 · 最新正式版（`v1.1.0`）** | [S9_0210_1.1.0_CN.zip](S9_0210_1.1.0_CN.zip) | `73,755 B` (8 文件) | `41,232 B` | **核心实机验证 + 全格式 `UNIV` (`9dc0332`) 已更新** · PR #8/#9/#11/#12 + 原厂 3 格矢量磁贴 + `apcs` 回放放行 |
 | **English UI · Latest Release (`v1.1.0`)** | [S9_0210_1.1.0_EN.zip](S9_0210_1.1.0_EN.zip) | `73,901 B` (8 文件) | `41,280 B` | **Core camera verified + full-format `UNIV` (`9dc0332`)** · pure ASCII, same `v1.1.0` feature set |
 | **上一版归档（`v1.0.9`，7 文件）** | [CN](S9_0210_1.0.9_CN.zip) / [EN](S9_0210_1.0.9_EN.zip) | `54.5 / 54.6 KB` | `41.2 KB` | 不含 ProRes LT、ARRI VA 与 `UNIV` 陀螺仪集成 |
@@ -65,6 +74,14 @@
 ---
 
 ## English
+
+### 🎁 2027 New Year Gift — `S9_0210_Test2R6` Experimental Build
+
+**ProRes LT + ProRes RAW, both in one package.** An early New Year gift: five full-height ProRes LT modes plus an experimental step toward a native ProRes RAW menu, wrapped together in one CN/EN experimental build. The two profiles are mutually exclusive siblings with automatic switching—never simultaneous recording. **Special tribute to [`@vetmiker` · PR #9](https://github.com/wlxz-v/latent-venus/pull/9)** for the core implementation and test suite behind five full-height ProRes LT modes; also honoring **`@yshui1` (PR #5/#12)**, **`@andrewkng` (PR #11)**, and **`@YlmfGo` (PR #8)**. Related community updates—full-format gyro/IBIS `UNIV`, ARRI LogC3 live View Assist, and warm-reboot wake repairs—are introduced alongside this release.
+
+**Experimental, not a new stable release:** `v1.1.0` remains the latest stable build; Test2R6 keeps version `1.2.5test`. R6 fixes the external-branch offset that sent the native menu key back to initial setup or reboot after RAW activation. Hesperus state machine **80/80** and RAW shim branch checks pass; **R6 real-camera retesting, actual RAW recording and NLE compatibility, and per-rate LT HUD checks remain pending**, and the known direct stock Apple ProRes selection issue is unchanged. Read the **[experimental notes, known issues, and acceptance checklist](experimental/test2r6/README.md)** first. Download **[CN experimental build](experimental/test2r6/S9_0210_Test2R6_CN.zip)** · **[EN experimental build](experimental/test2r6/S9_0210_Test2R6_EN.zip)**.
+
+![Test2R6 2027 New Year Gift English banner](previews/promo_test2r6_en_16x9.png)
 
 ![Latent Venus v1.1.0 English Banner](previews/promo_v110_en_16x9.png)
 
