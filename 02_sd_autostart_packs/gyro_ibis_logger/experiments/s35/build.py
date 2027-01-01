@@ -10,13 +10,14 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests")]
 import layout as L
 
 
-def build(name, diagnostic=False):
+def build(name, diagnostic=False, usb_high=False):
     """Build one profile per process so cached ARM64 assemblies stay isolated."""
-    L.configure_s35(name, diagnostic)
+    L.configure_s35(name, diagnostic, usb_high)
     import camera_model as model
 
     files, manifest = model.FILES, model.MANIFEST
-    tested = name == "A443" and not diagnostic
+    # The camera-tested A443 had the stock autofocus row. No current build is camera-tested.
+    tested = False
     manifest.update(
         camera_tested=tested,
         camera_tested_modes=[name] if tested else [],
@@ -40,7 +41,7 @@ def build(name, diagnostic=False):
         sensor_driver="0x0D",
         adc_bits=12,
         selector_checks={hex(a): hex(v) for a, v in L.ANA_GUARDS},
-        expected_vertical_pair=[543, 1536],
+        expected_vertical_pair=[535, 1544],
     )
     manifest["logger_change"]["effect"] = "Only combined JSONL. Skip unmatched or unsynchronized clips."
     manifest["video_" + name] = info
@@ -58,11 +59,15 @@ def build(name, diagnostic=False):
             "tile_columns_address": hex(L.FULL_TILES),
             "driver_word": hex(L.ACTIVE_DRIVER),
         }
-    count = {"A443": 82, "A465": 83, "B443": 97, "B465": 118}[name]
+    count = {"A443": 83, "A465": 84, "B443": 98, "B465": 119}[name] + 2 * usb_high
     assert len({a for a, _, _ in words}) == len(words) == count
     assert files["S9GYRO.DAT"][:4] == name.encode()
     verify(model, words, count)
-    dest_name = name + ("-diag" if diagnostic else "")
+    dest_name = name + ("-USB960" if usb_high else "") + ("-diag" if diagnostic else "")
+    if usb_high:
+        assert set(L.USB_HIGH_WORDS) <= set(words)
+        manifest["pack"] = "experimental_" + dest_name
+        manifest["usb_high"] = "size table 1440x1080, gives 1440x960 JPEG over USB"
     manifest["diagnostic"] = diagnostic
     dest = HERE / "dist" / dest_name
     dest.mkdir(parents=True, exist_ok=True)
@@ -74,8 +79,9 @@ def build(name, diagnostic=False):
 
 
 def verify(model, words, count):
-    assert (0x11CCC3C10, 0xF94023E0528056B4, 0xF94023E0528043F4) in words
-    assert (0x11E3F5118, 0xC0B200000, 0xC0C4C0000) in words
+    assert (0x11CCC3C10, 0xF94023E0528056B4, 0xF94023E0528042F4) in words
+    assert (0x11E3F5118, 0xC0B200000, 0xC0C5C0000) in words
+    assert (0x11E3F5128, 0xC00020053000D, 0xC00020055000D) in words
     for a, v in L.ANA_GUARDS:
         cam = model.Camera(None)
         cam.uc.mem_write(a, struct.pack("<I", v ^ 1))
@@ -170,5 +176,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=build.__doc__)
     parser.add_argument("mode", choices=L.ANA)
     parser.add_argument("--diagnostic", action="store_true", help="add clip decision details to S9GYRO.TXT")
+    parser.add_argument("--usb-high", action="store_true", help="raise USB live view High from 1280 to 1440 wide")
     args = parser.parse_args()
-    build(args.mode, args.diagnostic)
+    build(args.mode, args.diagnostic, args.usb_high)

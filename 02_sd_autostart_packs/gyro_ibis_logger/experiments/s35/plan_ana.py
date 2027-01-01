@@ -12,6 +12,17 @@ import mlmode_s9 as M
 COLS = 0x11E675FC0
 
 BASE = 0x11E3F5098  # native 12-bit driver 0x0D
+# First autofocus row in the readout and its pitch. Stock 1x1 drivers 12, 13 and 14 keep
+# (vertical start + first row) % 12 == 8. Otherwise a 12-row line pattern is recorded.
+AF_ROW, AF_ROW_STOCK, AF_PITCH = 0x92, 83, 12
+# Read 8 rows beyond each side of the centered 3072-row crop. Without them the image
+# processor runs off the end of the readout and the last 6 rows are wrong.
+SPARE = 16
+ACTIVE = 3072 + SPARE
+START_STOCK, START = 693, 693 - (ACTIVE - 2772) // 2
+AF_ROW_NEW = 85
+assert (START + AF_ROW_NEW - START_STOCK - AF_ROW_STOCK) % AF_PITCH == 0
+
 HEIGHTS = {0x16: 2800, 0x32: 2814, 0x3C: 2772, 0x82: 2848}
 
 TWO = ((0x11D627F08, 0x11D630168, 0x11D632920), (0x11D628A48, 0x11D630028, 0x11D6328E0))
@@ -52,12 +63,14 @@ def generate_ana(name, p, q):
         assert read("II", addr + 8) == (slot, fps)
     assert read("QQ", 0x11E3F52D8 + 13 * 16) == (13, BASE)
     assert read("HH", BASE + 0x3A) == (4160, 2772)
-    ops += [("u16", BASE + off, old + 300, old) for off, old in HEIGHTS.items()]
+    ops += [("u16", BASE + off, old + ACTIVE - 2772, old) for off, old in HEIGHTS.items()]
 
     def mov(va, reg, before, after):
         ops.append(("u32", va, M._enc_movz(reg, after), M._enc_movz(reg, before)))
 
-    mov(0x11CCC3C10, 20, 693, 543)
+    mov(0x11CCC3C10, 20, START_STOCK, START)
+    assert read("3H", BASE + AF_ROW) == (AF_ROW_STOCK, 2, AF_PITCH)
+    ops.append(("u16", BASE + AF_ROW, AF_ROW_NEW, AF_ROW_STOCK))
     # 4:3 column of the APS-C crop blocks. No shared 16:9 rows.
     for va in (0x11E3D7950, 0x11E3D79F8):
         assert read("II", va) == (3536, 2656)
@@ -111,7 +124,7 @@ def generate_ana(name, p, q):
     return {
         "name": name,
         "frame": [w, h],
-        "sensor_target": [4160, h],
+        "sensor_target": [4160, ACTIVE],
         "scratch_hex": tiles.hex(),
         "scratch_va": hex(COLS),
         "firmware_words": words,
