@@ -87,6 +87,18 @@ Device logs, decoded text and emulator outputs are in [`v1.3.1/evidence/`](03_os
 
 > **Troubleshooting**: if the menu cannot be woken, first remove the eight mod files and power-cycle. If the problem persists, restore factory settings in the camera, power off and disconnect USB, remove card and battery for ~30 seconds, boot once without the card, then power off, reinsert the card, select video M mode and boot. Include reproduction details, chosen language pack and `S9LOG.BIN` / `S9LOG_PREV.BIN` when reporting. Decode logs with `python -X utf8 decode_wake_diag_log.py S9LOG.BIN > S9LOG.txt` (decoder ships with v1.3.1).
 
+## Optional ProRes LTC build (experimental)
+
+**QUALITY → ProRes LTC 24p** is off by default. When enabled, the S9 reads right-channel LTC while idle and sets its FREE RUN clock. The camera writes timecode directly to the ProRes MOV `tmcd` track. With lock, both recorded channels carry the left-channel microphone mix. Without lock, stereo passes through unchanged. HEVC is unaffected.
+
+1. Build the [optional 1.3.1 package](03_osd_firmware_pack/src/prores_ltc/README.md). Standard ZIPs omit this feature.
+2. Set the **RØDE Wireless PRO** to TC1 at 23.98. Connect the receiver to MIC with a stereo 3.5 mm TRS cable. Turn plug-in power off.
+3. Select 59.94 Hz, ProRes 23.98p, FREE RUN, non-drop and 48 kHz stereo. Enable ProRes & All-I, LT if needed, and ProRes LTC 24p. Wait about ten seconds before recording.
+
+**Mute playback until checked.** Missing or lost lock can leave loud LTC on the right. Keep the transmitter WAVs for separate microphones.
+
+Tested on DC-S9 firmware 2.1 with the Wireless PRO. Short 23.98p 422, HQ and LT clips had continuous timecode and no detectable LTC tone. Unplugging the receiver preserved stereo. Other right-channel LTC generators may work but are untested. True 24.00p has only emulator coverage. Exact receiver alignment and long-term drift were not measured.
+
 ## Repository layout
 
 ```text

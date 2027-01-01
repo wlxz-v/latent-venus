@@ -1,5 +1,7 @@
+import argparse
 import hashlib
 import json
+from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -21,7 +23,44 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def write_pack(members, target, files):
+    with ZipFile(target, "w") as archive:
+        for member in members:
+            archive.writestr(member, files[member.filename])
+    manifest = {member: digest(data) for member, data in files.items()}
+    manifest[target.name] = digest(target.read_bytes())
+    target.with_suffix(".json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+
+
+def build_ltc(output):
+    # 1.3.1 has its own loader and gyro module. Never mix with the 1.0.6 packs.
+    import prores_ltc
+
+    packs = {}
+    for lang, expected in prores_ltc.pins.items():
+        original = ROOT / "v1.3.1" / f"S9_0210_1.3.1_{lang}.zip"
+        data = original.read_bytes()
+        if digest(data) != expected:
+            raise ValueError(original)
+        with ZipFile(BytesIO(data)) as source:
+            files = {name: source.read(name) for name in source.namelist()}
+            target = output / f"{original.stem}_ltc.zip"
+            packs[target] = (source.infolist(), files)
+    symbols = prores_ltc.apply([files for _, files in packs.values()])
+    output.mkdir(parents=True, exist_ok=True)
+    for target, (members, files) in packs.items():
+        write_pack(members, target, files)
+    return dict.fromkeys(packs, symbols)
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--prores-ltc", action="store_true", help="build 1.3.1 EN/CN with optional LTC")
+    if parser.parse_args().prores_ltc:
+        for target in build_ltc(ROOT / "dist" / "ltc131"):
+            print(target)
+        return
+
     loader, metadata = build_s9auto()
     print(len(loader), digest(loader), metadata["headroom_bytes"])
     OUTPUT.mkdir(exist_ok=True)
@@ -34,12 +73,7 @@ def main():
                 raise ValueError(source.namelist())
             files = {member: source.read(member) for member in MEMBER_ORDER}
             files["S9AUTO.BIN"] = loader
-            with ZipFile(target, "w") as archive:
-                for member, data in files.items():
-                    archive.writestr(source.getinfo(member), data)
-        manifest = {member: digest(data) for member, data in files.items()}
-        manifest[name] = digest(target.read_bytes())
-        target.with_suffix(".json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+            write_pack(source.infolist(), target, files)
     (OUTPUT / "S9AUTO.BIN").write_bytes(loader)
 
 
