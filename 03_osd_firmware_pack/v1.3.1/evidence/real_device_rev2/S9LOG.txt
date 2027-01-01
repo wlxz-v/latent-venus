@@ -1,0 +1,128 @@
+S9LOG v1 | capacity=256 | total_seq=126 | boot_cnt=4 | bytes=2064
+----------------------------------------------------------------------------------------
+#00000 [HK=0,WA=0                     ] BOOT           wake_or_mode=0x0003 boot_or_qual=0x00000001
+#00001 [HK=0,WA=0                     ] PERSIST_STATUS cfg_mode=0x0000 cfg_src=1 sd_retry=0 ext=0x00B0
+#00002 [HK=0,WA=0                     ] D0_PHASE       phase=0x10 AFTER_LOG_INIT detail=0x00000000
+#00003 [HK=0,WA=0                     ] D5_ALLOC_RAW   raw=0x00011960F000 (bits47..32=0x0001, low32=0x1960F000)
+#00004 [HK=0,WA=0                     ] D6_ALLOC_ALIGNED aligned=0x00011960F000 (bits47..32=0x0001, low32=0x1960F000)
+#00005 [HK=0,WA=0                     ] D7_ALLOC_H     H=0x0001195BF000 (bits47..32=0x0001, low32=0x195BF000)
+#00006 [HK=0,WA=0                     ] D8_ALLOC_CTX   mplid=0x0000 alloc_status=OK
+#00007 [HK=0,WA=0                     ] D9_PREOSD      preosd_stage=1 early_acquire_rc=0x00000000 (OK)
+#00008 [HK=0,WA=0                     ] D0_PHASE       phase=0x11 AFTER_GYRO_LOAD detail=0x00000000
+#00009 [HK=1,WA=0                     ] D0_PHASE       phase=0x12 AFTER_PREPARE rc=arg1 detail=0x00000000
+#00010 [HK=1,WA=0                     ] D0_PHASE       phase=0x13 BEFORE_BOOT_REPLAY detail=0x00000000
+#00011 [HK=1,WA=0                     ] D0_PHASE       phase=0x14 AFTER_SYNC_INDEP_MASK detail=0x00000000
+#00012 [HK=1,WA=0                     ] D0_PHASE       phase=0x15 AFTER_OSD_ACQUIRE_OK fb_lo=arg1 detail=0x1960F000
+#00013 [HK=1,WA=0                     ] D3_HOOK_FIRST  hook_calls=1 snap=0x0000186C(REC_NONZERO=0 UI_MODE_BUSY_NONZERO=0 UI_STATE0_EQ1=1 UI_STATE10_EQ1=1 UI_STATE1C_NONZERO=0 INIT_DONE=1 OPEN=0 REQ=0 DBL_TICKS=0 DRAIN=0 ACT_BUSY=0 HOOK_ON=1 WAKE_ARMED=0 WAKE_KEY=3 D4_SEQ=0)
+#00014 [HK=1,WA=0                     ] D0_PHASE       phase=0x16 BEFORE_MAIN packed=arg1 detail=0x00030101 init_done=1 hook_on=1 wake_key=3
+#00015 [HK=1,WA=2                     ] WAKE_REQ       wake=3 hook_seen=1 open=0 boot_gest=0x0000 armed=2
+#00016 [HK=1,WA=2                     ] WAKE_GATE_SAMPLE diag=2 plane_last=6 ui0=1 ui10=1 ui1c=0 mode_busy=0
+#00017 [HK=1,WA=2                     ] WAKE_PLANE_ACT act=OSD_REFRESH wait_ticks=0 sent_at=0
+#00018 [HK=1,WA=2                     ] WAKE_PLANE_ACT act=P06_PLANE_END wait_ticks=3 sent_at=0
+#00019 [OPEN,HK=1,WA=2                ] WAKE_OPEN_OK   active=0x0000 diag=3
+#00020 [OPEN,HK=1,WA=2                ] OSD_GUARD      kind=HB plane=6 attr0A=4 attr9=0xFF present_err=0 recover=0
+#00021 [OPEN,HK=1,WA=2                ] OSD_GUARD      kind=HB plane=6 attr0A=4 attr9=0xFF present_err=0 recover=0
+#00022 [HK=1,WA=1                     ] WAKE_CLOSE     close_reason=1 restore_err=0
+#00023 [HK=1,WA=2                     ] WAKE_REQ       wake=3 hook_seen=1 open=0 boot_gest=0x0000 armed=2
+#00024 [HK=1,WA=2                     ] WAKE_GATE_SAMPLE diag=2 plane_last=6 ui0=1 ui10=1 ui1c=0 mode_busy=0
+#00025 [HK=1,WA=2                     ] WAKE_PLANE_ACT act=OSD_REFRESH wait_ticks=0 sent_at=0
+#00026 [HK=1,WA=2                     ] WAKE_PLANE_ACT act=P06_PLANE_END wait_ticks=3 sent_at=0
+#00027 [OPEN,HK=1,WA=2                ] WAKE_OPEN_OK   active=0x0000 diag=3
+#00028 [OPEN,HK=1,WA=2                ] OSD_GUARD      kind=HB plane=6 attr0A=4 attr9=0xFF present_err=0 recover=0
+#00029 [HK=1,WA=1                     ] WAKE_CLOSE     close_reason=1 restore_err=0
+#00030 [HK=1,WA=1                     ] BLACKBOX_PREV  archived prev_boot=1 prev_seq=8
+#00031 [HK=1,WA=1                     ] HOOK_ALIVE     hook_calls=15 drain=0 armed=1 hook_on=1 init_done=1
+#00032 [HK=1,WA=2                     ] WAKE_REQ       wake=3 hook_seen=1 open=0 boot_gest=0x0000 armed=2
+#00033 [HK=1,WA=2                     ] WAKE_GATE_SAMPLE diag=2 plane_last=6 ui0=1 ui10=1 ui1c=0 mode_busy=0
+#00034 [HK=1,WA=2                     ] WAKE_PLANE_ACT act=OSD_REFRESH wait_ticks=0 sent_at=0
+#00035 [HK=1,WA=2                     ] WAKE_PLANE_ACT act=P06_PLANE_END wait_ticks=3 sent_at=0
+#00036 [OPEN,HK=1,WA=2                ] WAKE_OPEN_OK   active=0x0000 diag=3
+#00037 [OPEN,HK=1,WA=2                ] OSD_GUARD      kind=HB plane=6 attr0A=4 attr9=0xFF present_err=0 recover=0
+#00038 [HK=1,WA=1                     ] WAKE_CLOSE     close_reason=1 restore_err=0
+#00039 [HK=1,WA=2                     ] WAKE_REQ       wake=3 hook_seen=1 open=0 boot_gest=0x0000 armed=2
+#00040 [HK=1,WA=2                     ] WAKE_GATE_SAMPLE diag=2 plane_last=6 ui0=1 ui10=1 ui1c=0 mode_busy=0
+#00041 [HK=1,WA=2                     ] WAKE_PLANE_ACT act=OSD_REFRESH wait_ticks=0 sent_at=0
+#00042 [HK=1,WA=2                     ] WAKE_PLANE_ACT act=P06_PLANE_END wait_ticks=3 sent_at=0
+#00043 [OPEN,HK=1,WA=2                ] WAKE_OPEN_OK   active=0x0000 diag=3
+#00044 [OPEN,HK=1,WA=2                ] OSD_GUARD      kind=HB plane=6 attr0A=4 attr9=0xFF present_err=0 recover=0
+#00045 [HK=1,WA=1                     ] WAKE_CLOSE     close_reason=1 restore_err=0
+#00046 [HK=0,WA=1                     ] BOOT           wake_or_mode=0x0003 boot_or_qual=0x00000002
+#00047 [HK=0,WA=1                     ] PERSIST_STATUS cfg_mode=0x0000 cfg_src=1 sd_retry=0 ext=0x00B0
+#00048 [HK=0,WA=1                     ] D0_PHASE       phase=0x10 AFTER_LOG_INIT detail=0x00000000
+#00049 [HK=0,WA=1                     ] D5_ALLOC_RAW   raw=0x00011960F000 (bits47..32=0x0001, low32=0x1960F000)
+#00050 [HK=0,WA=1                     ] D6_ALLOC_ALIGNED aligned=0x00011960F000 (bits47..32=0x0001, low32=0x1960F000)
+#00051 [HK=0,WA=1                     ] D7_ALLOC_H     H=0x0001195BF000 (bits47..32=0x0001, low32=0x195BF000)
+#00052 [HK=0,WA=1                     ] D8_ALLOC_CTX   mplid=0x0000 alloc_status=OK
+#00053 [HK=0,WA=1                     ] D9_PREOSD      preosd_stage=1 early_acquire_rc=0x00000000 (OK)
+#00054 [HK=0,WA=1                     ] D0_PHASE       phase=0x11 AFTER_GYRO_LOAD detail=0x00000000
+#00055 [HK=1,WA=0                     ] D0_PHASE       phase=0x12 AFTER_PREPARE rc=arg1 detail=0x00000000
+#00056 [HK=1,WA=0                     ] D0_PHASE       phase=0x13 BEFORE_BOOT_REPLAY detail=0x00000000
+#00057 [HK=1,WA=0                     ] D0_PHASE       phase=0x14 AFTER_SYNC_INDEP_MASK detail=0x00000000
+#00058 [HK=1,WA=0                     ] D0_PHASE       phase=0x15 AFTER_OSD_ACQUIRE_OK fb_lo=arg1 detail=0x1960F000
+#00059 [HK=1,WA=0                     ] D0_PHASE       phase=0x16 BEFORE_MAIN packed=arg1 detail=0x00030101 init_done=1 hook_on=1 wake_key=3
+#00060 [HK=1,WA=0                     ] D3_HOOK_FIRST  hook_calls=1 snap=0x0000186C(REC_NONZERO=0 UI_MODE_BUSY_NONZERO=0 UI_STATE0_EQ1=1 UI_STATE10_EQ1=1 UI_STATE1C_NONZERO=0 INIT_DONE=1 OPEN=0 REQ=0 DBL_TICKS=0 DRAIN=0 ACT_BUSY=0 HOOK_ON=1 WAKE_ARMED=0 WAKE_KEY=3 D4_SEQ=0)
+#00061 [HK=1,WA=2                     ] WAKE_REQ       wake=3 hook_seen=1 open=0 boot_gest=0x0000 armed=2
+#00062 [HK=1,WA=2                     ] WAKE_GATE_SAMPLE diag=2 plane_last=6 ui0=1 ui10=1 ui1c=0 mode_busy=0
+#00063 [HK=1,WA=2                     ] WAKE_PLANE_ACT act=OSD_REFRESH wait_ticks=0 sent_at=0
+#00064 [HK=1,WA=2                     ] WAKE_PLANE_ACT act=P06_PLANE_END wait_ticks=3 sent_at=0
+#00065 [OPEN,HK=1,WA=2                ] WAKE_OPEN_OK   active=0x0000 diag=3
+#00066 [OPEN,HK=1,WA=2                ] OSD_GUARD      kind=HB plane=6 attr0A=4 attr9=0xFF present_err=0 recover=0
+#00067 [OPEN,HK=1,WA=2                ] OSD_GUARD      kind=HB plane=6 attr0A=4 attr9=0xFF present_err=0 recover=0
+#00068 [HK=1,WA=1                     ] WAKE_CLOSE     close_reason=1 restore_err=0
+#00069 [HK=1,WA=1                     ] HOOK_ALIVE     hook_calls=5 drain=0 armed=1 hook_on=1 init_done=1
+#00070 [HK=1,WA=2                     ] WAKE_REQ       wake=3 hook_seen=1 open=0 boot_gest=0x0000 armed=2
+#00071 [HK=1,WA=2                     ] WAKE_GATE_SAMPLE diag=2 plane_last=6 ui0=1 ui10=1 ui1c=0 mode_busy=0
+#00072 [HK=1,WA=2                     ] WAKE_PLANE_ACT act=OSD_REFRESH wait_ticks=0 sent_at=0
+#00073 [HK=1,WA=2                     ] WAKE_PLANE_ACT act=P06_PLANE_END wait_ticks=3 sent_at=0
+#00074 [OPEN,HK=1,WA=2                ] WAKE_OPEN_OK   active=0x0000 diag=3
+#00075 [OPEN,HK=1,WA=2                ] OSD_GUARD      kind=HB plane=6 attr0A=4 attr9=0xFF present_err=0 recover=0
+#00076 [HK=1,WA=1                     ] WAKE_CLOSE     close_reason=1 restore_err=0
+#00077 [HK=0,WA=1                     ] BOOT           wake_or_mode=0x0003 boot_or_qual=0x00000003
+#00078 [HK=0,WA=1                     ] PERSIST_STATUS cfg_mode=0x0000 cfg_src=1 sd_retry=0 ext=0x00B0
+#00079 [HK=0,WA=1                     ] D0_PHASE       phase=0x10 AFTER_LOG_INIT detail=0x00000000
+#00080 [HK=0,WA=1                     ] D5_ALLOC_RAW   raw=0x00011960F000 (bits47..32=0x0001, low32=0x1960F000)
+#00081 [HK=0,WA=1                     ] D6_ALLOC_ALIGNED aligned=0x00011960F000 (bits47..32=0x0001, low32=0x1960F000)
+#00082 [HK=0,WA=1                     ] D7_ALLOC_H     H=0x0001195BF000 (bits47..32=0x0001, low32=0x195BF000)
+#00083 [HK=0,WA=1                     ] D8_ALLOC_CTX   mplid=0x0000 alloc_status=OK
+#00084 [HK=0,WA=1                     ] D9_PREOSD      preosd_stage=1 early_acquire_rc=0x00000000 (OK)
+#00085 [HK=0,WA=1                     ] D0_PHASE       phase=0x11 AFTER_GYRO_LOAD detail=0x00000000
+#00086 [HK=1,WA=0                     ] D0_PHASE       phase=0x12 AFTER_PREPARE rc=arg1 detail=0x00000000
+#00087 [HK=1,WA=0                     ] D0_PHASE       phase=0x13 BEFORE_BOOT_REPLAY detail=0x00000000
+#00088 [HK=1,WA=0                     ] D0_PHASE       phase=0x14 AFTER_SYNC_INDEP_MASK detail=0x00000000
+#00089 [HK=1,WA=0                     ] D0_PHASE       phase=0x15 AFTER_OSD_ACQUIRE_OK fb_lo=arg1 detail=0x1960F000
+#00090 [HK=1,WA=0                     ] D0_PHASE       phase=0x16 BEFORE_MAIN packed=arg1 detail=0x00030101 init_done=1 hook_on=1 wake_key=3
+#00091 [HK=1,WA=0                     ] D3_HOOK_FIRST  hook_calls=1 snap=0x0000186C(REC_NONZERO=0 UI_MODE_BUSY_NONZERO=0 UI_STATE0_EQ1=1 UI_STATE10_EQ1=1 UI_STATE1C_NONZERO=0 INIT_DONE=1 OPEN=0 REQ=0 DBL_TICKS=0 DRAIN=0 ACT_BUSY=0 HOOK_ON=1 WAKE_ARMED=0 WAKE_KEY=3 D4_SEQ=0)
+#00092 [HK=1,WA=0                     ] HOOK_ALIVE     hook_calls=1 drain=0 armed=0 hook_on=1 init_done=1
+#00093 [HK=1,WA=2                     ] WAKE_REQ       wake=3 hook_seen=1 open=0 boot_gest=0x0000 armed=2
+#00094 [HK=1,WA=2                     ] WAKE_GATE_SAMPLE diag=2 plane_last=6 ui0=1 ui10=1 ui1c=0 mode_busy=0
+#00095 [HK=1,WA=2                     ] WAKE_PLANE_ACT act=OSD_REFRESH wait_ticks=0 sent_at=0
+#00096 [HK=1,WA=2                     ] WAKE_PLANE_ACT act=P06_PLANE_END wait_ticks=3 sent_at=0
+#00097 [OPEN,HK=1,WA=2                ] WAKE_OPEN_OK   active=0x0000 diag=3
+#00098 [OPEN,HK=1,WA=2                ] OSD_GUARD      kind=HB plane=2 attr0A=4 attr9=0xFF present_err=0 recover=0
+#00099 [HK=1,WA=1                     ] WAKE_CLOSE     close_reason=1 restore_err=0
+#00100 [HK=1,WA=2                     ] WAKE_REQ       wake=3 hook_seen=1 open=0 boot_gest=0x0000 armed=2
+#00101 [HK=1,WA=2                     ] WAKE_GATE_SAMPLE diag=2 plane_last=6 ui0=1 ui10=1 ui1c=0 mode_busy=0
+#00102 [HK=1,WA=2                     ] WAKE_PLANE_ACT act=OSD_REFRESH wait_ticks=0 sent_at=0
+#00103 [OPEN,HK=1,WA=2                ] WAKE_OPEN_OK   active=0x0000 diag=3
+#00104 [OPEN,HK=1,WA=2                ] OSD_GUARD      kind=HB plane=6 attr0A=4 attr9=0xFF present_err=0 recover=0
+#00105 [HK=1,WA=1                     ] WAKE_CLOSE     close_reason=1 restore_err=0
+#00106 [HK=0,WA=2                     ] BOOT           wake_or_mode=0x0003 boot_or_qual=0x00000004
+#00107 [HK=0,WA=2                     ] PERSIST_STATUS cfg_mode=0x0000 cfg_src=1 sd_retry=0 ext=0x00B0
+#00108 [HK=0,WA=2                     ] D0_PHASE       phase=0x10 AFTER_LOG_INIT detail=0x00000000
+#00109 [HK=0,WA=2                     ] D5_ALLOC_RAW   raw=0x00011960F000 (bits47..32=0x0001, low32=0x1960F000)
+#00110 [HK=0,WA=2                     ] D6_ALLOC_ALIGNED aligned=0x00011960F000 (bits47..32=0x0001, low32=0x1960F000)
+#00111 [HK=0,WA=2                     ] D7_ALLOC_H     H=0x0001195BF000 (bits47..32=0x0001, low32=0x195BF000)
+#00112 [HK=0,WA=2                     ] D8_ALLOC_CTX   mplid=0x0000 alloc_status=OK
+#00113 [HK=0,WA=2                     ] D3_HOOK_FIRST  hook_calls=28 snap=0x00001C0C(REC_NONZERO=0 UI_MODE_BUSY_NONZERO=0 UI_STATE0_EQ1=1 UI_STATE10_EQ1=1 UI_STATE1C_NONZERO=0 INIT_DONE=0 OPEN=0 REQ=0 DBL_TICKS=0 DRAIN=0 ACT_BUSY=0 HOOK_ON=0 WAKE_ARMED=2 WAKE_KEY=3 D4_SEQ=0)
+#00114 [HK=0,WA=2                     ] D9_PREOSD      preosd_stage=1 early_acquire_rc=0x00000000 (OK)
+#00115 [HK=0,WA=2                     ] D0_PHASE       phase=0x11 AFTER_GYRO_LOAD detail=0x00000000
+#00116 [HK=1,WA=0                     ] D0_PHASE       phase=0x12 AFTER_PREPARE rc=arg1 detail=0x00000000
+#00117 [HK=1,WA=0                     ] D0_PHASE       phase=0x13 BEFORE_BOOT_REPLAY detail=0x00000000
+#00118 [HK=1,WA=0                     ] D0_PHASE       phase=0x14 AFTER_SYNC_INDEP_MASK detail=0x00000000
+#00119 [HK=1,WA=0                     ] D0_PHASE       phase=0x15 AFTER_OSD_ACQUIRE_OK fb_lo=arg1 detail=0x1960F000
+#00120 [HK=1,WA=0                     ] D0_PHASE       phase=0x16 BEFORE_MAIN packed=arg1 detail=0x00030101 init_done=1 hook_on=1 wake_key=3
+#00121 [HK=1,WA=0                     ] HOOK_ALIVE     hook_calls=1 drain=0 armed=0 hook_on=1 init_done=1
+#00122 [HK=1,WA=2                     ] WAKE_REQ       wake=3 hook_seen=1 open=0 boot_gest=0x0000 armed=2
+#00123 [OPEN,HK=1,WA=2                ] WAKE_OPEN_OK   active=0x0000 diag=3
+#00124 [OPEN,HK=1,WA=2                ] OSD_GUARD      kind=HB plane=6 attr0A=4 attr9=0xFF present_err=0 recover=0
+#00125 [HK=1,WA=1                     ] WAKE_CLOSE     close_reason=1 restore_err=0

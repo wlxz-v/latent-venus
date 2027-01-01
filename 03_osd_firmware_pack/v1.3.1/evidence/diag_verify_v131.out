@@ -1,0 +1,25 @@
+PASS CN T1 carve returns 0, x23=H+0x50000, slot=P w0=0x0 x23=0x119611000 slot=0x119611000
+PASS CN T1 ring = D5..D8(carved,carved,H,0,0) got=[(213, 1, 425791488), (214, 1, 425791488), (215, 1, 425463808), (216, 0, 0)]
+PASS CN T1 no vendor allocator/delay call, SP balanced calls=[]
+PASS CN T1 carve fits pool: P+0x298000=H+0x2E8000 <= H+0x300000
+PASS CN T1 S9CORE POOL_MAGIC constant updated to 0x53395058 0x53395058
+PASS CN T2 old S9AUTO (old pool-record magic) refused: w0=ST_M3_FB_SMALL, slot=0, ring D8(0,FB_SMALL) w0=0x53396f18 slot=0x0 got=[(216, 0, 1396272920)]
+PASS CN T2 guard fail: no vendor call, no card write, SP balanced calls=[] card=0
+PASS CN T2b guard independent of guessed template VA (0x11E5AB440 junk ignored): success slot=P w0=0x0 slot=0x119611000
+PASS CN T2c pool-record base != x21 refused w0=0x53396f18
+PASS CN T3 early chain: ring D5..D8 + D9(1,0) + D0 0x11..0x15(fb_lo) n=10 got=[(213, 1, 425791488), (214, 1, 425791488), (215, 1, 425463808), (216, 0, 0), (217, 1, 0), (208, 17, 0), (208, 18, 0), (208, 19, 0), (208, 20, 0), (208, 21, 425791488)]
+PASS CN T3 reach stop, slot=P, no D1, no vendor allocator call stop=1 slot=0x119611000 calls=[]
+PASS CN T4 alternate H=0x1191D1000: x23=H+0x50000, slot=P, ring tuple slot=0x119221000 x23=0x119221000
+PASS EN T1 carve returns 0, x23=H+0x50000, slot=P w0=0x0 x23=0x119611000 slot=0x119611000
+PASS EN T1 ring = D5..D8(carved,carved,H,0,0) got=[(213, 1, 425791488), (214, 1, 425791488), (215, 1, 425463808), (216, 0, 0)]
+PASS EN T1 no vendor allocator/delay call, SP balanced calls=[]
+PASS EN T1 carve fits pool: P+0x298000=H+0x2E8000 <= H+0x300000
+PASS EN T1 S9CORE POOL_MAGIC constant updated to 0x53395058 0x53395058
+PASS EN T2 old S9AUTO (old pool-record magic) refused: w0=ST_M3_FB_SMALL, slot=0, ring D8(0,FB_SMALL) w0=0x53396f18 slot=0x0 got=[(216, 0, 1396272920)]
+PASS EN T2 guard fail: no vendor call, no card write, SP balanced calls=[] card=0
+PASS EN T2b guard independent of guessed template VA (0x11E5AB440 junk ignored): success slot=P w0=0x0 slot=0x119611000
+PASS EN T2c pool-record base != x21 refused w0=0x53396f18
+PASS EN T3 early chain: ring D5..D8 + D9(1,0) + D0 0x11..0x15(fb_lo) n=10 got=[(213, 1, 425791488), (214, 1, 425791488), (215, 1, 425463808), (216, 0, 0), (217, 1, 0), (208, 17, 0), (208, 18, 0), (208, 19, 0), (208, 20, 0), (208, 21, 425791488)]
+PASS EN T3 reach stop, slot=P, no D1, no vendor allocator call stop=1 slot=0x119611000 calls=[]
+PASS EN T4 alternate H=0x1191D1000: x23=H+0x50000, slot=P, ring tuple slot=0x119221000 x23=0x119221000
+TOTAL 24 PASS 24 FAIL 0

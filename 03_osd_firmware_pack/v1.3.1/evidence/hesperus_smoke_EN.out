@@ -1,0 +1,6 @@
+elapsed 171.2
+M3 {'H': '0x1195be000', 'level': 1, 'tab': 0, 'cursor': 0, 'mask': 0, 'mode_cnt': 16, 'indep_cnt': 8, 'rowcount': 25, 'conflict': 0, 'hw_open': 1, 'busy': 0, 'pending': 0} rows_head [0, 1, 2, 3, 4, 5]
+POOL_RECORD magic=0x53395058 mplid=0x100001a base=0x1195be000
+H==base True slot=0x11960e000 expected=0x11960e000 conflict=0x0
+log_hdr 53394c47010000012400000001000000
+EN_RC=0

@@ -1,6 +1,6 @@
 # S9_0210_Test2R6 — 2027 新年礼物 · 实验档 / Experimental Build
 
-> **历史归档 · Historical archive（2027-01-01）**：Test2R6（`1.2.5test`）是 **v1.3.0 的冻结实验基线**，已被当前候选 [`v1.3.0`](../../v1.3.0/README_1.3.0.md) 取代，不再是当前下载入口。本文保留原始实验记录；“2027 新年礼物”“最新正式版”等表述均属当时语境。Test2R6 的真机回测、RAW 实际录制、NLE 兼容与 LT 逐档 HUD 尚未完成，v1.3.0 也未对这些项目作新的真机承诺。
+> **历史归档 · Historical archive（2027-01-01 注记，后随 v1.3.1 发布更新）**：Test2R6（`1.2.5test`）是 **v1.3.0 的冻结实验基线**，v1.3.0 与 Test2R6 均已被当前发布 [`v1.3.1`](../../v1.3.1/README_1.3.1.md) 取代，不再是当前下载入口。本文保留原始实验记录；“2027 新年礼物”“最新正式版”等表述均属当时语境。Test2R6 的真机回测、RAW 实际录制、NLE 兼容与 LT 逐档 HUD 仍属历史未决边界，v1.3.0/v1.3.1 均未把它们表述为新增真机结论。
 
 [中文](#中文) · [English](#english) · [交付记录](README_Test2R6.md) · [OSD 总索引](../../README.md)
 
@@ -13,7 +13,7 @@
 
 ### 实验档 · 先读这一段
 
-**这是历史实验档，不是正式版。** 发布当时的最新正式版为 `v1.1.0`；当前交付候选以 [`v1.3.0`](../../v1.3.0/README_1.3.0.md) 为准。Test2R6 版本号保持 `1.2.5test`，修订标识 `Test2R6`。本档面向愿意回滚、愿意上报日志的测试者，不建议作为生产录制或商业交付依赖。
+**这是历史实验档，不是正式版。** 发布当时的最新正式版为 `v1.1.0`；当前发布以 [`v1.3.1`](../../v1.3.1/README_1.3.1.md) 为准，历史版本索引见 [`v1.3.0`](../../v1.3.0/README_1.3.0.md)。Test2R6 版本号保持 `1.2.5test`，修订标识 `Test2R6`。本档面向愿意回滚、愿意上报日志的测试者，不建议作为生产录制或商业交付依赖。
 
 - **平台**：LUMIX DC-S9，FW `0210`；中文 / English 两个语言包。
 - **基线**：`v1.2.3test` 分支线；`Test2R6 = Test2R5 + ProRes RAW 原生菜单 hook 精确修复`。
@@ -98,7 +98,7 @@ R6 在 RAW 模块首条指令前增加 `raw_start:`，9 条对外跳转改为 `r
 
 ### Experimental build — read this first
 
-**This is a historical experimental build, not a stable release.** At the time of its release the latest official build was `v1.1.0`; the current delivery candidate is [`v1.3.0`](../../v1.3.0/README_1.3.0.md). Test2R6 keeps version `1.2.5test` with revision id `Test2R6`. It is for testers who keep a rollback copy and report logs—not for production recording or commercial delivery.
+**This is a historical experimental build, not a stable release.** At the time of its release the latest official build was `v1.1.0`; the current release is [`v1.3.1`](../../v1.3.1/README_1.3.1.md), and the earlier [`v1.3.0`](../../v1.3.0/README_1.3.0.md) is also archived. Test2R6 keeps version `1.2.5test` with revision id `Test2R6`. It is for testers who keep a rollback copy and report logs—not for production recording or commercial delivery.
 
 - **Platform**: LUMIX DC-S9, FW `0210`; Chinese and English packages.
 - **Baseline**: `v1.2.3test` line; `Test2R6 = Test2R5 + precision fix for ProRes RAW's native-menu hook`.

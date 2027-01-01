@@ -1,0 +1,10 @@
+S9LOG v1 | capacity=256 | total_seq=8 | boot_cnt=1 | bytes=2064
+----------------------------------------------------------------------------------------
+#00000 [HK=0,WA=0                     ] BOOT           wake_or_mode=0x0003 boot_or_qual=0x00000001
+#00001 [HK=0,WA=0                     ] PERSIST_STATUS cfg_mode=0x0000 cfg_src=1 sd_retry=0 ext=0x00B0
+#00002 [HK=0,WA=0                     ] D0_PHASE       phase=0x10 AFTER_LOG_INIT detail=0x00000000
+#00003 [HK=0,WA=0                     ] D5_ALLOC_RAW   raw=0x00011960F000 (bits47..32=0x0001, low32=0x1960F000)
+#00004 [HK=0,WA=0                     ] D6_ALLOC_ALIGNED aligned=0x00011960F000 (bits47..32=0x0001, low32=0x1960F000)
+#00005 [HK=0,WA=0                     ] D7_ALLOC_H     H=0x0001195BF000 (bits47..32=0x0001, low32=0x195BF000)
+#00006 [HK=0,WA=0                     ] D8_ALLOC_CTX   mplid=0x0000 alloc_status=OK
+#00007 [HK=0,WA=0                     ] D9_PREOSD      preosd_stage=1 early_acquire_rc=0x00000000 (OK)

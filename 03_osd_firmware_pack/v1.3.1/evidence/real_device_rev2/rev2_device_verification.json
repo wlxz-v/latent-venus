@@ -1,0 +1,132 @@
+{
+  "date": "2027-01-01",
+  "source": "owner-supplied K:/S9LOG.BIN and K:/S9LOG_PREV.BIN (LUMIX DC-S9, FW 0210)",
+  "stage": "c5_single_pool_v1 rev2",
+  "owner_reported_symptom_before_rev2": "AF automatic lens cold boot could not wake OBS; MF worked. CN package showed English OBS menu.",
+  "owner_test_report_after_rev2": "OBS visible on AF after rev2; menu language CN in Hesperus smoke, final real-device language not inferred from binary log.",
+  "card_files_verified": {
+    "S9CORE.BIN": {
+      "bytes": 47480,
+      "sha256": "c3fc45cb1afcdca9067b55286d26d4bdd938d66bb10387108663bc272cdd4e69",
+      "matches": "rev2 CN CORE"
+    },
+    "S9AUTO.BIN": {
+      "bytes": 1636,
+      "sha256": "91523560c064c8fefebf313cd215475b2a90f6aa358cd808535bded395b75318",
+      "matches": "SINGLE_POOL_V1 S9AUTO"
+    },
+    "S9MOD.CFG": {
+      "bytes": 28,
+      "sha256": "03239edf2d7bd96edf5b85309f900870e7e6d240e6fe977d20c526f4becf798d"
+    },
+    "S9MOD.PKG": {
+      "bytes": 115344,
+      "sha256": "cfd70eb492e5691a539326ae555910b5ce46d4ebb870d3611ca2eebf9078105d"
+    }
+  },
+  "logs": {
+    "S9LOG.BIN": {
+      "bytes": 2064,
+      "sha256": "447dbdd54d84f4cc35feb8017f2ed679c122f1d4e4c33eea84ed02935c6af05b",
+      "header": {
+        "magic": "S9LG",
+        "version": 1,
+        "capacity": 256,
+        "total_seq": 126,
+        "boot_cnt": 4
+      },
+      "complete_ring": "total_seq < capacity; all 126 live records present"
+    },
+    "S9LOG_PREV.BIN": {
+      "bytes": 2064,
+      "sha256": "543df573cd4a6cc76c76d8cc196a58c7d7985deb79b9a5823b0e72879ac21c7d",
+      "header": {
+        "magic": "S9LG",
+        "version": 1,
+        "capacity": 256,
+        "total_seq": 8,
+        "boot_cnt": 1
+      },
+      "content": "archived opening snapshot: BOOT/PERSIST/D0 0x10/D5..D9 only"
+    }
+  },
+  "main_log_findings": {
+    "boot_markers_seq": [
+      [
+        0,
+        1
+      ],
+      [
+        46,
+        2
+      ],
+      [
+        77,
+        3
+      ],
+      [
+        106,
+        4
+      ]
+    ],
+    "ring_wrap": false,
+    "event_D1_OSD_FAIL": 0,
+    "event_D2_DEGRADE": 0,
+    "event_DC_POOL_TRY": 0,
+    "event_DB_POOL_FREE": 0,
+    "boots_with_phase_0x10_through_0x16": 4,
+    "boots_with_allocation_D5_D6_D7_D8_D9": 4,
+    "D5_ALLOC_RAW": "0x00011960F000",
+    "D6_ALLOC_ALIGNED": "0x00011960F000",
+    "D7_ALLOC_H": "0x0001195BF000",
+    "D8": "mplid=0x0000 alloc_status=OK",
+    "D9": "preosd_stage=1 early_acquire_rc=0x00000000 OK",
+    "allocation_formula": "aligned(H + 0x50000) = 0x11960F000; raw equals aligned exactly; 0x300000-byte pool plus 0x10000 BytePool header at H, first 0x50000 region reserved for S9CORE",
+    "WAKE_REQ": 9,
+    "WAKE_OPEN_OK": 9,
+    "WAKE_CLOSE": 9,
+    "WAKE_OPEN_FAIL": 0,
+    "all_open_diag": 3,
+    "all_close_restore_err": 0,
+    "OSD_GUARD_HB": 11,
+    "per_boot": [
+      {
+        "boot": 1,
+        "seq": [
+          0,
+          45
+        ],
+        "opens": 4,
+        "closes": 4
+      },
+      {
+        "boot": 2,
+        "seq": [
+          46,
+          76
+        ],
+        "opens": 2,
+        "closes": 2
+      },
+      {
+        "boot": 3,
+        "seq": [
+          77,
+          105
+        ],
+        "opens": 2,
+        "closes": 2
+      },
+      {
+        "boot": 4,
+        "seq": [
+          106,
+          125
+        ],
+        "opens": 1,
+        "closes": 1
+      }
+    ]
+  },
+  "limitations": "S9LOG carries no wall-clock timestamp or lens identity, so the log alone does not label individual boots as AF vs MF. Attribution to AF comes from the owner test sequence and earlier report that rev2 displayed OBS; menu language requires visual confirmation."
+}
