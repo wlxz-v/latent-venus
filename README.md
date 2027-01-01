@@ -87,6 +87,14 @@
 
 > **排障**：若关机后无法唤醒，先移除 SD 卡 8 个调制文件并断电回滚；仍异常时在相机菜单恢复出厂设置 → 关机断开数据线、拔卡、拆电池静置约 30 秒 → 无卡开机一次 → 关机插卡、拨盘切到视频 M 档再开机。反馈请附复现条件、所用语言包与 `S9LOG.BIN` / `S9LOG_PREV.BIN`。日志解码：`python -X utf8 decode_wake_diag_log.py S9LOG.BIN > S9LOG.txt`（解码器随 v1.3.1 包提供）。
 
+### 可选 ProRes LTC 构建（实验性）
+
+[可选 1.3.1 构建](03_osd_firmware_pack/src/prores_ltc/README.md)中的 **QUALITY → ProRes LTC 24p** 默认关闭。开启后，相机在待机时读取右声道 LTC 并同步 FREE RUN 时钟，直接将时间码写入 ProRes MOV 的 `tmcd` 轨道。锁定后，左右声道均录制左声道的双麦混音。未锁定时保留原始立体声。此功能不影响 HEVC。
+
+将 **RØDE Wireless PRO** 设为 TC1 23.98，用 3.5 mm TRS 立体声线连接 MIC，关闭插入式供电。选择 59.94 Hz、ProRes 23.98p、FREE RUN、非丢帧时间码和 48 kHz 立体声。启用 ProRes & All-I、ProRes LTC 24p 和所需的 LT 选项，等待约十秒再录制。**检查前请静音播放**，失锁时右声道可能录入高音量 LTC。需要独立音轨时请保留发射器 WAV 文件。
+
+DC-S9 固件 2.1 配合 Wireless PRO 实测，23.98p 422、HQ 和 LT 短片的时间码连续，未检测到 LTC 音调，拔线后保留立体声。其他右声道 LTC 发生器可能兼容，尚未实测。24.00p 仅通过模拟测试，未测量精确同步误差或长期漂移。
+
 ### 目录结构
 
 ```text
