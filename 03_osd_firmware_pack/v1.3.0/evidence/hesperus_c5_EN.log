@@ -1,0 +1,87 @@
+EN PASS b1 boot + shims patched (state saved; both P06 shim sites carry patched bytes) 
+EN PASS OBS open: hw_open=1 rows=25 mode/indep=16/8 
+EN PASS R3V2 header valid on boot: magic 0x52335632 / canary / len 0x100 
+EN PASS R3 tick ran during open pipeline: tick>0, canonical state in {WAKE_SETTLE(2),OBS_REQUEST(3),OBS_OPEN(4)}, ring widx>=1, no trip 
+EN PASS close shutter half -> hw_open=0 busy=0 
+EN PASS R3 canonical NATIVE_ACTIVE(0) after close, no trip 
+EN PASS idle M3 flags all zero after close 
+EN PASS tick advancing between saved states 
+EN WA_FLAGS {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 79, 'DRAIN_ARM': 0, 'PIN_TICKS': 79, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 1, 'REC_FLAG': 0} R3 {'state': 6, 'tick': 20136, 'gen': 6, 'transitions': 4, 'trip': 0, 'cancel_count': 0, 'timeout_count': 0, 'req_streak': 0}
+EN PASS W-A native overlay still sticky during window (UI_BUSY=1) 
+EN PASS W-A R3 reports NATIVE_OVERLAY state=6 
+EN PASS W-A tick progressed in window >=20 ticks 
+EN PASS W-A R3 preserved M3_HW_REQ=1 (no swallow) 
+EN PASS W-A R3 preserved M3_HW_WAIT_KEY=1 (no swallow) 
+EN PASS W-A no R3 trip/cancel/timeout during overlay 
+EN PASS W-A R3V2.2 diag marker present, trip_pass=0 
+EN PASS W-A R3V2.2 overlay_exempt_ticks advanced >=20 during overlay window 
+EN PASS W-A R3V2.2 open_ticks frozen while overlay (HW_OPEN=0) 
+EN WB_STEP 1 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 0, 'DRAIN_ARM': 0, 'PIN_TICKS': 0, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 0, 'tick': 20057, 'gen': 5, 'trip': 0, 'cancel_count': 0, 'timeout_count': 0, 'req_streak': 0, 'deny_count': 0}
+EN PASS W-B step1 mid pin-wait: REQ/WAIT_KEY preserved, streak=0, no trip/timeout/cancel/deny, state in {0,2} 
+EN WB_STEP 2 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 0, 'DRAIN_ARM': 0, 'PIN_TICKS': 0, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 0, 'tick': 20057, 'gen': 5, 'trip': 0, 'cancel_count': 0, 'timeout_count': 0, 'req_streak': 0, 'deny_count': 0}
+EN PASS W-B step2 mid pin-wait: REQ/WAIT_KEY preserved, streak=0, no trip/timeout/cancel/deny, state in {0,2} 
+EN WB_STEP 3 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 1, 'DRAIN_ARM': 0, 'PIN_TICKS': 1, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 2, 'tick': 20058, 'gen': 6, 'trip': 0, 'cancel_count': 0, 'timeout_count': 0, 'req_streak': 0, 'deny_count': 0}
+EN PASS W-B step3 mid pin-wait: REQ/WAIT_KEY preserved, streak=0, no trip/timeout/cancel/deny, state in {0,2} 
+EN WB_STEP 4 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 2, 'DRAIN_ARM': 0, 'PIN_TICKS': 2, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 2, 'tick': 20059, 'gen': 6, 'trip': 0, 'cancel_count': 0, 'timeout_count': 0, 'req_streak': 0, 'deny_count': 0}
+EN PASS W-B step4 mid pin-wait: REQ/WAIT_KEY preserved, streak=0, no trip/timeout/cancel/deny, state in {0,2} 
+EN WB_STEP 5 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 3, 'DRAIN_ARM': 0, 'PIN_TICKS': 3, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 2, 'tick': 20060, 'gen': 6, 'trip': 0, 'cancel_count': 0, 'timeout_count': 0, 'req_streak': 0, 'deny_count': 0}
+EN PASS W-B step5 mid pin-wait: REQ/WAIT_KEY preserved, streak=0, no trip/timeout/cancel/deny, state in {0,2} 
+EN WB_STEP 6 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 4, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 2, 'tick': 20061, 'gen': 6, 'trip': 0, 'cancel_count': 0, 'timeout_count': 0, 'req_streak': 0, 'deny_count': 0}
+EN PASS W-B step6 mid pin-wait: REQ/WAIT_KEY preserved, streak=0, no trip/timeout/cancel/deny, state in {0,2} 
+EN WB_STEP 7 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 4, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 2, 'tick': 20061, 'gen': 6, 'trip': 0, 'cancel_count': 0, 'timeout_count': 0, 'req_streak': 0, 'deny_count': 0}
+EN PASS W-B step7 mid pin-wait: REQ/WAIT_KEY preserved, streak=0, no trip/timeout/cancel/deny, state in {0,2} 
+EN WB_STEP 8 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 4, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 2, 'tick': 20061, 'gen': 6, 'trip': 0, 'cancel_count': 0, 'timeout_count': 0, 'req_streak': 0, 'deny_count': 0}
+EN PASS W-B step8 mid pin-wait: REQ/WAIT_KEY preserved, streak=0, no trip/timeout/cancel/deny, state in {0,2} 
+EN WB_STEP 9 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 4, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 2, 'tick': 20061, 'gen': 6, 'trip': 0, 'cancel_count': 0, 'timeout_count': 0, 'req_streak': 0, 'deny_count': 0}
+EN PASS W-B step9 mid pin-wait: REQ/WAIT_KEY preserved, streak=0, no trip/timeout/cancel/deny, state in {0,2} 
+EN WB_STEP 10 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 5, 'HW_OPEN': 1, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 2, 'tick': 20062, 'gen': 7, 'trip': 0, 'cancel_count': 0, 'timeout_count': 0, 'req_streak': 0, 'deny_count': 0}
+EN PASS W-B captured at least one mid pin-wait sample (HW_OPEN=0) 
+EN PASS W-B observed WAKE_SETTLE(2) at least once during active pin wait 
+EN PASS W-B native open point located within 40x200k window 
+EN WC_FLAGS {'H': '0x1195be000', 'REQ': 0, 'WAIT_KEY': 0, 'WAIT_TICKS': 0, 'DRAIN_ARM': 0, 'PIN_TICKS': 0, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 1, 'REC_FLAG': 0} R3 {'state': 6, 'tick': 20407, 'gen': 6, 'transitions': 4, 'trip': 0, 'trip_count': 0, 'cancel_count': 0, 'timeout_count': 0, 'req_streak': 0}
+EN PASS W-C cumulative ticks since idle exceeded legacy watchdog threshold 300 without R3 trip 
+EN PASS W-C latched-free: trip/trip_count/timeout_count/cancel_count all 0 
+EN PASS W-C state NATIVE_OVERLAY(6), generation stable (no per-tick preempt churn) 
+EN PASS W-C overlay still sticky and OBS closed 
+EN PASS W-C M3 own controlled cleanup zeroed pin counters (REQ/WAIT_KEY/WAIT_TICKS/PIN_TICKS=0) 
+EN PASS W-C R3V2.2 overlay_exempt_ticks advances by exactly the overlay tick delta (>=200 over 100M instr) 
+EN PASS W-C R3V2.2 trip_pass=0, deny_count=0 while overlay exempt 
+EN REOPEN {'hw_open': 1, 'rowcount': 25, 'mode_cnt': 16, 'indep_cnt': 8, 'tab': 1, 'level': 1, 'cursor': 0} R3 {'state': 2, 'trip': 0, 'deny_count': 0, 'gen': 8, 'ring_widx': 7}
+EN PASS post-wake OBS reopen works: hw_open=1 rows=25 
+EN PASS post-wake reopen R3 sampled state in {2,3,4}, no trip, deny_count=0 
+EN WD_STEP 1 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 0, 'DRAIN_ARM': 0, 'PIN_TICKS': 0, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 0, 'tick': 20057, 'gen': 5, 'trip': 1, 'trip_count': 0, 'trip_pass': 0, 'cancel_count': 0, 'timeout_count': 0, 'deny_count': 0}
+EN PASS W-D step1 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open 
+EN WD_STEP 2 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 0, 'DRAIN_ARM': 0, 'PIN_TICKS': 0, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 0, 'tick': 20057, 'gen': 5, 'trip': 1, 'trip_count': 0, 'trip_pass': 0, 'cancel_count': 0, 'timeout_count': 0, 'deny_count': 0}
+EN PASS W-D step2 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open 
+EN WD_STEP 3 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 1, 'DRAIN_ARM': 0, 'PIN_TICKS': 1, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 0, 'tick': 20058, 'gen': 5, 'trip': 1, 'trip_count': 0, 'trip_pass': 0, 'cancel_count': 0, 'timeout_count': 0, 'deny_count': 0}
+EN PASS W-D step3 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open 
+EN WD_STEP 4 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 2, 'DRAIN_ARM': 0, 'PIN_TICKS': 2, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 0, 'tick': 20059, 'gen': 5, 'trip': 1, 'trip_count': 0, 'trip_pass': 0, 'cancel_count': 0, 'timeout_count': 0, 'deny_count': 0}
+EN PASS W-D step4 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open 
+EN WD_STEP 5 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 3, 'DRAIN_ARM': 0, 'PIN_TICKS': 3, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 0, 'tick': 20060, 'gen': 5, 'trip': 1, 'trip_count': 0, 'trip_pass': 0, 'cancel_count': 0, 'timeout_count': 0, 'deny_count': 0}
+EN PASS W-D step5 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open 
+EN WD_STEP 6 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 4, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 0, 'tick': 20061, 'gen': 5, 'trip': 1, 'trip_count': 0, 'trip_pass': 0, 'cancel_count': 0, 'timeout_count': 0, 'deny_count': 0}
+EN PASS W-D step6 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open 
+EN WD_STEP 7 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 4, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 0, 'tick': 20061, 'gen': 5, 'trip': 1, 'trip_count': 0, 'trip_pass': 0, 'cancel_count': 0, 'timeout_count': 0, 'deny_count': 0}
+EN PASS W-D step7 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open 
+EN WD_STEP 8 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 4, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 0, 'tick': 20061, 'gen': 5, 'trip': 1, 'trip_count': 0, 'trip_pass': 0, 'cancel_count': 0, 'timeout_count': 0, 'deny_count': 0}
+EN PASS W-D step8 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open 
+EN WD_STEP 9 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 4, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 0, 'tick': 20061, 'gen': 5, 'trip': 1, 'trip_count': 0, 'trip_pass': 0, 'cancel_count': 0, 'timeout_count': 0, 'deny_count': 0}
+EN PASS W-D step9 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open 
+EN WD_STEP 10 {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 5, 'HW_OPEN': 1, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 0, 'tick': 20062, 'gen': 6, 'trip': 1, 'trip_count': 0, 'trip_pass': 1, 'cancel_count': 0, 'timeout_count': 0, 'deny_count': 0}
+EN PASS W-D step10 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open 
+EN PASS W-D R3V2.2 fail-open: latched trip no longer blocks native open (HW_OPEN=1 observed) 
+EN PASS W-D R3V2.2 open succeeded under latched trip: trip=1 trip_count=0 trip_pass>=1 deny_count=0 cancel/timeout=0 state=0 
+EN PASS W-D gate allow path actually ran while tripped: gen advanced and ring event pushed (allow 0x21), tick advanced during pin wait 
+EN PASS S0 P06 key-scan site still BL into S9A2 pool 
+EN W-E reopen under latched trip {'hw_open': 1, 'rowcount': 25, 'mode_cnt': 16, 'indep_cnt': 8} {'trip': 1, 'tick': 21358, 'trip_pass': 1, 'deny_count': 0, 'state': 0, 'cancel_count': 0, 'timeout_count': 0}
+EN PASS W-E latched trip: post-wake OBS reopen succeeds hw_open=1 rows=25 mode/indep=16/8 (fail-open) 
+EN PASS W-E latched trip: trip stays 1, trip_count=0, trip_pass>=1, deny_count=0, cancel/timeout=0, state mirror frozen at 0 
+EN PASS W-E event-driven open under latched trip passed the gate: gen and ring widx advanced beyond clean closed baseline (tick keeps counting) 
+EN PASS W-E trip_pass increased relative to clean baseline (was 0) 
+EN W-F orphan REQ trip state {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 5, 'HW_OPEN': 1, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0} {'state': 0, 'tick': 20062, 'trip': 1, 'trip_count': 1, 'timeout_count': 1, 'trip_reason': 3, 'last_reason': 3, 'req_streak': 300, 'cancel_count': 0, 'trip_pass': 1}
+EN PASS W-F orphan REQ (WAIT_KEY=0, no overlay) trips R3 watchdog: trip=1 trip_count=1 timeout_count=1 
+EN PASS W-F orphan trip leaves R3 cancel_count=0, state=NATIVE_ACTIVE(0) 
+EN PASS W-F fail-open after genuine orphan-timeout trip: native open still completed (hw_open=1 rows=25 REQ/WAIT_KEY=1), trip_pass>=1, deny_count=0 
+EN PASS W-F trip reason is watchdog timeout (trip_reason=3), streak reached 300, generation advanced from clean baseline 
+EN PASS W-F trip latched with trip_count=1 stays latched at end of window and tick advanced beyond clean closed baseline 
+EN R3V2.2 HESPERUS CHAIN ALL PASS (61 checks) 321.4s

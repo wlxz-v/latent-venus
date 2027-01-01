@@ -1,103 +1,103 @@
-# 03_osd_firmware_pack — S9 通用 5 栏多语言 OSD 固件包 / Universal 5-Tab Multi-Language OSD Pack
+# 03_osd_firmware_pack — S9 通用 5 栏多语言 OSD 固件包
 
-## 🎁 2027 新年礼物 · `S9_0210_Test2R6` 实验档
+> **当前交付候选：`v1.3.0`（`c5_r3v22` / R3V2.2）** — 基于 T2R6 冻结基线，主线为菜单排序、重复项清理、唤醒稳定性与版本统一。
+> **状态：离线与 Hesperus 0.8.1 仿真验证通过；真机睡眠/唤醒浸泡与录制并发实测尚未执行。** 当前请使用 [`v1.3.0/`](v1.3.0/README_1.3.0.md) 下的包；其余版本仅作历史归档，不再作为下载入口。
 
-**ProRes LT ＋ ProRes RAW 同包登场。** 一份提前拆开的新年礼物：五档满高 ProRes LT 的创作自由，加上原生 ProRes RAW 菜单的实验性一步，装进同一份 CN/EN 实验档；两档互斥、自动切换，不能同时录制。特别致谢 **[`@vetmiker` · PR #9](https://github.com/wlxz-v/latent-venus/pull/9)** 贡献五档满高 ProRes LT 的核心实现与测试；同场致意 **`@yshui1`（PR #5/#12）**、**`@andrewkng`（PR #11）**、**`@YlmfGo`（PR #8）**，全格式陀螺仪 / IBIS `UNIV`、ARRI LogC3 实时监看与热重启唤醒修复等相关社区更新也一起介绍。
+![v1.3.0 中文宣传图](previews/promo_v130_zh_16x9.png)
 
-**这是实验档，不是新的正式版**：`v1.1.0` 仍是最新稳定版，Test2R6 保持 `1.2.5test`。R6 修正 RAW 激活后按原生菜单键回到初始设置 / 重启的跳转偏移，Hesperus 状态机 **80/80**、RAW shim 逐支校验通过；**真机 R6 回测、RAW 实际录制与 NLE 兼容、LT 逐档 HUD 待确认**，普通 Apple ProRes 直选已知异常未修复。请先读 **[实验说明、已知问题与验收清单](experimental/test2r6/README.md)**。下载 **[CN 实验档](experimental/test2r6/S9_0210_Test2R6_CN.zip)** · **[EN experimental build](experimental/test2r6/S9_0210_Test2R6_EN.zip)**。
+| 项目 | 内容 |
+| --- | --- |
+| 当前版本 | **`v1.3.0`**（`c5_r3v22` / R3V2.2），CN / EN 各一个 8 文件 SD 卡包，100% RAM-only |
+| 当前下载 | [中文 `S9_0210_1.3.0_CN.zip`](v1.3.0/S9_0210_1.3.0_CN.zip)（`78,903 B`）· [English `S9_0210_1.3.0_EN.zip`](v1.3.0/S9_0210_1.3.0_EN.zip)（`79,080 B`） |
+| 完整说明 | [v1.3.0 发布说明 / 校验 / 证据 / 边界](v1.3.0/README_1.3.0.md) |
+| 校验 | [SHA256SUMS.txt](v1.3.0/SHA256SUMS.txt)（18 项）· [v130_manifest.json](v1.3.0/v130_manifest.json) |
+| 上层总览 | [中文根 README](../README.md) · [English root README](../README_EN.md) |
 
-![Test2R6 2027 新年礼物中文宣传图](previews/promo_test2r6_zh_16x9.png)
+## 当前版本 `v1.3.0` 改变了什么
 
-[中文](#中文) · [English](#english) · [v1.1.0 发布说明 (CN/EN)](RELEASE_NOTES_1.1.0.md)
+| 编号 | 目标 | 结果 |
+| --- | --- | --- |
+| **R1** | ProRes 菜单重排 | 「画质解锁」首屏前三项：**ProRes & All-I 菜单解锁 → ProRes RAW 解锁 → ProRes LT 解锁**。 |
+| **R2** | 隐藏重复菜单去重 | 枚举表 **25 行**；只把同 profile、同操作指纹的重复项 **`0x010C`** 从枚举排除；`0x0106` 等独立项保留；**不动 PKG 原生格式表与缓存**。 |
+| **R3** | 菜单/唤醒稳定性 | R3V2.2：异己 `HW_REQ` 连续 300 tick 熔断并锁存 `trip`；**熔断后原生 OBS 开窗改为 fail-open**，每次放行累计 `trip_pass_count`；新增 `diag_marker` / `overlay_exempt_ticks` / `open_ticks` / `trip_pass_count` 四个可观测字段。 |
+| **R4** | 版本统一 | 顶栏 `S9 1.3.0`、包名、目录、manifest 统一为 `1.3.0`。 |
 
-![Latent Venus v1.1.0 宣传图](previews/promo_v110_zh_16x9.png)
+继承自 T2R6 冻结基线且本版未重写的能力：五档满高 ProRes LT（原厂 3 格矢量磁贴、HUD、`apcs` 回放放行）、实验性 ProRes RAW 解锁菜单（与 LT 互斥自动切换）、ARRI LogC3 实时 Log View Assist、全格式 `UNIV` 陀螺仪 / IBIS 记录、`S9AUTO.BIN` v3 唤醒修复、4 档 HFR 100/120p、UHS-I SDR104、`1/16000s` 电子快门、外置 `S9FONT.BIN`、T43 取景比例修复与 `S9LOG` 黑匣子日志。这些能力原先的真机验收记录仍以对应历史文档为准；**不表示 v1.3.0 已完成新的真机验收**。
 
-## 中文
+## 当前验证结果（2027-01-01）
 
-> **最新双语言正式版：`v1.1.0` — `S9_0210_1.1.0_CN.zip`（中文）/ `S9_0210_1.1.0_EN.zip`（纯英文 ASCII）** · **实机验证正常**  
-> **本版重点**：正式合入社区 **PR #8 / #9 / #11 / #12**！新增 **5 档满高 ProRes LT（`6K` / `6:5` / `4:3` / `C4K` / `UHD`）+ 原厂 3 格矢量磁贴 UI**（Rec Quality / MENU / 视频 Q.MENU 底部 5 档栏）、**Live View 窄体 HUD 字体对齐（`w3=9`）**、**ProRes LT（`apcs`）机内回放复用放行**、**ARRI LogC3 实时 Log View Assist**、**陀螺仪 + IBIS 全格式 `UNIV` 自动识别（`9dc0332`：MOV / MP4 / Lite · FULL / APS-C / Pixel-Pixel · 自动 MOV S&Q，80 s 环缓）** 及 **`S9AUTO.BIN` v3 唤醒链路根治修复**。  
-> ⚠️ **8 个文件（含外置字库 `S9FONT.BIN` 与 `S9GYRA.BIN`）**：解压**任一**语言包内全部 **8 个文件**到 SD 卡根目录即可。切勿混拷不同语言包或与旧版 / 独立自启包混用。
+| 项目 | 结果 |
+| --- | --- |
+| 离线 Unicorn `verify_v130_r3.py` | **126 / 126 PASS** |
+| 离线 R1 矩阵 `verify_v130_r1.py` | **PASS**：25 行，`0x0106` 保留，`0x010C` 仅枚举去除 |
+| 状态机 `verify_state_machine.py` | **80 / 80 PASS** |
+| PKG 运行期 `verify_pkg_runtime.py` 及 shim | CN / EN **PASS**；`test2r1` / `verify_pb` / `verify_raw` **PASS** |
+| Hesperus 0.8.1 | CN **59 / 59**（318.4 s）· EN **61 / 61**（321.4 s），0 失败 |
+| `sha256sum -c SHA256SUMS.txt` | **18 / 18 OK** |
+| 真机唤醒浸泡 / 录制并发 | **尚未执行** |
 
-### 版本选择表
+## 当前版本画面（Hesperus 0.8.1 仿真，非实机拍摄）
 
-| 语言 / 版本 | 压缩包 | 大小 | `S9CORE.BIN` | 状态 |
-| --- | --- | ---: | ---: | --- |
-| **🎁 实验档（2027 新年礼物 · `Test2R6`）** | [CN](experimental/test2r6/S9_0210_Test2R6_CN.zip) / [EN](experimental/test2r6/S9_0210_Test2R6_EN.zip) | `77,987 / 78,152 B`（各 8 文件） | `44,584 / 44,644 B` | **实验档 · `1.2.5test`**：ProRes LT ＋ ProRes RAW 同包（互斥双档）；Hesperus 状态机 80/80、RAW shim 分支校验通过；**真机 R6 回测待完成** |
-| **中文界面 · 最新正式版（`v1.1.0`）** | [S9_0210_1.1.0_CN.zip](S9_0210_1.1.0_CN.zip) | `73,755 B` (8 文件) | `41,232 B` | **核心实机验证 + 全格式 `UNIV` (`9dc0332`) 已更新** · PR #8/#9/#11/#12 + 原厂 3 格矢量磁贴 + `apcs` 回放放行 |
-| **English UI · Latest Release (`v1.1.0`)** | [S9_0210_1.1.0_EN.zip](S9_0210_1.1.0_EN.zip) | `73,901 B` (8 文件) | `41,280 B` | **Core camera verified + full-format `UNIV` (`9dc0332`)** · pure ASCII, same `v1.1.0` feature set |
-| **上一版归档（`v1.0.9`，7 文件）** | [CN](S9_0210_1.0.9_CN.zip) / [EN](S9_0210_1.0.9_EN.zip) | `54.5 / 54.6 KB` | `41.2 KB` | 不含 ProRes LT、ARRI VA 与 `UNIV` 陀螺仪集成 |
-| **历史归档（`v1.0.6`，7 文件）** | [CN](S9_0210_1.0.6_CN.zip) / [EN](S9_0210_1.0.6_EN.zip) | `53.1 / 53.3 KB` | `38.3 KB` | 含 `0x0118/0x011B` NTSC 起录修复（真机已验 `119.88p`） |
-| **热重启移植包（`warmboot/` · PR #8）** | [warmboot/README.md](warmboot/README.md) | `52.4 KB` | — | `@YlmfGo` 贡献的 `v1.0.6` 热重启修复独立包 |
-| **日志解码工具（已更新）** | [decode_s9log.py](decode_s9log.py) | `7,052 B` | — | 解码 `A:\S9LOG.BIN` 与 `S9LOG_PREV.BIN`（支持 `0x07 BLACKBOX_PREV`、`0x2E OSD_GUARD`） |
-| **历史归档（`v1.0.3` / `v1.0.1` / `v1.0-beta` / `RC37` / `RC31`）** | [v1.0.3 CN](S9_0210_1.0.3_CN.zip) · [v1.0.1 CN](S9_0210_1.0.1_CN.zip) · [Beta CN](S9_0210_STABLE_1.0_BETA_CN.zip) · [RC37](S9_0210_B_RC37.zip) | — | — | 历史归档保留 |
-
-### `v1.1.0` ProRes LT 原厂磁贴 UI 实测截图
-
-| Rec Quality 列表 | MENU 图像格式页 |
+| 中文 · 画质解锁首屏 | English · QUALITY UNLOCKS |
 | :---: | :---: |
-| ![Rec Quality](previews/v110_prores_lt_rec_quality.png) | ![MENU Image Format](previews/v110_prores_lt_menu_format.png) |
+| ![v1.3.0 中文画质解锁首屏](previews/v130_hesperus_menu_tab1_zh.png) | ![v1.3.0 English Quality Unlocks](previews/v130_hesperus_menu_tab1_en.png) |
 
-| 视频 Q.MENU 右上角磁贴 | 视频 Q.MENU 底部 5 档选择栏 |
-| :---: | :---: |
-| ![Q.MENU Tile](previews/v110_prores_lt_qmenu_tile.png) | ![Q.MENU Bottom Strip](previews/v110_prores_lt_qmenu_strip.png) |
+## v1.3.0 包内文件（CN / EN 各 8 个，全部复制到 SD 卡根目录）
 
-![Live View 顶栏窄体 HUD](previews/v110_prores_lt_live_view_hud.png)
+| 文件 | 作用 |
+| --- | --- |
+| `S9AUTO.BIN` | SD 自启加载器（含 ARRI LogC3 实时 Log View Assist 等守卫写入） |
+| `S9CORE.BIN` | 中文或英文 OSD 核心：5 栏界面、R1 行表、R3V2.2 状态机与看门狗 |
+| `S9MOD.PKG` | 原厂 ProRes / All-Intra 格式包，**与 T2R6 基线逐字节相同**（SHA-256 `cfd70eb4…8105d`） |
+| `S9MOD.CFG` | 调制开关配置 |
+| `S9FONT.BIN` | 外置 OSD 字库 `S9F1` |
+| `S9GYRA.BIN` | 陀螺仪记录固件模块 |
+| `S9GYRO.CFG` | 陀螺仪模式（默认 `MODE=UNIV`；`MODE=OFF` 关闭） |
+| `S9GYRO.DAT` | 陀螺仪记录数据/元数据 |
 
-### 分辨率排序菜单（16 个可见视频项 + 还原项，3 页）
+## 部署与回滚
 
-- **第 `1/3` 页**：`S2` `5952×2512` 6K 2.37:1 → `S21` `4608×3840` 4.6K 6:5 → `S14` `3840×2160` 4K OG 4:2:2 → `S4` `3840×1600` 4K 2.4:1 → `S5` `3840×1440` 4K 8:3 → `S7` `2976×1984` 3K OG 2976
-- **第 `2/3` 页**：`S6` `2880×1920` 3K OG 2880 24–60p → **`HFR_OG` `2880×1920` 120p** → `S9` `2880×1152` 3K 5:2 24–60p → **`HFR_CS` `2880×1152` 120p** → `S10` `2880×960` 3K 3:1 24–60p → **`HFR_US` `2880×960` 120p**
-- **第 `3/3` 页**：`S22` `2304×1920` 2.3K 6:5 24–60p → **`HFR_65` `2304×1920` 120p** → `S8` `1920×1280` 2K OG 120p → `S23` `1536×1280` 1.5K 6:5 120p → `恢复完全原厂`
-- **新增 5 档满高 ProRes LT（`23.98p`）**：在 `画质解锁` 同时开启 `ProRes & All-I` 与 `ProRes LT`（半按快门提交）后，于原厂 `Rec. File Format → ProRes LT` 选择 `6K` / `6:5` / `C4K` / `4:3` / `UHD`。
+1. 确认相机为 **FW 0210** 且已安装 **State 8** 底座（PC 工具见 [`../01_state8_base/`](../01_state8_base/README.md) 或 [`../S9_一键刷入工具.bat`](../S9_一键刷入工具.bat)；Android 见 [`../05_android_base_flasher/`](../05_android_base_flasher/README.md)）。需要全功能 TYPE-C 或 USB 3.0 接口与数据线。
+2. 备份并清除 SD 卡根目录旧版调制文件。**任选一个**语言包解压：`v1.3.0/S9_0210_1.3.0_CN.zip` 或 `v1.3.0/S9_0210_1.3.0_EN.zip`；把上表 **8 个文件**复制到卡根目录。不要混拷 CN/EN，不要与旧版或其他自启包混用。
+3. 拔 USB → 关机 → **拆下电池静置 30 秒** → 装回正常开机。
+4. 默认 **`BACK + Q`** 唤醒扩展菜单（`扩展设置 → 唤醒按键` 可改）。首屏「画质解锁」前三项即 ProRes & All-I、ProRes RAW、ProRes LT。
+5. **启用 ProRes LT**：在「画质解锁」同时开启 `ProRes & All-I` 与 `ProRes LT`（半按快门提交），再到原厂 `Rec. File Format → ProRes LT` 选择画幅。**ProRes LT 与 ProRes RAW 互斥**，由状态机自动切换，不能同时录制。
+6. **画幅互斥**：启用 `6K 2.37:1 (S2)` / `4.6K 6:5 (S21)` 前先切回 `MOV` 并关闭 `ProRes LT`；它们共享 6K Open Gate 管线，预检强制互斥。
+7. **回滚**：删除 SD 卡根目录上述 8 个文件 → 拆电池 30 秒 → 正常开机。彻底卸载 Flash State 8 请用 PC 工具菜单 `[6]`。
 
-> ⚠️ **档位互斥提示（`ProRes LT` ↔ `6K 2.37:1` / `4.6K 6:5`）**：`ProRes LT (0x011D)` 与 `6K 2.37:1 (S2 / 0x0102)`、`4.6K 6:5 (S21 / 0x0115)` 共享 6K Open Gate 管线位点（`0x11CA8E054`），预检已**强制互斥（fail-closed）**。启用 `6K 2.37:1` 或 `4.6K 6:5` 前，请先在原厂菜单切回 `MOV` 并在 `画质解锁` 中**关闭 `ProRes LT`**（半按快门提交）；反之开启 `ProRes LT` 前需先退出这两档（其余 15 个视频档位不受影响）。
+> **排障**：关机后菜单无法唤醒时，先移除 SD 卡 8 个调制文件并断电 30 秒；仍异常则相机菜单恢复出厂设置 → 关机断开数据线、拔卡、拆电池静置约 30 秒 → 无卡开机一次 → 关机插卡、切到视频 M 档再开机。附复现条件与 `S9LOG.BIN` / `S9LOG_PREV.BIN` 提交 Issue。
 
-### 部署步骤（**8 文件**）
+## 已知边界（摘要，完整见发布说明）
 
-1. 确认相机为 **FW 0210** 且已刷入 **State 8** 底座。
-2. 备份并清除 SD 卡根目录旧版 mod 文件，解压 **`S9_0210_1.1.0_CN.zip`** 或 **`S9_0210_1.1.0_EN.zip`**，将全部 **8 个文件**复制到 SD 卡根目录：
-   - `S9AUTO.BIN`、`S9CORE.BIN`、`S9MOD.PKG`、`S9MOD.CFG`、`S9FONT.BIN`、`S9GYRA.BIN`、`S9GYRO.DAT`、`S9GYRO.CFG`（默认 `MODE=UNIV` 全格式自动识别：MOV / MP4 / Lite · FULL / APS-C / Pixel-Pixel · 自动 MOV S&Q，80 s 环缓；拍摄常规项请关电子防抖与实时裁切；不需要陀螺仪记录时可改为 `MODE=OFF`）。
-3. 拔 USB → 关机 → **拆电池静置 30 秒** → 装回电池正常开机。
-4. 默认同时按 **`BACK + Q`** 唤醒（`扩展设置 → 唤醒按键` 可选 `BACK+Q` / `单按Q` / `2xBACK` / `2xQ`）。
-5. **回滚**：删除 SD 卡根目录上述 8 个文件 → 拔电池 30 秒 → 正常开机。
+- v1.3.0 只有离线与 Hesperus 仿真验证；仿真不编码、不完整模拟传感器/镜头/电源时序，**真机唤醒浸泡、录制并发与长覆盖层负载未做**。
+- `tick` 是 worker 节拍不是墙钟毫秒，300 tick 阈值需真机校准；`state` 是采样镜像；状态 1/5/7、CRC/滚动校验、generation 绑定回调/完整多控制器锁定未实现；`open_ticks` 是 tick 瞬时采样，开窗落在两次 tick 之间时可能为 0。
+- 覆盖层持有期间的孤立 `REQ` 仍不熔断（原设计）。熔断后仍拒绝的只有：未熔断且正在录制，或自身块头损坏；异己块直接放行且 R3 零写入。
+- **普通 ProRes 422 5.7K 30p 录制不可用**，根因未定，不在 v1.3.0 内；不含被否决的 5KPROBE 或 R7 格式表/缓存过滤实验。
+- **ProRes RAW 机内回放不支持**；RAW 实际输出、曝光/白平衡、NLE 兼容、LT 逐档真机录制仍按 T2R6 原始记录单独确认，不在 v1.3.0 新承诺内。
+- 仅 **DC-S9 / FW 0210**；RAM-only；EEPROM 禁区 `0x10F810000..0x10F9163FF`；不覆写原厂 wrapper 控制块 `0x11E5AAA00`。
 
-### 完整更新日志与校验值
+## 历史归档（只读保留，不作当前下载入口）
 
-- **`v1.1.0` 发布说明**：[RELEASE_NOTES_1.1.0.md](RELEASE_NOTES_1.1.0.md) · **SHA-256 清单**：[S9_0210_1.1.0_CN.json](S9_0210_1.1.0_CN.json) · [S9_0210_1.1.0_EN.json](S9_0210_1.1.0_EN.json)
-- **源码子目录**：[`prores_fullheight/`](prores_fullheight/README.md)（PR #9 + 原厂磁贴 UI / `apcs` 回放放行）· [`warmboot/`](warmboot/README.md)（PR #8）
-- **历史发布说明**：[1.0.9](RELEASE_NOTES_1.0.9.md) · [1.0.6](RELEASE_NOTES_1.0.6.md) · [1.0.5](RELEASE_NOTES_1.0.5.md) · [1.0.3](RELEASE_NOTES_1.0.3.md) · [1.0.1](RELEASE_NOTES_1.0.1.md) · [v1.0-beta](RELEASE_NOTES_STABLE_1.0_BETA.md) · [B_RC37](RELEASE_NOTES_B_RC37.md)
+| 版本 / 目录 | 定位 | 说明 |
+| --- | --- | --- |
+| [`experimental/test2r6/`](experimental/test2r6/README.md) | T2R6 实验档（`1.2.5test`，`1.2.5` 系列） | v1.3.0 的冻结基线，已被取代；技术记录与原始验收边界保留 |
+| `v1.1.0`：[CN](S9_0210_1.1.0_CN.zip) / [EN](S9_0210_1.1.0_EN.zip) | 历史版本 | 合入 PR #8/#9/#11/#12，5 档 LT + 原厂磁贴 UI + `apcs` 回放 + ARRI VA + `UNIV` + `S9AUTO` v3；[发布说明](RELEASE_NOTES_1.1.0.md) |
+| `v1.0.9`：[CN](S9_0210_1.0.9_CN.zip) / [EN](S9_0210_1.0.9_EN.zip) | 历史归档（7 文件） | 不含 ProRes LT、ARRI VA 与 `UNIV`；[发布说明](RELEASE_NOTES_1.0.9.md) |
+| `v1.0.6`：[CN](S9_0210_1.0.6_CN.zip) / [EN](S9_0210_1.0.6_EN.zip) | 历史归档（7 文件） | 含 `0x0118/0x011B` NTSC 起录修复；[发布说明](RELEASE_NOTES_1.0.6.md) |
+| [`warmboot/`](warmboot/README.md) · [`prores_fullheight/`](prores_fullheight/README.md) | 历史源码与测试 | PR #8 热重启移植 / PR #9 与磁贴 UI 源码 |
+| `v1.0.5` / `v1.0.3` / `v1.0.1` / `v1.0-beta` / `RC37` / `RC31` | 历史归档 | 原发布说明与压缩包保持只读：[1.0.5](RELEASE_NOTES_1.0.5.md) · [1.0.3](RELEASE_NOTES_1.0.3.md) · [1.0.1](RELEASE_NOTES_1.0.1.md) · [v1.0-beta](RELEASE_NOTES_STABLE_1.0_BETA.md) · [B_RC37](RELEASE_NOTES_B_RC37.md) |
+| [decode_s9log.py](decode_s9log.py) | 日志解码工具 | 解码 `S9LOG.BIN` / `S9LOG_PREV.BIN`（含 `0x07 BLACKBOX_PREV`、`0x2E OSD_GUARD`） |
 
-### 使用须知：关机后菜单无法唤醒的恢复方法
-
-- **最稳定的恢复步骤**：1) 相机菜单恢复出厂默认设置；2) 关机后断开数据线、拔卡、扣电池静置 30 秒；3) 无卡开机一次；4) 关机插卡、切至视频 M 档再开机。欢迎将复现条件及 `S9LOG.BIN` / `S9LOG_PREV.BIN` 提交 Issue。
+历史图片、旧发布说明与旧压缩包保持原样仅作溯源；旧文档中的“最新正式版 / 最新稳定版”等表述均为当时状态，不代表当前建议。
 
 ---
 
-## English
+## English (brief)
 
-### 🎁 2027 New Year Gift — `S9_0210_Test2R6` Experimental Build
+**Current candidate: `v1.3.0` (`c5_r3v22` / R3V2.2)**, built on the frozen T2R6 baseline. Downloads: [Chinese UI `S9_0210_1.3.0_CN.zip`](v1.3.0/S9_0210_1.3.0_CN.zip) (`78,903 B`) · [English UI `S9_0210_1.3.0_EN.zip`](v1.3.0/S9_0210_1.3.0_EN.zip) (`79,080 B`). Full verification, checksums and limits: **[v1.3.0 README](v1.3.0/README_1.3.0.md)** · [root English overview](../README_EN.md).
 
-**ProRes LT + ProRes RAW, both in one package.** An early New Year gift: five full-height ProRes LT modes plus an experimental step toward a native ProRes RAW menu, wrapped together in one CN/EN experimental build. The two profiles are mutually exclusive siblings with automatic switching—never simultaneous recording. **Special tribute to [`@vetmiker` · PR #9](https://github.com/wlxz-v/latent-venus/pull/9)** for the core implementation and test suite behind five full-height ProRes LT modes; also honoring **`@yshui1` (PR #5/#12)**, **`@andrewkng` (PR #11)**, and **`@YlmfGo` (PR #8)**. Related community updates—full-format gyro/IBIS `UNIV`, ARRI LogC3 live View Assist, and warm-reboot wake repairs—are introduced alongside this release.
-
-**Experimental, not a new stable release:** `v1.1.0` remains the latest stable build; Test2R6 keeps version `1.2.5test`. R6 fixes the external-branch offset that sent the native menu key back to initial setup or reboot after RAW activation. Hesperus state machine **80/80** and RAW shim branch checks pass; **R6 real-camera retesting, actual RAW recording and NLE compatibility, and per-rate LT HUD checks remain pending**, and the known direct stock Apple ProRes selection issue is unchanged. Read the **[experimental notes, known issues, and acceptance checklist](experimental/test2r6/README.md)** first. Download **[CN experimental build](experimental/test2r6/S9_0210_Test2R6_CN.zip)** · **[EN experimental build](experimental/test2r6/S9_0210_Test2R6_EN.zip)**.
-
-![Test2R6 2027 New Year Gift English banner](previews/promo_test2r6_en_16x9.png)
-
-![Latent Venus v1.1.0 English Banner](previews/promo_v110_en_16x9.png)
-
-> **Latest Official Dual-Language Release: `v1.1.0` (`S9_0210_1.1.0_EN.zip` pure-ASCII English & `S9_0210_1.1.0_CN.zip` Chinese) — 8 files.**  
-> Merges **PR #8 (`@YlmfGo`)**, **PR #9 (`@vetmiker`)**, **PR #11 (`@andrewkng`)**, and **PR #12 (`@yshui1`)**, adding 5 full-height ProRes LT modes with **native 3-cell vector tiles** across Rec Quality / MENU / Video Q.MENU, **condensed `w3=9` Live View HUD alignment**, **P09 `apcs` playback demuxer passthrough**, **ARRI LogC3 live View Assist**, **full-format `UNIV` (`9dc0332`: MOV / MP4 / Lite · FULL / APS-C / Pixel-to-Pixel + experimental auto MOV S&Q, 80 s ring buffer)**, and the **`S9AUTO.BIN` v3 wake fix**.
-
-- **Latest English UI**: [S9_0210_1.1.0_EN.zip](S9_0210_1.1.0_EN.zip) (`73,901 B`, SHA-256 `efe9e45b038b633c61febf8cb5e89ad4837b2af12afa9fb7646b3133ae784f3d`, [manifest](S9_0210_1.1.0_EN.json))
-- **Latest Chinese UI**: [S9_0210_1.1.0_CN.zip](S9_0210_1.1.0_CN.zip) (`73,755 B`, SHA-256 `be40fa6a96d557fbbdee6f9efb3da124e5d2b5f90785a721ddfae343392e891a`, [manifest](S9_0210_1.1.0_CN.json))
-- **Release notes & log decoder**: [RELEASE_NOTES_1.1.0.md](RELEASE_NOTES_1.1.0.md) · [decode_s9log.py](decode_s9log.py)
-- **Previous fallbacks**: [v1.0.9 EN](S9_0210_1.0.9_EN.zip) / [CN](S9_0210_1.0.9_CN.zip) · [v1.0.6 EN](S9_0210_1.0.6_EN.zip) / [CN](S9_0210_1.0.6_CN.zip) · [v1.0.5 EN](S9_0210_1.0.5_EN.zip) / [CN](S9_0210_1.0.5_CN.zip)
-
-### Deployment (8 Files)
-1. Ensure the camera runs **FW 0210** with the **State 8** base installed.
-2. Back up and remove older mod files, extract all **8 files** (`S9AUTO.BIN`, `S9CORE.BIN`, `S9MOD.PKG`, `S9MOD.CFG`, `S9FONT.BIN`, `S9GYRA.BIN`, `S9GYRO.DAT`, `S9GYRO.CFG`) from either `S9_0210_1.1.0_EN.zip` or `S9_0210_1.1.0_CN.zip` to the SD card root.
-3. Disconnect USB, power off, **remove the battery for 30 seconds**, reinstall, and boot normally.
-4. Default wake: **`BACK + Q`**. Enable both `ProRes & All-I` and `ProRes LT` under `QUALITY` to use ProRes LT.
-5. **Rollback**: delete the 8 files from the SD card root and pull the battery for 30 seconds.
-
-> ⚠️ **Mode Mutual Exclusion (`ProRes LT` ↔ `6K 2.37:1` / `4.6K 6:5`)**: `ProRes LT (0x011D)` is intentionally mutually exclusive with **`6K 2.37:1 (S2 / 0x0102)`** and **`4.6K 6:5 (S21 / 0x0115)`** (shared 6K Open Gate ISP site `0x11CA8E054`; preflight fails closed to prevent geometry/framing bugs). Before enabling `6K 2.37:1` or `4.6K 6:5`, return to `MOV` and turn OFF `ProRes LT` under `QUALITY` (commit with half-shutter); conversely, disable `S2`/`S21` before enabling `ProRes LT`. All other 15 video modes are unaffected.
+- **R1**: Quality Unlocks first screen starts `ProRes & All-I → ProRes RAW → ProRes LT`. **R2**: 25-row enumeration; only the true duplicate `0x010C` is excluded; PKG format table untouched. **R3V2.2**: 300-tick watchdog latch, native OBS opening fails open after latch, four observability fields added. **R4**: unified `S9 1.3.0`.
+- **Status**: offline Unicorn 126/126, R1 matrix PASS, state machine 80/80, PKG runtime CN/EN PASS, Hesperus 0.8.1 CN 59/59 and EN 61/61, checksums 18/18 OK. **Real-camera wake soak and recording concurrency are not yet tested.** The two UI images above are Hesperus simulation captures, not camera photographs.
+- **Limits**: plain ProRes 422 5.7K 30p recording unavailable; ProRes RAW in-camera playback unsupported; RAW output and NLE compatibility remain per the original T2R6 records; R7 experiments excluded; DC-S9 FW 0210 only, RAM-only, never touch EEPROM `0x10F810000..0x10F9163FF`.
+- **Deploy**: install State 8 base on FW 0210, pick exactly one language ZIP, copy all 8 files to the SD-card root, power off, pull the battery for 30 seconds, boot. Wake with `BACK + Q`. Enable both `ProRes & All-I` and `ProRes LT`, commit with half-shutter, then pick formats under stock `Rec. File Format → ProRes LT`. ProRes LT and ProRes RAW are mutually exclusive. Rollback: delete the eight files and power-cycle for 30 seconds.
+- **Historical builds** (`experimental/test2r6/`, `v1.1.0`, `v1.0.9`, older) are archived read-only for provenance and are no longer the current download entry.

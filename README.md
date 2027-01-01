@@ -1,178 +1,171 @@
-# latent-venus — DC-S9 FW 0210 · State 8 持久化底座 + SD 卡自启包 + 通用 5 栏多语言 OSD 扩展菜单
+# latent-venus — LUMIX DC-S9 · FW 0210 固件研究
 
-## 🎁 2027 新年礼物 · 给仍相信固件有温度的 S9 创作者
+**State 8 持久化底座 · SD 卡自启功能包 · 通用 5 栏多语言 OSD**
 
-> **Latent Venus 实验档 `S9_0210_Test2R6` 发布：ProRes LT ＋ ProRes RAW 同包登场。**
->
-> 一份提前拆开的新年礼物：**五档满高 ProRes LT** 给创作更多画幅与自由，**原生 ProRes RAW 菜单**为 RAW 工作流迈出实验性一步，两者装进同一份中英双语实验档。它们是**互斥的兄弟档、由系统自动切换，不能同时开启录制**：一个主打多画幅满高，一个探索 C4K 23.98p RAW 路径；同一包内，按创作需要选择。
->
-> 这份礼物先献给铺路的人。**特别致谢 [`@vetmiker` · PR #9](https://github.com/wlxz-v/latent-venus/pull/9)**：贡献五档满高 ProRes LT 的核心实现与测试套件，让 LT 从想法变成可用的创作档；同场致意 **[`@yshui1` · PR #5/#12](https://github.com/wlxz-v/latent-venus/pull/12)**（陀螺仪 / IBIS、全格式 `UNIV`、12-bit S35）、**[`@andrewkng` · PR #11](https://github.com/wlxz-v/latent-venus/pull/11)**（ARRI LogC3 实时 Log View Assist）、**[`@YlmfGo` · PR #8](https://github.com/wlxz-v/latent-venus/pull/8)**（热重启 OSD 唤醒）。回望 `v1.1.0`，这些相关社区更新也一起介绍：全格式陀螺仪 / IBIS 自动识别、实时监看、唤醒链路修复等，让 S9 的创作能力更完整。
->
-> **实验档，不是新正式版。** `v1.1.0` 仍是最新稳定正式版；Test2R6 保持版本号 `1.2.5test`。R6 修复 RAW 激活后按原生菜单键回到初始设置 / 重启的对外跳转偏移，Hesperus 中菜单打开与连续导航稳定、状态机 **80/80**；**真机 R6 回测尚未完成**，RAW 实际录制与 NLE 兼容、LT 逐档 HUD 仍待真机确认，普通 Apple ProRes 直选的已知异常也未在本版修复。
->
-> **提前拆礼物前，请先读[实验说明、风险与验收清单](03_osd_firmware_pack/experimental/test2r6/README.md)。** 下载：[中文实验档 CN ZIP](03_osd_firmware_pack/experimental/test2r6/S9_0210_Test2R6_CN.zip) · [English experimental ZIP](03_osd_firmware_pack/experimental/test2r6/S9_0210_Test2R6_EN.zip)
+> **当前交付候选：`v1.3.0`（`c5_r3v22` / R3V2.2）** — 以 T2R6 冻结基线为起点，主线是 **ProRes 菜单重排、隐藏重复项清理、菜单/唤醒稳定性优化、版本统一**。CN / EN 各一个 8 文件 SD 卡包，100% RAM-only。
+
+[中文](#中文) · [English](#english) · [Standalone English Edition](README_EN.md) · [v1.3.0 发布说明与校验](03_osd_firmware_pack/v1.3.0/README_1.3.0.md)
 
 | 中文宣传图 | English banner |
 | :---: | :---: |
-| [![[Test2R6 中文宣传图]](03_osd_firmware_pack/previews/promo_test2r6_zh_16x9.png)](03_osd_firmware_pack/experimental/test2r6/README.md) | [![[Test2R6 English banner]](03_osd_firmware_pack/previews/promo_test2r6_en_16x9.png)](03_osd_firmware_pack/experimental/test2r6/README.md) |
+| [![Latent Venus v1.3.0 中文宣传图](03_osd_firmware_pack/previews/promo_v130_zh_16x9.png)](03_osd_firmware_pack/v1.3.0/README_1.3.0.md) | [![Latent Venus v1.3.0 English banner](03_osd_firmware_pack/previews/promo_v130_en_16x9.png)](03_osd_firmware_pack/v1.3.0/README_1.3.0.md) |
 
-## 🎁 A 2027 New Year Gift — for the S9 creators who still believe firmware can feel like magic
+> **验证状态先读这一段**：`v1.3.0` 已通过离线 Unicorn、状态机、PKG 运行期与 Hesperus 0.8.1 仿真，**真机睡眠/唤醒浸泡、录制并发等实机验收尚未执行**。它是当前经过仿真验证的候选包，不是「实机已验证」的声明。`Test2R6`（`1.2.5test`）已降为历史基线；`v1.1.0` 及更早版本为历史归档。
 
-> **Latent Venus experimental build `S9_0210_Test2R6` is here: ProRes LT + ProRes RAW, both in one package.**
->
-> An early New Year gift: **five full-height ProRes LT modes** for more creative freedom on set, plus a **native ProRes RAW menu path** as an experimental step into RAW workflows—wrapped together in one bilingual experimental package. They are **mutually exclusive sibling profiles with automatic switching, never simultaneous recording**: one champions full-height formats, the other explores a C4K 23.98p RAW path. One package, two paths—choose what the shot needs.
->
-> First, a gift of thanks to those who paved the way. **Special tribute to [`@vetmiker` · PR #9](https://github.com/wlxz-v/latent-venus/pull/9)**: the core implementation and test suite for five full-height ProRes LT modes turned an idea into a usable creative format. Also honoring **[`@yshui1` · PR #5/#12](https://github.com/wlxz-v/latent-venus/pull/12)** (gyro/IBIS, full-format `UNIV`, 12-bit S35), **[`@andrewkng` · PR #11](https://github.com/wlxz-v/latent-venus/pull/11)** (ARRI LogC3 live Log View Assist), and **[`@YlmfGo` · PR #8](https://github.com/wlxz-v/latent-venus/pull/8)** (warm-reboot OSD wake). Looking back at `v1.1.0`, these related community updates deserve the spotlight too: full-format gyro/IBIS auto-detection, live monitoring, wake-chain repairs, and more.
->
-> **Experimental, not a new stable release.** `v1.1.0` remains the latest official release; Test2R6 keeps version `1.2.5test`. R6 fixes the external-branch offset that returned to initial setup or rebooted after pressing the native menu key with RAW active. In Hesperus the menu opens and survives continuous navigation, with the state machine at **80/80**. **R6 real-camera retesting is still pending**; actual RAW recording and NLE compatibility, per-rate LT HUD confirmation, and the known direct stock Apple ProRes selection issue remain open.
->
-> **Before unwrapping, read the [experimental notes, risks, and acceptance checklist](03_osd_firmware_pack/experimental/test2r6/README.md).** Download: [Chinese experimental ZIP](03_osd_firmware_pack/experimental/test2r6/S9_0210_Test2R6_CN.zip) · [English experimental ZIP](03_osd_firmware_pack/experimental/test2r6/S9_0210_Test2R6_EN.zip)
-
-> **Latent Venus** 是一个 LUMIX DC-S9（FW 0210）/ Venus Engine 固件研究项目。名字取自摄影中的「潜影」（latent image）——能力早已存在于机器之中，只是等待显影。
-
-[中文](#中文) · [English](#english) · [Standalone English Edition (README_EN.md)](README_EN.md) · [v1.1.0 发布说明 (CN/EN)](03_osd_firmware_pack/RELEASE_NOTES_1.1.0.md)
-
-![Latent Venus v1.1.0 中文宣传图](03_osd_firmware_pack/previews/promo_v110_zh_16x9.png)
+---
 
 ## 中文
 
-> ⚠️ **重要提示：需要全功能 TYPE-C 或 USB 3.0 接口及数据线，否则会导致无法刷入。**
+**Latent Venus** 是一个 LUMIX DC-S9（FW 0210）/ Venus Engine 固件研究项目。名字取自摄影中的「潜影」（latent image）——能力早已存在于机器之中，只是等待显影。
 
-> **兄弟项目**：[lumix-s9-mod](https://github.com/wlxz-v/lumix-s9-mod) 专注 **100% RAM-only 运行期固件调制**（ProRes / All-Intra 解锁、真 0% 降噪与锐化、自定义传感器读出模式等）；本仓库 **latent-venus** 负责 **Flash State 8 持久化底座、SD 卡自启功能包、以及通用 5 栏多语言 OSD 扩展菜单固件包（最新正式版：`v1.1.0` 中文 `S9_0210_1.1.0_CN.zip` / 英文 `S9_0210_1.1.0_EN.zip`，8 文件，实机验证正常！正式合入社区 PR #8 / #9 / #11 / #12，包含 5 档满高 ProRes LT + 原厂 3 格矢量磁贴 UI + `apcs` 机内回放放行 + ARRI LogC3 实时 View Assist + `UNIV` 陀螺仪自动识别 + `S9AUTO` v3 唤醒修复）**。
+> **兄弟项目**：[lumix-s9-mod](https://github.com/wlxz-v/lumix-s9-mod) 专注 100% RAM-only 运行期固件调制；本仓库 **latent-venus** 负责 **State 8 Flash 持久化底座、SD 卡自启功能包，以及通用 5 栏多语言 OSD 固件包**。
 
-### 最新正式版：`v1.1.0`（`S9_0210_1.1.0_CN.zip` & `S9_0210_1.1.0_EN.zip`）— **8 文件 · 实机验证正常**
+> **刷写底座前请注意**：需要全功能 TYPE-C 或 USB 3.0 接口及数据线；接口或线材不全会导致无法刷入。
 
-| 语言包 / 组件 | 压缩包 | 大小 / 核心 | Zip SHA-256 |
+### 当前版本：`v1.3.0`（`c5_r3v22` / R3V2.2）
+
+| 语言 / 组件 | 压缩包或文件 | 大小 / 核心 | SHA-256 |
 | --- | --- | ---: | --- |
-| **中文界面 · 最新正式版（`v1.1.0`）** | [S9_0210_1.1.0_CN.zip](03_osd_firmware_pack/S9_0210_1.1.0_CN.zip) (`8 文件`) | `73,755 B` / `S9CORE` `41,232 B` | `be40fa6a96d557fbbdee6f9efb3da124e5d2b5f90785a721ddfae343392e891a` |
-| **English UI · Latest Release (`v1.1.0`)** | [S9_0210_1.1.0_EN.zip](03_osd_firmware_pack/S9_0210_1.1.0_EN.zip) (`8 文件`) | `73,901 B` / `S9CORE` `41,280 B` | `efe9e45b038b633c61febf8cb5e89ad4837b2af12afa9fb7646b3133ae784f3d` |
-| **上一版归档（`v1.0.9`，7 文件）** | [CN](03_osd_firmware_pack/S9_0210_1.0.9_CN.zip) / [EN](03_osd_firmware_pack/S9_0210_1.0.9_EN.zip) | `54.5 / 54.6 KB` | 不含 ProRes LT、ARRI VA 与 `UNIV` 陀螺仪 |
-| **Android 手机端底座刷写 App（`v2.2.1` · 双语）** | [LatentVenus-BaseFlasher-2.2.1.apk](05_android_base_flasher/LatentVenus-BaseFlasher-2.2.1.apk) | `117,967 B`（内置 `lv-plan/1`） | `f762d3eec30b01b22fe66f83276c5f05212db1c4307e48a733494d7920e202f5` |
+| **中文界面 · 当前候选（`v1.3.0`）** | [`S9_0210_1.3.0_CN.zip`](03_osd_firmware_pack/v1.3.0/S9_0210_1.3.0_CN.zip)（8 文件） | ZIP `78,903 B` / `S9CORE.BIN` `46,712 B` | ZIP `dea6c27d8f97b73fbc6db80b71aafefecfb880c352b1e714d11da925cbfb29bd` |
+| **English UI · current candidate（`v1.3.0`）** | [`S9_0210_1.3.0_EN.zip`](03_osd_firmware_pack/v1.3.0/S9_0210_1.3.0_EN.zip)（8 files） | ZIP `79,080 B` / `S9CORE.BIN` `46,772 B` | ZIP `269697913341ee59793811a49b928c12b079b8ef6d4394d77616e53b66b369f6` |
+| **发布说明 / 校验 / 证据** | [`README_1.3.0.md`](03_osd_firmware_pack/v1.3.0/README_1.3.0.md) · [`SHA256SUMS.txt`](03_osd_firmware_pack/v1.3.0/SHA256SUMS.txt) · [`v130_manifest.json`](03_osd_firmware_pack/v1.3.0/v130_manifest.json) | 18 项校验；含 Hesperus CN/EN 报告 | `S9MOD.PKG` 与 T2R6 基线逐字节一致：`cfd70eb492e5691a539326ae555910b5ce46d4ebb870d3611ca2eebf9078105d` |
+| **Android 手机端底座刷写 App（`v2.2.1` · 双语）** | [`LatentVenus-BaseFlasher-2.2.1.apk`](05_android_base_flasher/LatentVenus-BaseFlasher-2.2.1.apk) | `117,967 B`（内置 `lv-plan/1`） | `f762d3eec30b01b22fe66f83276c5f05212db1c4307e48a733494d7920e202f5` |
 
-### 实测界面预览（`v1.1.0` Hesperus 渲染）
+### v1.3.0 Hesperus 仿真画面（S9 1.3.0）
 
-| Rec Quality 列表（原厂 3 格矢量磁贴） | MENU → Image Format（右侧原生磁贴） |
+| 中文 · 画质解锁首屏 | English · QUALITY UNLOCKS |
 | :---: | :---: |
-| ![Rec Quality](03_osd_firmware_pack/previews/v110_prores_lt_rec_quality.png) | ![MENU Image Format](03_osd_firmware_pack/previews/v110_prores_lt_menu_format.png) |
+| ![v1.3.0 中文画质解锁首屏](03_osd_firmware_pack/previews/v130_hesperus_menu_tab1_zh.png) | ![v1.3.0 English Quality Unlocks](03_osd_firmware_pack/previews/v130_hesperus_menu_tab1_en.png) |
 
-| 视频 Q.MENU 右上角磁贴 | 视频 Q.MENU 底部 5 档选择栏 |
-| :---: | :---: |
-| ![Q.MENU Tile](03_osd_firmware_pack/previews/v110_prores_lt_qmenu_tile.png) | ![Q.MENU Bottom Strip](03_osd_firmware_pack/previews/v110_prores_lt_qmenu_strip.png) |
+> 以上为 **Hesperus 0.8.1 DRAM 注入仿真**下的 `c5_r3v22` 实际渲染（960×640）：顶栏显示 `S9 1.3.0`，首屏前三项依次为 **ProRes & All-I → ProRes RAW → ProRes LT**。这不是实机拍摄截图，不代表真机录制或长时间唤醒已通过。
 
-![Live View 顶栏 20×36 窄体 HUD 对齐](03_osd_firmware_pack/previews/v110_prores_lt_live_view_hud.png)
+### `v1.3.0` 更新重点
 
-| 扩展菜单 Tab 0（视频模式） | 扩展菜单 Tab 1（画质解锁） |
-| :---: | :---: |
-| ![Tab 0](03_osd_firmware_pack/previews/v105_tab0_backq.png) | ![Tab 1](03_osd_firmware_pack/previews/v105_tab1_backq.png) |
+| 编号 | 目标 | 结果 |
+| --- | --- | --- |
+| **R1** | ProRes 三个入口排到一起 | 「画质解锁」首屏前三项：**ProRes & All-I 菜单解锁 → ProRes RAW 解锁 → ProRes LT 解锁**；EN 对应 `PRORES & ALL-I MENU → PRORES RAW UNLOCK → PRORES LT UNLOCK`。 |
+| **R2** | 清理完全重复的隐藏菜单 | 枚举表 **25 行**（外层 Tab0 16 个可见模式 + Tab1 8 个独立项 + 还原项）；只把同 profile、同操作指纹的重复项 **`0x010C`** 从枚举排除。`0x0106` 等独立项保留，**PKG 原生格式表与缓存零改动**。 |
+| **R3** | 菜单/唤醒稳定性系统优化 | R3 状态机 + 看门狗：孤立 `HW_REQ` 的 `req_streak` 连续累计到 300 tick 熔断并锁存 `trip`。**R3V2.2 将熔断后的原生 OBS 开窗改为 fail-open**，并新增 4 个可观测字段（`diag_marker`、`overlay_exempt_ticks`、`open_ticks`、`trip_pass_count`）。 |
+| **R4** | 版本统一 `1.3.0` | 界面顶栏 `S9 1.3.0`、包名、目录、manifest、CN/EN 双语包统一。 |
 
-### `v1.1.0` 重大更新（合入 PR #8 / #9 / #11 / #12）
+**R3V2.2 的关键语义**：熔断锁存（`trip=1`）后，开窗门继续放行原生 OBS 流程（即使 `REC_FLAG` 置位），每次放行计 `trip_pass_count` 并递增 `gen`、写入事件环；`trip` 不自动清除，`tick` 继续推进。仍会拒绝的只有：自身块可信、`trip=0`（未熔断）且正在录制；或自身块头自检损坏。异己/部分零块直接放行且 R3 零写入。计数器与判定表详见 [v1.3.0 发布说明](03_osd_firmware_pack/v1.3.0/README_1.3.0.md)。
 
-- **5 档满高 ProRes LT + 原厂 3 格矢量磁贴 UI**（基于 **[PR #9](https://github.com/wlxz-v/latent-venus/pull/9)** · `@vetmiker`）：`6K` / `6:5` / `C4K` / `4:3` / `UHD`（`23.98p`）；从 FW 0210 ROM 轮廓提取 5 枚 `42×24` type-11 矢量磁贴，通过 **8 处 OSD 挂钩**实现 **Rec Quality 列表、MENU 图像格式页、视频 Q.MENU（右上角磁贴 + 底部 5 档栏）** 100% 原厂配色与选中橙底高亮。
-- **Live View 顶栏 UHD 字体对齐**：`suffix:` 字体样式由无效值 `w3=1` 修正为原厂窄体 HUD 字体 **`w3=9`（`20×36`）**、字距 `20`，`ProRes  UHD 422LT  23.98p  FULL` 基线与字宽完全统一。
-- **ProRes LT（`apcs`）机内回放复用放行**：P09 MOV 解复用器 3 处 `stsd` 检查点（`0x11F03F59C` / `0x11F04196C` / `0x11F05385C`）放行 `apcs` → `apcn`；落盘 `.MOV` 维持标准 `apcs` FourCC 不变。
-- **ARRI LogC3 实时 Log View Assist 原生集成**（**[PR #11](https://github.com/wlxz-v/latent-venus/pull/11)** · `@andrewkng`）：`S9AUTO.BIN` 内置 `0x11C56AC84` 与 `0x11C8D8EC0` 两处带校验守卫写，实时监看生效、录制不受影响（回放仍受素材 MakerNote tag `0x89` 控制）。
-- **陀螺仪 + IBIS 全格式 `UNIV` 自动识别 & `12-bit S35` 实验包**（**[PR #12](https://github.com/wlxz-v/latent-venus/pull/12)** · `@yshui1`）：正式包已内置全格式 **`UNIV` (`9dc0332`)**（`S9GYRA.BIN` 未变 + 更新 `S9GYRO.DAT` `352,768 B` / `S9GYRO.CFG` `116 B`，默认 `MODE=UNIV`：覆盖原厂 MOV / MP4 / Lite · FULL / APS-C / Pixel-Pixel + 自动 MOV S&Q，80 s 环缓；可改 `MODE=OFF` 关闭）；源码树同时包含 `12-bit S35` 与支持矩阵文档 [docs/S9_RECORDING_GYRO_SUPPORT.md](docs/S9_RECORDING_GYRO_SUPPORT.md)。
-- **`S9AUTO.BIN` v3 唤醒链路根治修复** + **热重启移植归档**（**[PR #8](https://github.com/wlxz-v/latent-venus/pull/8)** · `@YlmfGo`）：消除 `0x11F604000` 活跃固件代码覆盖，改用 `S9PL` 池 4 KB 尾页 `[H+0x4E000, H+0x4F000)` 并用后清零；遵守 AAPCS64 与 DMA `dc civac`；PR #11/#12 前移至 `S9CORE.__entry` 之前消除竞态与锚点冲突，增加热重启零 I/O 守卫。完整变更与校验见 [RELEASE_NOTES_1.1.0.md](03_osd_firmware_pack/RELEASE_NOTES_1.1.0.md)。
-- **完整继承 `v1.0.1–v1.0.9` 全部能力**：4 档独立 HFR 100/120p（安全载体 `0x00FB`）、UHS-I SDR104 默认启用、17 点位拍照电子快门 `1/16000s`、外置字库 `S9FONT.BIN`（`S9F1`）、T43 模式切换取景比例修复、Layer0 唤醒守护、`S9LOG.BIN` / `S9LOG_PREV.BIN` 黑匣子与可开关 `模式状态码`（`HEX BADGE`）。
+### 继承自 T2R6 基线的能力
+
+v1.3.0 从 `Test2R6` 冻结基线继续，以下模块保持不动并随包提供：
+
+- **ProRes LT 五档满高**：`6K` / `6:5` / `C4K` / `4:3` / `UHD`（设计为 `23.98p`）、原厂 3 格矢量磁贴 UI、Live View 顶栏按 QID 动态查询帧率的 HUD、`apcs` 机内回放放行 shim（常驻底座 `0x000B`）。
+- **ProRes RAW 解锁菜单**：与 ProRes LT 为互斥兄弟档，共享 ProRes 底座 `0x000B`、自动切换，不能同时开启录制；R6 已修正 RAW 模块 9 条对外跳转偏移。
+- **既有画质与系统能力**：ARRI LogC3 实时 Log View Assist 双守卫写入、全格式 `UNIV` 陀螺仪 / IBIS 记录、`S9AUTO.BIN` v3 唤醒修复、4 档独立 HFR 100/120p、UHS-I SDR104、`1/16000s` 拍照电子快门、外置 `S9FONT.BIN` 外置字库、T43 取景比例修复、`S9LOG.BIN` / `S9LOG_PREV.BIN` 黑匣子日志。
+- **社区成果**：`@vetmiker` 的 ProRes LT 五档核心（PR #9）、`@andrewkng` 的 ARRI VA（PR #11）、`@yshui1` 的陀螺仪/UNIV（PR #5/#12）、`@YlmfGo` 的热重启修复（PR #8）等。完整归因见[贡献者与致谢](#贡献者与致谢)。
+
+### 验证状态（2027-01-01）
+
+| 项目 | 结果 |
+| --- | --- |
+| 离线 Unicorn `verify_v130_r3.py` | **126 / 126 PASS**（fail-open、计数器、旧块原地升级、回绕） |
+| 离线 R1 矩阵 `verify_v130_r1.py` | **PASS**：25 行，`0x0106` 保留，`0x010C` 仅枚举去除 |
+| 状态机 `verify_state_machine.py` | **80 / 80 PASS** |
+| PKG 运行期 `verify_pkg_runtime.py` | CN / EN **PASS**；`test2r1` / `verify_pb` / `verify_raw` shim **PASS** |
+| Hesperus 0.8.1 CN | **59 / 59 checks PASS**（318.4 s，0 失败） |
+| Hesperus 0.8.1 EN | **61 / 61 checks PASS**（321.4 s，0 失败） |
+| `sha256sum -c SHA256SUMS.txt` | **18 / 18 OK** |
+| **真机唤醒浸泡 / 录制并发实测** | **尚未执行** |
+
+### 已知边界（请勿外推为已实现）
+
+- **v1.3.0 只有离线 + 仿真验证**。Hesperus 不编码、不完整模拟传感器/镜头/电源时序，不能证明真实录像正常、录制不冻结或长时间睡眠唤醒稳定。上机前请备份原卡，先短测：多次睡眠/唤醒、半按快门、镜头伸缩、原生菜单反复开关、原生录制并发、长覆盖层负载。
+- `tick` 是 worker 节拍，不是墙钟毫秒；300 tick 阈值需按真机负载校准。R3 `state` 是采样镜像，不是实时硬件状态；状态 1/5/7、CRC/滚动校验、generation 绑定回调/完整多控制器锁定均未实现。`open_ticks` 只在 tick 当下读取 `HW_OPEN`，原生开窗若完成于两次 tick 之间，该计数可能保持 0 而 `trip_pass`/事件环已增长。
+- 覆盖层（`UI_MODE_BUSY` / `REC_FLAG`）持有期间真正孤立的 `REQ` 仍不会熔断（原有设计未改）。
+- **普通 ProRes 422 5.7K 30p 录制不可用**，根因未定，不在 v1.3.0 承诺内；不要合并已被真机否决的 5KPROBE。
+- **ProRes RAW 机内回放不支持**（无缩略图/时长/不显示）；RAW 实际录制链路、曝光与白平衡、NLE 解码兼容性、LT 全档真机录制需按 T2R6 原始记录单独验证，不在 v1.3.0 新承诺范围内。
+- R7 系列的格式表/缓存过滤实验已证伪（破坏原生下拉或仍绘灰 RAW 行），本包不包含任何 R7 改动。
+- 仅支持 **DC-S9 / FW 0210**。100% RAM-only，不写 Flash / eMMC / EEPROM；严禁写入 EEPROM 禁区 `0x10F810000..0x10F9163FF`。
+
+### 快速开始（`v1.3.0`）
+
+1. 确认相机为 **FW 0210** 且已安装 **State 8** 底座（PC 见 [`01_state8_base/`](01_state8_base/README.md) 或 [`S9_一键刷入工具.bat`](S9_一键刷入工具.bat)；Android 见 [`05_android_base_flasher/`](05_android_base_flasher/README.md)）。
+2. 备份并清除 SD 卡根目录旧版调制文件。**任选一个**语言包解压：`S9_0210_1.3.0_CN.zip` 或 `S9_0210_1.3.0_EN.zip`；把全部 **8 个文件**复制到 SD 卡根目录：`S9AUTO.BIN`、`S9CORE.BIN`、`S9FONT.BIN`、`S9GYRA.BIN`、`S9GYRO.CFG`、`S9GYRO.DAT`、`S9MOD.CFG`、`S9MOD.PKG`。
+3. 不要混拷 CN/EN 两个语言包，也不要与旧版、独立 `S9AUTO.BIN` 或其他自启包混用。
+4. 拔 USB → 关机 → **拆下电池静置 30 秒** → 装回电池正常开机。
+5. 默认同时按 **`BACK + Q`** 唤醒扩展菜单；`扩展设置 → 唤醒按键` 可改组合。本版首屏「画质解锁」前三项即 ProRes & All-I、ProRes RAW、ProRes LT。
+6. **启用 ProRes LT**：在「画质解锁」同时开启 `ProRes & All-I` 与 `ProRes LT`（半按快门提交），再到原厂 `Rec. File Format → ProRes LT` 选择画幅。**ProRes LT 与 ProRes RAW 互斥**，由状态机自动切换，不能同时录制；RAW 为实验性路径，请先读发布说明。
+7. **画幅互斥**：`ProRes LT` 与 `6K 2.37:1 (S2)`、`4.6K 6:5 (S21)` 共享 6K Open Gate 管线，预检强制互斥。启用 `6K 2.37:1` / `4.6K 6:5` 前先切回 `MOV` 并关闭 `ProRes LT`。
+8. **回滚**：删除 SD 卡根目录上述 8 个文件 → 拆电池 30 秒 → 正常开机。彻底卸载 Flash State 8 请运行 `S9_一键刷入工具.bat` 菜单 `[6]`。不需要陀螺仪记录时可把 `S9GYRO.CFG` 首行改为 `MODE=OFF`。
+
+> **排障**：若关机后菜单无法唤醒，先移除 SD 卡 8 个调制文件并断电 30 秒回滚；仍异常时在相机菜单恢复出厂设置 → 关机断开数据线、拔卡、拆电池静置约 30 秒 → 无卡开机一次 → 关机插回卡、模式拨盘切到视频 M 档再开机。欢迎附复现条件与 `S9LOG.BIN` / `S9LOG_PREV.BIN` 提交 Issue。
 
 ### 目录结构
 
 ```text
-latent-venus/                                  [根目录：总项目]
-├── README.md                                  本总览（中英双语）
-├── README_EN.md                               独立英文总览
-├── S9_一键刷入工具.bat                         Windows 纯 ASCII 启动器（自检 / 探测 / 刷入 / SD 部署 / 卸载）
-├── docs/S9_RECORDING_GYRO_SUPPORT.md          S9 原厂录制模式陀螺仪支持矩阵（PR #12）
-├── 01_state8_base/                            [① State 8 Flash 持久化底座（全依赖独立备份）]
-├── 02_sd_autostart_packs/                     [② SD 卡独立自启功能包总目录]
-│   ├── README.md                              功能包索引与开发规范
-│   ├── arri_va_fix/                           [ARRI LogC3 实时 Log View Assist · PR #11（已集成进 v1.1.0）]
-│   ├── gyro_ibis_logger/                      [陀螺仪 + IBIS 记录器 v1.7 + UNIV + 12-bit S35 实验包 · PR #5/#12]
-│   ├── prores_alli/                           [ProRes + All-Intra 双文件自启包]
-│   └── sd_playback_fix/                       [高速卡回放秒进 + V60 开机直进 UHS-II · PR #2]
-├── 03_osd_firmware_pack/                      [③ 通用 5 栏多语言 OSD 固件包（最新正式版 v1.1.0，8 文件）]
-│   ├── README.md                              中英双语索引、SHA-256 清单与部署步骤
-│   ├── RELEASE_NOTES_1.1.0.md                 v1.1.0 正式版发布说明（CN/EN）
-│   ├── S9_0210_1.1.0_CN.zip / .json           最新中文 UI 8 文件包（73,755 B）+ 校验清单
-│   ├── S9_0210_1.1.0_EN.zip / .json           最新纯英文 UI 8 文件包（73,901 B）+ 校验清单
-│   ├── prores_fullheight/                     [5 档满高 ProRes LT + 原厂 3 格矢量磁贴 UI + apcs 回放放行源码 · PR #9]
-│   ├── warmboot/ src/ tests/                  [v1.0.6 热重启唤醒修复移植与测试 · PR #8]
-│   ├── decode_s9log.py                        S9LOG.BIN / S9LOG_PREV.BIN 解码器
-│   ├── experimental/test2r6/                  [🎁 2027 新年礼物实验档 S9_0210_Test2R6 · ProRes LT + RAW · 证据]
-│   ├── previews/                              v1.1.0 / Test2R6 宣传图（ZH/EN）与 Hesperus 实测截图
-│   └── S9_0210_1.0.9_*.zip ...                历史版本归档（1.0.9 / 1.0.6 / 1.0.5 / 1.0.3 / 1.0.1 / Beta / RC37 / RC31）
-├── 04_osd_developer_docs/                     [④ OSD 开发者文档（12 份手册）]
-└── 05_android_base_flasher/                   [⑤ Android 手机端底座刷写 App（v2.2.1 · 双语 · Material Design 3）]
+latent-venus/
+├── README.md / README_EN.md                中英总览（当前版本 v1.3.0）
+├── S9_一键刷入工具.bat                      Windows 底座刷入 / 探测 / SD 部署 / 卸载
+├── 01_state8_base/                          State 8 Flash 持久化底座（独立备份，不随 OSD 包分发）
+├── 02_sd_autostart_packs/                   独立 SD 自启功能包（ARRI VA / 陀螺仪 / ProRes All-I / 回放修复）
+├── 03_osd_firmware_pack/
+│   ├── README.md                            OSD 固件包总索引（当前 v1.3.0 + 历史归档）
+│   ├── v1.3.0/                              ★ 当前候选：CN/EN ZIP、unpacked、校验、manifest、发布说明、evidence/
+│   ├── previews/                            v1.3.0 宣传图与 Hesperus 实测截图 + 历史图片
+│   ├── experimental/test2r6/                历史实验基线 T2R6（1.2.5test，已被 v1.3.0 取代）
+│   ├── prores_fullheight/ warmboot/         历史源码与测试（PR #9 / #8）
+│   ├── RELEASE_NOTES_*.md                   各历史版本发布说明
+│   └── S9_0210_<旧版本>_*.zip               历史归档（1.1.0 / 1.0.9 / 1.0.6 / …），保持只读
+├── 04_osd_developer_docs/                   上游 OSD 开发者手册镜像（历史参考）
+├── 05_android_base_flasher/                 Android 手机端底座刷写 App v2.2.1（双语）
+└── docs/                                    专项技术文档
 ```
-
-### 快速开始（`v1.1.0`）
-
-1. 确认相机为 **FW 0210** 且已刷入 **State 8** 底座（电脑端见 [01_state8_base/README.md](01_state8_base/README.md) 或 [S9_一键刷入工具.bat](S9_一键刷入工具.bat)；Android 手机端见 [05_android_base_flasher/](05_android_base_flasher/README.md)）。
-2. 按需**任选一个**语言包解压：**`S9_0210_1.1.0_CN.zip`**（中文）或 **`S9_0210_1.1.0_EN.zip`**（英文）。
-3. 备份并清除旧版文件后，将包内全部 **8 个文件**（`S9AUTO.BIN`、`S9CORE.BIN`、`S9MOD.PKG`、`S9MOD.CFG`、`S9FONT.BIN`、`S9GYRA.BIN`、`S9GYRO.DAT`、`S9GYRO.CFG`）复制到 **SD 卡根目录**；切勿与旧版或独立 `S9AUTO.BIN` 混拷。
-4. 拔 USB → 关机 → **拆下电池静置 30 秒彻底断电** → 装回电池正常开机。
-5. 默认同时按 **`BACK + Q`** 唤醒 5 栏菜单；启用 ProRes LT 请在 `画质解锁` 同时开启 `ProRes & All-I` 与 `ProRes LT`（半按快门提交）。启用 `6K 2.37:1` / `4.6K 6:5` 前请先切回 `MOV` 并关闭 `ProRes LT`。不需要陀螺仪记录时可将 `S9GYRO.CFG` 首行改为 `MODE=OFF`。
-6. **回滚**：删除 SD 卡根目录 8 个文件并拔电池 30 秒；彻底卸载 Flash State 8 请运行 `S9_一键刷入工具.bat` 菜单 `[6]`。
-
-> ⚠️ **档位互斥说明（`ProRes LT` ↔ `6K 2.37:1` / `4.6K 6:5`）**：`ProRes LT (0x011D)` 与 `6K 2.37:1 (S2 / 0x0102)`、`4.6K 6:5 (S21 / 0x0115)` 共享 6K Open Gate 管线位点（`0x11CA8E054`），为防止多补丁叠加引发取景比例或录制几何异常，预检已**强制互斥（fail-closed）**。启用 `6K 2.37:1` 或 `4.6K 6:5` 前，请先在原厂菜单切回 `MOV`，并在扩展菜单 `画质解锁` 中**关闭 `ProRes LT`**（半按快门提交）；反之开启 `ProRes LT` 前需先退出这两档（其余 15 个视频档位不受影响）。
-
-### 使用须知：关机后菜单无法唤醒的恢复方法
-
-1. 在相机菜单中**恢复默认出厂设置**；
-2. 关机后**断开数据线、拔出内存卡、扣下电池**（静置约 30 秒彻底断电）；
-3. 装回电池，**无卡开机启动一次**；
-4. 关机后重新插回内存卡，模式拨盘切到**视频 M 档**再开机。若仍偶发异常，欢迎将复现条件及 `S9LOG.BIN` / `S9LOG_PREV.BIN` 提交 Issue。
 
 ### 分层组件与状态
 
 | 目录 | 作用 | 状态 |
 | --- | --- | --- |
-| `01_state8_base/` | State 8 Flash 持久化底座（8 步刷写、断点续传、完整卸载回 State 0） | 离线 270/270 + 62/62；已上机部署 |
-| `02_sd_autostart_packs/prores_alli/` | 独立双文件自启包（ProRes + 43 项 All-Intra） | 离线 11/11 彩排通过 |
-| `02_sd_autostart_packs/sd_playback_fix/` | 独立单文件自启包（高速卡回放秒进；@JimiZhou · PR #2） | **2026-12-20 真机已验证** |
-| `02_sd_autostart_packs/arri_va_fix/` | ARRI LogC3 实时 Log View Assist（@andrewkng · PR #11） | **真机已验证实时监看；已合入 `v1.1.0`** |
-| `02_sd_autostart_packs/gyro_ibis_logger/` | 陀螺仪 + IBIS 记录器 v1.7 / `UNIV` / `12-bit S35`（@yshui1 · PR #5/#12） | `6K30`/`6KOG`/`6K65` 已上机；`UNIV` 已合入 `v1.1.0` |
-| `03_osd_firmware_pack/` | 通用 5 栏多语言 OSD（**`v1.1.0`**，**8 文件**，5 档满高 ProRes LT + 原厂 3 格磁贴 UI + `apcs` 回放放行 + ARRI VA + `UNIV` + `S9AUTO` v3 唤醒修复 + 4 HFR + SDR104 + `1/16000s`） | **实机验证正常** |
-| `03_osd_firmware_pack/experimental/test2r6/` | 🎁 **2027 新年礼物实验档 `S9_0210_Test2R6`**（`1.2.5test`，CN/EN 8 文件；ProRes LT + ProRes RAW 同包、互斥双档） | **实验档**：Hesperus 状态机 80/80、RAW shim 逐支校验通过；真机 R6 回测待完成 |
-| `04_osd_developer_docs/` | 12 份开发者手册（2026-12-16 基线镜像） | 参考镜像 |
-| `05_android_base_flasher/` | Android 手机端底座刷写与串口开关 App（`v2.2.1`，双语，Material Design 3） | 离线构建与校验通过；OTG 持续适配中 |
+| `01_state8_base/` | State 8 Flash 持久化底座（8 步刷写、断点续传、完整卸载回 State 0） | 离线 270/270 + 62/62；已上机部署的历史基线，本版未改 |
+| `02_sd_autostart_packs/prores_alli/` | 独立双文件自启包（ProRes + 43 项 All-Intra） | 离线 11/11 彩排通过（历史独立包） |
+| `02_sd_autostart_packs/sd_playback_fix/` | 独立单文件自启包（高速卡回放秒进；`@JimiZhou` · PR #2） | 2026-12-20 真机已验证 |
+| `02_sd_autostart_packs/arri_va_fix/` | ARRI LogC3 实时 Log View Assist（`@andrewkng` · PR #11） | 真机已验证实时监看；已集成进 OSD 包 |
+| `02_sd_autostart_packs/gyro_ibis_logger/` | 陀螺仪 + IBIS 记录器 v1.7 / `UNIV` / `12-bit S35`（`@yshui1` · PR #5/#12） | 已有上机记录；`UNIV` 已集成进 OSD 包 |
+| `03_osd_firmware_pack/v1.3.0/` | **当前候选 v1.3.0**（CN/EN 8 文件：ProRes LT 五档满高 + ProRes RAW 解锁 + R1 排序 + R2 去重 + R3V2.2 + 版本统一） | **离线 126/126、状态机 80/80、Hesperus CN 59/59、EN 61/61 全通过；真机浸泡待做** |
+| `03_osd_firmware_pack/experimental/test2r6/` | T2R6 实验档（`1.2.5test`，v1.3.0 的冻结基线） | 历史归档：已被 v1.3.0 取代，不再作为当前下载入口 |
+| `04_osd_developer_docs/` | 上游 OSD 开发者手册镜像（2026-12-16 基线） | 参考镜像 |
+| `05_android_base_flasher/` | Android 手机端底座刷写与串口开关 App（`v2.2.1` 双语 Material Design 3） | 离线构建与校验通过；OTG 持续适配中 |
 
 ### 安全红线
 
-- 严禁写入 EEPROM 禁区 `0x10F810000..0x10F9163FF`（所有补丁站点已自动校验隔离）。
-- 严禁覆写原厂 wrapper 控制块 `0x11E5AAA00` 及服务模式非零区 `0x11E5B4000..0x11E5B6000`。
-- 写入前校验 `DC-S9 / FW 0210` 指纹与全站点预检；任何不符零字节写入并安全退出。
+- 只支持 **Panasonic LUMIX DC-S9，FW 0210**；写入前校验固件指纹与全站点预检，不符则零字节写入并退出。
+- 100% RAM-only：不写 Flash / eMMC / EEPROM；EEPROM 禁区 `0x10F810000..0x10F9163FF`。
+- 不覆写原厂 wrapper 控制块 `0x11E5AAA00` 及服务模式非零区 `0x11E5B4000..0x11E5B6000`。
+- 交付不可变：旧阶段包只作历史归档；当前唯一对外入口为 `03_osd_firmware_pack/v1.3.0/`。
 
 ### 贡献者与致谢
 
-衷心感谢所有参与开发、研究、测试与代码贡献的社区开发者与上游开源项目！
-
 | 贡献者 / 项目 | 内容与 PR | 说明 |
 | --- | --- | --- |
-| **`@vetmiker`** | [`PR #9`](https://github.com/wlxz-v/latent-venus/pull/9) | 贡献 **5 档满高 ProRes LT**（`6K`/`6:5`/`C4K`/`4:3`/`UHD`）核心实现与测试套件（`v1.1.0` 在此基础上升级原厂 3 格矢量磁贴 UI 与 `apcs` 回放放行） |
-| **`@andrewkng`** | [`PR #11`](https://github.com/wlxz-v/latent-venus/pull/11) | 贡献 `02_sd_autostart_packs/arri_va_fix/`（ARRI LogC3 实时 Log View Assist 双守卫写入，已合入 `v1.1.0`）及回放 MakerNote tag `0x89` 根因分析 |
-| **`@yshui1`** | [`PR #5`](https://github.com/wlxz-v/latent-venus/pull/5) · [`PR #12`](https://github.com/wlxz-v/latent-venus/pull/12) | 贡献 `gyro_ibis_logger` v1.7（MIT）、全格式 `UNIV`（`9dc0332`：MOV / MP4 / Lite · FULL / APS-C / Pixel-Pixel + 自动 MOV S&Q，80 s 环缓，已集成进 `v1.1.0`）、`12-bit S35` 变形宽银幕包与录制支持矩阵文档 |
-| **`@YlmfGo`** | [`PR #8`](https://github.com/wlxz-v/latent-venus/pull/8) | 贡献 `v1.0.6` 热重启 OSD 唤醒修复移植（`03_osd_firmware_pack/warmboot/`、`src/` 与测试套件） |
-| **`@blink1xxxx1`** | [`lumix-s9-mod` PR #4](https://github.com/wlxz-v/lumix-s9-mod/pull/4)（`eed6470`） | 贡献**真 14-bit RAW 静态读出**（`S18` / `0x0112`，`画质解锁 → RAW14bit`） |
-| **`@JimiZhou`** | [`PR #2`](https://github.com/wlxz-v/latent-venus/pull/2)（由 **`@scope-mobile`** 合并） | 贡献 `02_sd_autostart_packs/sd_playback_fix/`（`S9AUTO.BIN` `1,896 B`），修复高速卡回放黑屏卡顿 |
-| **BetterS9 `fw_0210.h`** | 上游 FW `0210` 拍照快门桩参考 | 参考原 4 处 `1/16000s` getter 桩点位；`v1.0.3` 扩展补齐 `UpdateTVLimit@0x11C8D1C20` 等共 17 点位解锁真实拍照上限 |
-| **`hesperus-emulator`** | [`hesperus-project/hesperus-emulator`](https://github.com/hesperus-project/hesperus-emulator)（`GPL-3.0-or-later`，`v0.8.1`） | Rust 开源 4 核 LUMIX DC-S9 硬件级仿真器，用于冷启、原厂磁贴 UI、唤醒、SDR104 与 `1/16000s` 全链路验证 |
-| **`@wlxz-v`** | 项目维护者 | State 8 底座、`prores_alli`、`v1.1.0` 正式版集成（原厂 3 格矢量磁贴 UI、Live View HUD 字体修复、`apcs` 回放放行、`S9AUTO` v3 唤醒根治修复）、CN/EN 双包及 Android Base Flasher `v2.2.1` |
+| **`@vetmiker`** | [`PR #9`](https://github.com/wlxz-v/latent-venus/pull/9) | 5 档满高 ProRes LT（`6K`/`6:5`/`C4K`/`4:3`/`UHD`）核心实现与测试套件；后在 v1.1.0 升级原厂 3 格矢量磁贴 UI 与 `apcs` 回放放行 |
+| **`@andrewkng`** | [`PR #11`](https://github.com/wlxz-v/latent-venus/pull/11) | ARRI LogC3 实时 Log View Assist 双守卫写入，及回放 MakerNote tag `0x89` 根因分析 |
+| **`@yshui1`** | [`PR #5`](https://github.com/wlxz-v/latent-venus/pull/5) · [`PR #12`](https://github.com/wlxz-v/latent-venus/pull/12) | `gyro_ibis_logger` v1.7（MIT）、全格式 `UNIV`（MOV / MP4 / Lite、自动 S&Q）、`12-bit S35` 与录制支持矩阵 |
+| **`@YlmfGo`** | [`PR #8`](https://github.com/wlxz-v/latent-venus/pull/8) | 热重启 OSD 唤醒修复移植与测试，为 `S9AUTO.BIN` v3 唤醒链路提供基础 |
+| **`@blink1xxxx1`** | [`lumix-s9-mod` PR #4](https://github.com/wlxz-v/lumix-s9-mod/pull/4)（`eed6470`） | 真 14-bit RAW 静态读出（`S18` / `0x0112`，画质解锁 → RAW 14bit） |
+| **`@JimiZhou`** | [`PR #2`](https://github.com/wlxz-v/latent-venus/pull/2)（由 `@scope-mobile` 合并） | `sd_playback_fix` 修复高速卡回放黑屏卡顿 |
+| **BetterS9 `fw_0210.h`** | 上游 FW 0210 拍照快门桩参考 | 原始 getter 桩参考，v1.0.3 扩展为 17 点位 `1/16000s` 解锁 |
+| **`hesperus-emulator`** | [`hesperus-project/hesperus-emulator`](https://github.com/hesperus-project/hesperus-emulator)（GPL-3.0-or-later，v0.8.1） | Rust 4 核 DC-S9 仿真器，用于冷启、原厂 UI、唤醒与 hook 逻辑验证 |
+| **`@wlxz-v`** | 项目维护者 | State 8 底座、`prores_alli`、OSD 各版本集成、CN/EN 包、Android Base Flasher v2.2.1；v1.3.0 的 R1/R2/R3V2.2/R4 |
 
 ### 可移植性约定
 
-仓库内**不含任何绝对路径**。所有文档链接、命令示例、构建入口均以**仓库根目录**为基准，clone 到任意位置（Windows / macOS / Linux）后按原样执行即可。
+仓库内**不含任何绝对路径**。所有文档链接、命令示例与路径均以**仓库根目录**为基准；clone 到 Windows / macOS / Linux 任意位置后按相对路径使用即可。
 
 ---
 
 ## English
 
-> ⚠️ **Important: requires a full-featured Type-C or USB 3.0 port and a data cable; otherwise flashing will fail.**
+**Latent Venus** is a LUMIX DC-S9 (FW 0210) / Venus Engine firmware research project. The latest candidate is **v1.3.0 (`c5_r3v22` / R3V2.2)**, built on the frozen `Test2R6` (`1.2.5test`) baseline. Read the full English overview in **[README_EN.md](README_EN.md)** and the complete verification/limits in the **[v1.3.0 release notes](03_osd_firmware_pack/v1.3.0/README_1.3.0.md)**.
 
-See the standalone English overview in **[README_EN.md](README_EN.md)** and the full bilingual **`v1.1.0`** changelog & checksums in **[03_osd_firmware_pack/RELEASE_NOTES_1.1.0.md](03_osd_firmware_pack/RELEASE_NOTES_1.1.0.md)**.
-
-- **Latest English UI (`v1.1.0`, 8 files, pure ASCII, full-format `UNIV` `9dc0332`)**: [`03_osd_firmware_pack/S9_0210_1.1.0_EN.zip`](03_osd_firmware_pack/S9_0210_1.1.0_EN.zip) (`73,901 B`, SHA-256 `efe9e45b038b633c61febf8cb5e89ad4837b2af12afa9fb7646b3133ae784f3d`)
-- **Latest Chinese UI (`v1.1.0`, 8 files, full-format `UNIV` `9dc0332`)**: [`03_osd_firmware_pack/S9_0210_1.1.0_CN.zip`](03_osd_firmware_pack/S9_0210_1.1.0_CN.zip) (`73,755 B`, SHA-256 `be40fa6a96d557fbbdee6f9efb3da124e5d2b5f90785a721ddfae343392e891a`)
-- **Android Base Flasher App (`v2.2.1`, Bilingual CN/EN, Material Design 3)**: [`05_android_base_flasher/LatentVenus-BaseFlasher-2.2.1.apk`](05_android_base_flasher/LatentVenus-BaseFlasher-2.2.1.apk) (`117,967 B`, SHA-256 `f762d3eec30b01b22fe66f83276c5f05212db1c4307e48a733494d7920e202f5`)
-- **Merged PRs**: `#8` (`@YlmfGo`), `#9` (`@vetmiker`), `#11` (`@andrewkng`), `#12` (`@yshui1`).
-- **Mode mutual exclusion**: `ProRes LT (0x011D)` is intentionally mutually exclusive with **`6K 2.37:1 (S2 / 0x0102)`** and **`4.6K 6:5 (S21 / 0x0115)`** (shared 6K Open Gate ISP site `0x11CA8E054`; preflight fails closed). Return to `MOV` and turn OFF `ProRes LT` under `QUALITY` before enabling `S2`/`S21` (and vice versa); all other 15 video modes are unaffected.
+- **Status**: simulation-verified candidate only — offline Unicorn 126/126, state machine 80/80, PKG runtime CN/EN PASS, Hesperus 0.8.1 CN 59/59 and EN 61/61. **Real-camera sleep/wake soak and recording-concurrency testing have not been performed.**
+- **What's new in v1.3.0**: R1 reorder of the Quality Unlocks first screen (`ProRes & All-I → ProRes RAW → ProRes LT`); R2 removal of the single true duplicate `0x010C` from the 25-row enumeration with the PKG format table untouched; R3V2.2 watchdog fail-open plus four observability fields; R4 unified version/UI `S9 1.3.0`.
+- **Inherited from T2R6**: five full-height ProRes LT modes with stock vector tiles and `apcs` playback passthrough; experimental ProRes RAW unlock menu (mutually exclusive sibling of LT); ARRI LogC3 live Log View Assist; full-format `UNIV` gyro/IBIS logging; `S9AUTO.BIN` v3 wake fix; HFR 100/120p modes, SDR104, `1/16000s` shutter and `S9FONT`/`S9LOG` support.
+- **Known boundaries**: plain ProRes 422 5.7K 30p recording is not available; ProRes RAW in-camera playback is unsupported; real RAW output, NLE compatibility and per-mode real-device LT recording require separate validation per the T2R6 record. R7 format-table experiments are rejected and not included.
+- **Current downloads**: [Chinese UI `S9_0210_1.3.0_CN.zip`](03_osd_firmware_pack/v1.3.0/S9_0210_1.3.0_CN.zip) (`78,903 B`, SHA-256 `dea6c27d8f97b73fbc6db80b71aafefecfb880c352b1e714d11da925cbfb29bd`) · [English UI `S9_0210_1.3.0_EN.zip`](03_osd_firmware_pack/v1.3.0/S9_0210_1.3.0_EN.zip) (`79,080 B`, SHA-256 `269697913341ee59793811a49b928c12b079b8ef6d4394d77616e53b66b369f6`).
+- **Android Base Flasher `v2.2.1`** (bilingual): [`LatentVenus-BaseFlasher-2.2.1.apk`](05_android_base_flasher/LatentVenus-BaseFlasher-2.2.1.apk) (`117,967 B`, SHA-256 `f762d3eec30b01b22fe66f83276c5f05212db1c4307e48a733494d7920e202f5`).
+- **Historical archives**: `Test2R6` (`1.2.5test`) is the frozen experimental baseline superseded by v1.3.0; `v1.1.0` and earlier remain archived for provenance and are not the current download.
+- **Safety**: 100% RAM-only, DC-S9 FW 0210 only, never write EEPROM `0x10F810000..0x10F9163FF`.

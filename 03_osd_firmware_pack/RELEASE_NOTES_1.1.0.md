@@ -1,5 +1,8 @@
 # Latent Venus `v1.1.0` 发布说明 / Release Notes（CN & EN）
 
+> **历史发布说明 · Historical release notes**：`v1.1.0` 为历史版本。当前交付候选是 [`v1.3.0`](v1.3.0/README_1.3.0.md)（`c5_r3v22` / R3V2.2，离线与 Hesperus 仿真验证候选，真机唤醒浸泡未做）。文中“最新正式版 / Latest Official Release”均为 2026 年发布时的状态；其中的实机验证记录只属于 `v1.1.0`，不继承为 v1.3.0 的真机结论。
+
+
 [中文](#中文) · [English](#english)
 
 ![Latent Venus v1.1.0 中文宣传图](previews/promo_v110_zh_16x9.png)

@@ -1,0 +1,34 @@
+{
+  "stage": "c5_r3v22",
+  "variant": "R3V2.2",
+  "date": "2027-01-01 11:49:41",
+  "harness": "Hesperus 0.8.1 DRAM injection (emulator, not real device)",
+  "script": "run_r322.py",
+  "script_sha256": "c4c3b15cfa0056488662ce92461e9ebab94f155320ae87591373bb1f808f5a28",
+  "languages": {
+    "CN": {
+      "checks": 59,
+      "failed": 0,
+      "elapsed_s": 318.4,
+      "report_sha256": "415fc5df4c80d45f19c4e756572b9a51e7a42594f1502f0e9855a2cf2cf1f749",
+      "W_E": "W-E latched trip: trip stays 1, trip_count=0, trip_pass>=1, deny_count=0, cancel/timeout=0, state mirror frozen at 0 :: ': 256, 'state': 0, 'gen': 6, 'transitions': 3, 'tick': 21354, 'state_ticks': 8647, 'prev': 2, 'trip': 1, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 1, 'ring_widx': 5, 'ring_wraps': 0}",
+      "W_F": "W-F fail-open after genuine orphan-timeout trip: native open still completed (hw_open=1 rows=25 REQ/WAIT_KEY=1), trip_pass>=1, deny_count=0 :: 0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 8, 'transitions': 5, 'tick': 20062, 'state_ticks': 4, 'prev': 3, 'trip': 1, 'trip_count': 1, 'timeout_count': 1, 'last_reason': 3, 'trip_reason': 3, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 300, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 1, 'ring_widx': 8, 'ring_wraps': 0})"
+    },
+    "EN": {
+      "checks": 61,
+      "failed": 0,
+      "elapsed_s": 321.4,
+      "report_sha256": "99b4123cf8c56f0b9f5c8ada324161df69fae66e4107043c1782304b1139dcab",
+      "W_E": "W-E latched trip: trip stays 1, trip_count=0, trip_pass>=1, deny_count=0, cancel/timeout=0, state mirror frozen at 0 :: ': 256, 'state': 0, 'gen': 6, 'transitions': 3, 'tick': 21358, 'state_ticks': 8651, 'prev': 2, 'trip': 1, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 1, 'ring_widx': 5, 'ring_wraps': 0}",
+      "W_F": "W-F fail-open after genuine orphan-timeout trip: native open still completed (hw_open=1 rows=25 REQ/WAIT_KEY=1), trip_pass>=1, deny_count=0 :: 0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 8, 'transitions': 5, 'tick': 20062, 'state_ticks': 4, 'prev': 3, 'trip': 1, 'trip_count': 1, 'timeout_count': 1, 'last_reason': 3, 'trip_reason': 3, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 300, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 1, 'ring_widx': 8, 'ring_wraps': 0})"
+    }
+  },
+  "candidate": {
+    "S9CORE_v125_CN.BIN": "7e7edf350ff942159d45c68e3a81bf331fa1dad032a4fa589567ac526a00b944",
+    "S9CORE_v125_EN.BIN": "c4204ec4229e7c713c8216d3f435b3385ce9417dbf71b5303487941293c8f1bf",
+    "S9CORE.BIN[CN]": "7e7edf350ff942159d45c68e3a81bf331fa1dad032a4fa589567ac526a00b944",
+    "S9CORE.BIN[EN]": "c4204ec4229e7c713c8216d3f435b3385ce9417dbf72b5303487941293c8f1bf"
+  },
+  "pkg_sha256_expected": "cfd70eb492e5691a539326ae555910b5ce46d4ebb870d3611ca2eebf9078105d",
+  "offline_totals_reported_previously": "verify_v130_r3.py 126/126 PASS; verify_v130_r1.py R1 MATRIX PASS; verify_state_machine.py 80/80; verify_pkg_runtime.py CN/EN PASS"
+}

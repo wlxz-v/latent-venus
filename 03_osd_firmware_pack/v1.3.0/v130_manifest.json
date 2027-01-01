@@ -1,0 +1,91 @@
+{
+  "target_version": "1.3.0",
+  "stage": "c5_r3v22",
+  "platform": "DC-S9 FW 0210",
+  "ram_only": true,
+  "notes": "R3V2.2 audit-driven optimisation over c4_r3v21: (O1) latched orphan-timeout trip becomes fail-open at open_gate and counted in +0x5C trip_pass_count (recording and corrupt-header still deny); (O2) observability counters +0x50 diag marker 0x52334F50, +0x54 overlay_exempt_ticks, +0x58 open_ticks, +0x5C trip_pass_count; c3/c4 blocks upgrade in place",
+  "baseline_t2r6_sha256": {
+    "S9CORE_CN": "871f28a034fd95f107a2cbd4becbcf43e73d3b04eca55be663f16dc60d7244fb",
+    "S9CORE_EN": "2aac313d13ef84fdc10be457cf48a9aedd8e3596c71cedb7ea45201b15fb04ca",
+    "S9MOD_PKG": "cfd70eb492e5691a539326ae555910b5ce46d4ebb870d3611ca2eebf9078105d",
+    "S9FONT": "ee72c799b5e25b86f0e9169e95160292ecfec36c862549fbc5b1159d3bc28f5e"
+  },
+  "files": {
+    "CN": {
+      "S9AUTO.BIN": {
+        "bytes": 1636,
+        "sha256": "327db3a7b49c3ee84a24919d1a098c3ee299bb2e1f5d8e6d4ed028d137c7a8f8"
+      },
+      "S9CORE.BIN": {
+        "bytes": 46712,
+        "sha256": "7e7edf350ff942159d45c68e3a81bf331fa1dad032a4fa589567ac526a00b944"
+      },
+      "S9FONT.BIN": {
+        "bytes": 20088,
+        "sha256": "ee72c799b5e25b86f0e9169e95160292ecfec36c862549fbc5b1159d3bc28f5e"
+      },
+      "S9GYRA.BIN": {
+        "bytes": 1396,
+        "sha256": "28c69f85e635b159e96c6978243e796be1c0895773fe4888da01d552ff8dc7f4"
+      },
+      "S9GYRO.CFG": {
+        "bytes": 116,
+        "sha256": "715a182e6a6d7d91c2925e1d38b9b40dce763ca207d21eddb6577b4f5ce5ebc0"
+      },
+      "S9GYRO.DAT": {
+        "bytes": 352768,
+        "sha256": "6d717b111b013dfa733f46aa19565fea295aa523092f2625de434d06b25df3c2"
+      },
+      "S9MOD.CFG": {
+        "bytes": 28,
+        "sha256": "9324b33216dd675de81bf7fef6aa4f8363ae1bb068f60dcb8be8791aba75bce5"
+      },
+      "S9MOD.PKG": {
+        "bytes": 115344,
+        "sha256": "cfd70eb492e5691a539326ae555910b5ce46d4ebb870d3611ca2eebf9078105d"
+      },
+      "S9_0210_1.3.0_CN.zip": {
+        "bytes": 78903,
+        "sha256": "dea6c27d8f97b73fbc6db80b71aafefecfb880c352b1e714d11da925cbfb29bd"
+      }
+    },
+    "EN": {
+      "S9AUTO.BIN": {
+        "bytes": 1636,
+        "sha256": "327db3a7b49c3ee84a24919d1a098c3ee299bb2e1f5d8e6d4ed028d137c7a8f8"
+      },
+      "S9CORE.BIN": {
+        "bytes": 46772,
+        "sha256": "c4204ec4229e7c713c8216d3f435b3385ce9417dbf72b5303487941293c8f1bf"
+      },
+      "S9FONT.BIN": {
+        "bytes": 20088,
+        "sha256": "ee72c799b5e25b86f0e9169e95160292ecfec36c862549fbc5b1159d3bc28f5e"
+      },
+      "S9GYRA.BIN": {
+        "bytes": 1396,
+        "sha256": "28c69f85e635b159e96c6978243e796be1c0895773fe4888da01d552ff8dc7f4"
+      },
+      "S9GYRO.CFG": {
+        "bytes": 116,
+        "sha256": "715a182e6a6d7d91c2925e1d38b9b40dce763ca207d21eddb6577b4f5ce5ebc0"
+      },
+      "S9GYRO.DAT": {
+        "bytes": 352768,
+        "sha256": "6d717b111b013dfa733f46aa19565fea295aa523092f2625de434d06b25df3c2"
+      },
+      "S9MOD.CFG": {
+        "bytes": 28,
+        "sha256": "9324b33216dd675de81bf7fef6aa4f8363ae1bb068f60dcb8be8791aba75bce5"
+      },
+      "S9MOD.PKG": {
+        "bytes": 115344,
+        "sha256": "cfd70eb492e5691a539326ae555910b5ce46d4ebb870d3611ca2eebf9078105d"
+      },
+      "S9_0210_1.3.0_EN.zip": {
+        "bytes": 79080,
+        "sha256": "269697913341ee59793811a49b928c12b079b8ef6d4394d77616e53b66b369f6"
+      }
+    }
+  }
+}

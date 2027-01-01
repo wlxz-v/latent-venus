@@ -1,0 +1,313 @@
+{
+  "lang": "EN",
+  "stage": "c5_r3v22",
+  "checks": [
+    {
+      "name": "b1 boot + shims patched (state saved; both P06 shim sites carry patched bytes)",
+      "ok": true,
+      "detail": "10.4s"
+    },
+    {
+      "name": "OBS open: hw_open=1 rows=25 mode/indep=16/8",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'level': 1, 'tab': 1, 'cursor': 0, 'mask': 0, 'mode_cnt': 16, 'indep_cnt': 8, 'rowcount': 25, 'conflict': 0, 'hw_open': 1, 'busy': 0, 'pending': 0, 'rows': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 24, 18, 19, 20, 21, 22, 23, 4294967295]}"
+    },
+    {
+      "name": "R3V2 header valid on boot: magic 0x52335632 / canary / len 0x100",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 2, 'gen': 4, 'transitions': 2, 'tick': 12706, 'state_ticks': 7, 'prev': 3, 'trip': 0, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 33, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 3, 'ring_wraps': 0}"
+    },
+    {
+      "name": "R3 tick ran during open pipeline: tick>0, canonical state in {WAKE_SETTLE(2),OBS_REQUEST(3),OBS_OPEN(4)}, ring widx>=1, no trip",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 2, 'gen': 4, 'transitions': 2, 'tick': 12706, 'state_ticks': 7, 'prev': 3, 'trip': 0, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 33, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 3, 'ring_wraps': 0}"
+    },
+    {
+      "name": "close shutter half -> hw_open=0 busy=0",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'level': 1, 'tab': 1, 'cursor': 0, 'mask': 0, 'mode_cnt': 16, 'indep_cnt': 8, 'rowcount': 25, 'conflict': 0, 'hw_open': 0, 'busy': 0, 'pending': 0, 'rows': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 24, 18, 19, 20, 21, 22, 23, 4294967295]}"
+    },
+    {
+      "name": "R3 canonical NATIVE_ACTIVE(0) after close, no trip",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 5, 'transitions': 3, 'tick': 20057, 'state_ticks': 7350, 'prev': 2, 'trip': 0, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 4, 'ring_wraps': 0}"
+    },
+    {
+      "name": "idle M3 flags all zero after close",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'REQ': 0, 'WAIT_KEY': 0, 'WAIT_TICKS': 0, 'DRAIN_ARM': 0, 'PIN_TICKS': 0, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0}"
+    },
+    {
+      "name": "tick advancing between saved states",
+      "ok": true,
+      "detail": "(12706, 20057)"
+    },
+    {
+      "name": "W-A native overlay still sticky during window (UI_BUSY=1)",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 79, 'DRAIN_ARM': 0, 'PIN_TICKS': 79, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 1, 'REC_FLAG': 0}"
+    },
+    {
+      "name": "W-A R3 reports NATIVE_OVERLAY state=6",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 6, 'gen': 6, 'transitions': 4, 'tick': 20136, 'state_ticks': 78, 'prev': 0, 'trip': 0, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 96, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 79, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 5, 'ring_wraps': 0}"
+    },
+    {
+      "name": "W-A tick progressed in window >=20 ticks",
+      "ok": true,
+      "detail": "79"
+    },
+    {
+      "name": "W-A R3 preserved M3_HW_REQ=1 (no swallow)",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 79, 'DRAIN_ARM': 0, 'PIN_TICKS': 79, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 1, 'REC_FLAG': 0}"
+    },
+    {
+      "name": "W-A R3 preserved M3_HW_WAIT_KEY=1 (no swallow)",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 79, 'DRAIN_ARM': 0, 'PIN_TICKS': 79, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 1, 'REC_FLAG': 0}"
+    },
+    {
+      "name": "W-A no R3 trip/cancel/timeout during overlay",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 6, 'gen': 6, 'transitions': 4, 'tick': 20136, 'state_ticks': 78, 'prev': 0, 'trip': 0, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 96, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 79, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 5, 'ring_wraps': 0}"
+    },
+    {
+      "name": "W-A R3V2.2 diag marker present, trip_pass=0",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 6, 'gen': 6, 'transitions': 4, 'tick': 20136, 'state_ticks': 78, 'prev': 0, 'trip': 0, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 96, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 79, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 5, 'ring_wraps': 0}"
+    },
+    {
+      "name": "W-A R3V2.2 overlay_exempt_ticks advanced >=20 during overlay window",
+      "ok": true,
+      "detail": "(0, 79)"
+    },
+    {
+      "name": "W-A R3V2.2 open_ticks frozen while overlay (HW_OPEN=0)",
+      "ok": true,
+      "detail": "(0, 0)"
+    },
+    {
+      "name": "W-B step1 mid pin-wait: REQ/WAIT_KEY preserved, streak=0, no trip/timeout/cancel/deny, state in {0,2}",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 5, 'transitions': 3, 'tick': 20057, 'state_ticks': 7350, 'prev': 2, 'trip': 0, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 4, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 0, 'DRAIN_ARM': 0, 'PIN_TICKS': 0, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-B step2 mid pin-wait: REQ/WAIT_KEY preserved, streak=0, no trip/timeout/cancel/deny, state in {0,2}",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 5, 'transitions': 3, 'tick': 20057, 'state_ticks': 7350, 'prev': 2, 'trip': 0, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 4, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 0, 'DRAIN_ARM': 0, 'PIN_TICKS': 0, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-B step3 mid pin-wait: REQ/WAIT_KEY preserved, streak=0, no trip/timeout/cancel/deny, state in {0,2}",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 2, 'gen': 6, 'transitions': 4, 'tick': 20058, 'state_ticks': 0, 'prev': 0, 'trip': 0, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 33, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 5, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 1, 'DRAIN_ARM': 0, 'PIN_TICKS': 1, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-B step4 mid pin-wait: REQ/WAIT_KEY preserved, streak=0, no trip/timeout/cancel/deny, state in {0,2}",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 2, 'gen': 6, 'transitions': 4, 'tick': 20059, 'state_ticks': 1, 'prev': 0, 'trip': 0, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 33, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 5, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 2, 'DRAIN_ARM': 0, 'PIN_TICKS': 2, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-B step5 mid pin-wait: REQ/WAIT_KEY preserved, streak=0, no trip/timeout/cancel/deny, state in {0,2}",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 2, 'gen': 6, 'transitions': 4, 'tick': 20060, 'state_ticks': 2, 'prev': 0, 'trip': 0, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 33, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 5, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 3, 'DRAIN_ARM': 0, 'PIN_TICKS': 3, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-B step6 mid pin-wait: REQ/WAIT_KEY preserved, streak=0, no trip/timeout/cancel/deny, state in {0,2}",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 2, 'gen': 6, 'transitions': 4, 'tick': 20061, 'state_ticks': 3, 'prev': 0, 'trip': 0, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 33, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 5, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 4, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-B step7 mid pin-wait: REQ/WAIT_KEY preserved, streak=0, no trip/timeout/cancel/deny, state in {0,2}",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 2, 'gen': 6, 'transitions': 4, 'tick': 20061, 'state_ticks': 3, 'prev': 0, 'trip': 0, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 33, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 5, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 4, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-B step8 mid pin-wait: REQ/WAIT_KEY preserved, streak=0, no trip/timeout/cancel/deny, state in {0,2}",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 2, 'gen': 6, 'transitions': 4, 'tick': 20061, 'state_ticks': 3, 'prev': 0, 'trip': 0, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 33, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 5, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 4, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-B step9 mid pin-wait: REQ/WAIT_KEY preserved, streak=0, no trip/timeout/cancel/deny, state in {0,2}",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 2, 'gen': 6, 'transitions': 4, 'tick': 20061, 'state_ticks': 3, 'prev': 0, 'trip': 0, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 33, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 5, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 4, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-B captured at least one mid pin-wait sample (HW_OPEN=0)",
+      "ok": true,
+      "detail": "9"
+    },
+    {
+      "name": "W-B observed WAKE_SETTLE(2) at least once during active pin wait",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "W-B native open point located within 40x200k window",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "name": "W-C cumulative ticks since idle exceeded legacy watchdog threshold 300 without R3 trip",
+      "ok": true,
+      "detail": "350"
+    },
+    {
+      "name": "W-C latched-free: trip/trip_count/timeout_count/cancel_count all 0",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 6, 'gen': 6, 'transitions': 4, 'tick': 20407, 'state_ticks': 349, 'prev': 0, 'trip': 0, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 96, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 350, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 5, 'ring_wraps': 0}"
+    },
+    {
+      "name": "W-C state NATIVE_OVERLAY(6), generation stable (no per-tick preempt churn)",
+      "ok": true,
+      "detail": "(6, 6, 6)"
+    },
+    {
+      "name": "W-C overlay still sticky and OBS closed",
+      "ok": true,
+      "detail": "(1, 0)"
+    },
+    {
+      "name": "W-C M3 own controlled cleanup zeroed pin counters (REQ/WAIT_KEY/WAIT_TICKS/PIN_TICKS=0)",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'REQ': 0, 'WAIT_KEY': 0, 'WAIT_TICKS': 0, 'DRAIN_ARM': 0, 'PIN_TICKS': 0, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 1, 'REC_FLAG': 0}"
+    },
+    {
+      "name": "W-C R3V2.2 overlay_exempt_ticks advances by exactly the overlay tick delta (>=200 over 100M instr)",
+      "ok": true,
+      "detail": "(79, 350, 20136, 20407)"
+    },
+    {
+      "name": "W-C R3V2.2 trip_pass=0, deny_count=0 while overlay exempt",
+      "ok": true,
+      "detail": "(0, 0)"
+    },
+    {
+      "name": "post-wake OBS reopen works: hw_open=1 rows=25",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'level': 1, 'tab': 1, 'cursor': 0, 'mask': 0, 'mode_cnt': 16, 'indep_cnt': 8, 'rowcount': 25, 'conflict': 0, 'hw_open': 1, 'busy': 0, 'pending': 0, 'rows': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 24, 18, 19, 20, 21, 22, 23, 4294967295]}"
+    },
+    {
+      "name": "post-wake reopen R3 sampled state in {2,3,4}, no trip, deny_count=0",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 2, 'gen': 8, 'transitions': 5, 'tick': 21352, 'state_ticks': 3, 'prev': 3, 'trip': 0, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 33, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 7, 'ring_wraps': 0}"
+    },
+    {
+      "name": "W-D step1 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 5, 'transitions': 3, 'tick': 20057, 'state_ticks': 7350, 'prev': 2, 'trip': 1, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 4, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 0, 'DRAIN_ARM': 0, 'PIN_TICKS': 0, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-D step2 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 5, 'transitions': 3, 'tick': 20057, 'state_ticks': 7350, 'prev': 2, 'trip': 1, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 4, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 0, 'DRAIN_ARM': 0, 'PIN_TICKS': 0, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-D step3 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 5, 'transitions': 3, 'tick': 20058, 'state_ticks': 7351, 'prev': 2, 'trip': 1, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 4, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 1, 'DRAIN_ARM': 0, 'PIN_TICKS': 1, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-D step4 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 5, 'transitions': 3, 'tick': 20059, 'state_ticks': 7352, 'prev': 2, 'trip': 1, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 4, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 2, 'DRAIN_ARM': 0, 'PIN_TICKS': 2, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-D step5 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 5, 'transitions': 3, 'tick': 20060, 'state_ticks': 7353, 'prev': 2, 'trip': 1, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 4, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 3, 'DRAIN_ARM': 0, 'PIN_TICKS': 3, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-D step6 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 5, 'transitions': 3, 'tick': 20061, 'state_ticks': 7354, 'prev': 2, 'trip': 1, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 4, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 4, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-D step7 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 5, 'transitions': 3, 'tick': 20061, 'state_ticks': 7354, 'prev': 2, 'trip': 1, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 4, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 4, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-D step8 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 5, 'transitions': 3, 'tick': 20061, 'state_ticks': 7354, 'prev': 2, 'trip': 1, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 4, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 4, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-D step9 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 5, 'transitions': 3, 'tick': 20061, 'state_ticks': 7354, 'prev': 2, 'trip': 1, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 4, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 4, 'HW_OPEN': 0, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-D step10 latched trip: trip=1 trip_count=0, cancel/timeout/deny=0, state mirror=0, tick keeps advancing, no gate pass before open",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 6, 'transitions': 3, 'tick': 20062, 'state_ticks': 7355, 'prev': 2, 'trip': 1, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 1, 'ring_widx': 5, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 5, 'HW_OPEN': 1, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-D R3V2.2 fail-open: latched trip no longer blocks native open (HW_OPEN=1 observed)",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "name": "W-D R3V2.2 open succeeded under latched trip: trip=1 trip_count=0 trip_pass>=1 deny_count=0 cancel/timeout=0 state=0",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'level': 1, 'tab': 1, 'cursor': 0, 'mask': 0, 'mode_cnt': 16, 'indep_cnt': 8, 'rowcount': 25, 'conflict': 0, 'hw_open': 1, 'busy': 0, 'pending': 0, 'rows': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 24, 18, 19, 20, 21, 22, 23, 4294967295]}, {'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 6, 'transitions': 3, 'tick': 20062, 'state_ticks': 7355, 'prev': 2, 'trip': 1, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 1, 'ring_widx': 5, 'ring_wraps': 0}, {'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 5, 'HW_OPEN': 1, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0})"
+    },
+    {
+      "name": "W-D gate allow path actually ran while tripped: gen advanced and ring event pushed (allow 0x21), tick advanced during pin wait",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 5, 'transitions': 3, 'tick': 20057, 'state_ticks': 7350, 'prev': 2, 'trip': 0, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 4, 'ring_wraps': 0}, {'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 6, 'transitions': 3, 'tick': 20062, 'state_ticks': 7355, 'prev': 2, 'trip': 1, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 1, 'ring_widx': 5, 'ring_wraps': 0})"
+    },
+    {
+      "name": "S0 P06 key-scan site still BL into S9A2 pool",
+      "ok": true,
+      "detail": "0x972f764c"
+    },
+    {
+      "name": "W-E latched trip: post-wake OBS reopen succeeds hw_open=1 rows=25 mode/indep=16/8 (fail-open)",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'level': 1, 'tab': 1, 'cursor': 0, 'mask': 0, 'mode_cnt': 16, 'indep_cnt': 8, 'rowcount': 25, 'conflict': 0, 'hw_open': 1, 'busy': 0, 'pending': 0, 'rows': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 24, 18, 19, 20, 21, 22, 23, 4294967295]}"
+    },
+    {
+      "name": "W-E latched trip: trip stays 1, trip_count=0, trip_pass>=1, deny_count=0, cancel/timeout=0, state mirror frozen at 0",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 6, 'transitions': 3, 'tick': 21358, 'state_ticks': 8651, 'prev': 2, 'trip': 1, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 1, 'ring_widx': 5, 'ring_wraps': 0}"
+    },
+    {
+      "name": "W-E event-driven open under latched trip passed the gate: gen and ring widx advanced beyond clean closed baseline (tick keeps counting)",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 5, 'transitions': 3, 'tick': 20057, 'state_ticks': 7350, 'prev': 2, 'trip': 0, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 0, 'ring_widx': 4, 'ring_wraps': 0}, {'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 6, 'transitions': 3, 'tick': 21358, 'state_ticks': 8651, 'prev': 2, 'trip': 1, 'trip_count': 0, 'timeout_count': 0, 'last_reason': 32, 'trip_reason': 0, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 0, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 1, 'ring_widx': 5, 'ring_wraps': 0})"
+    },
+    {
+      "name": "W-E trip_pass increased relative to clean baseline (was 0)",
+      "ok": true,
+      "detail": "(0, 1)"
+    },
+    {
+      "name": "W-F orphan REQ (WAIT_KEY=0, no overlay) trips R3 watchdog: trip=1 trip_count=1 timeout_count=1",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 8, 'transitions': 5, 'tick': 20062, 'state_ticks': 4, 'prev': 3, 'trip': 1, 'trip_count': 1, 'timeout_count': 1, 'last_reason': 3, 'trip_reason': 3, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 300, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 1, 'ring_widx': 8, 'ring_wraps': 0}"
+    },
+    {
+      "name": "W-F orphan trip leaves R3 cancel_count=0, state=NATIVE_ACTIVE(0)",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 8, 'transitions': 5, 'tick': 20062, 'state_ticks': 4, 'prev': 3, 'trip': 1, 'trip_count': 1, 'timeout_count': 1, 'last_reason': 3, 'trip_reason': 3, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 300, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 1, 'ring_widx': 8, 'ring_wraps': 0}"
+    },
+    {
+      "name": "W-F fail-open after genuine orphan-timeout trip: native open still completed (hw_open=1 rows=25 REQ/WAIT_KEY=1), trip_pass>=1, deny_count=0",
+      "ok": true,
+      "detail": "({'H': '0x1195be000', 'REQ': 1, 'WAIT_KEY': 1, 'WAIT_TICKS': 4, 'DRAIN_ARM': 0, 'PIN_TICKS': 5, 'HW_OPEN': 1, 'BUSY': 0, 'UI_BUSY': 0, 'REC_FLAG': 0}, {'H': '0x1195be000', 'level': 1, 'tab': 1, 'cursor': 0, 'mask': 0, 'mode_cnt': 16, 'indep_cnt': 8, 'rowcount': 25, 'conflict': 0, 'hw_open': 1, 'busy': 0, 'pending': 0, 'rows': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 24, 18, 19, 20, 21, 22, 23, 4294967295]}, {'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 8, 'transitions': 5, 'tick': 20062, 'state_ticks': 4, 'prev': 3, 'trip': 1, 'trip_count': 1, 'timeout_count': 1, 'last_reason': 3, 'trip_reason': 3, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 300, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 1, 'ring_widx': 8, 'ring_wraps': 0})"
+    },
+    {
+      "name": "W-F trip reason is watchdog timeout (trip_reason=3), streak reached 300, generation advanced from clean baseline",
+      "ok": true,
+      "detail": "(5, {'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 8, 'transitions': 5, 'tick': 20062, 'state_ticks': 4, 'prev': 3, 'trip': 1, 'trip_count': 1, 'timeout_count': 1, 'last_reason': 3, 'trip_reason': 3, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 300, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 1, 'ring_widx': 8, 'ring_wraps': 0})"
+    },
+    {
+      "name": "W-F trip latched with trip_count=1 stays latched at end of window and tick advanced beyond clean closed baseline",
+      "ok": true,
+      "detail": "{'H': '0x1195be000', 'magic': 1379096114, 'canary': 3282393690, 'len': 256, 'state': 0, 'gen': 8, 'transitions': 5, 'tick': 20062, 'state_ticks': 4, 'prev': 3, 'trip': 1, 'trip_count': 1, 'timeout_count': 1, 'last_reason': 3, 'trip_reason': 3, 'cancel_count': 0, 'deny_count': 0, 'fault_inject': 0, 'req_streak': 300, 'diag_marker': 1379094352, 'ovl_ticks': 0, 'open_ticks': 0, 'trip_pass': 1, 'ring_widx': 8, 'ring_wraps': 0}"
+    }
+  ],
+  "ok": true,
+  "elapsed_s": 321.4
+}
