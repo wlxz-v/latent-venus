@@ -1,6 +1,6 @@
 # Latent Venus `v1.1.0` 发布说明 / Release Notes（CN & EN）
 
-> **历史发布说明 · Historical release notes**：`v1.1.0` 为历史版本。当前发布是 [`v1.3.1`](v1.3.1/README_1.3.1.md)（行为基线 SINGLE_POOL_V1 rev2；包含 AF 自动镜头冷启动单池修复与中文 OBS 校正，摘要见该页）。文中“最新正式版 / Latest Official Release”均为 2026 年发布时的状态；其中的实机验证记录只属于 `v1.1.0`，不继承为 v1.3.0 或 v1.3.1 的真机结论。
+> **历史发布说明 · Historical release notes**：`v1.1.0` 为历史版本。当前最新发布请见根目录 [`README.md`](../README.md)（截至 2027-01-02 为 [`v1.3.2`](v1.3.2/README_1.3.2.md)）。文中“最新正式版 / Latest Official Release”均为 2026 年发布时的状态；其中的实机验证记录只属于 `v1.1.0`，不继承给后续版本。
 
 
 [中文](#中文) · [English](#english)

@@ -1,0 +1,146 @@
+S9LOG magic=b'S9LG' ver=1 cap=256 widx=205 boot_cnt=1
+  [  0] BOOT          (0x01) fl=0x00 a0=0x0000 a1=0x00000001
+  [  1] CFG           (0x02) fl=0x00 a0=0x0000 a1=0x00800001
+  [  2] BOOT_STEP     (0xd0) fl=0x00 a0=0x0010 a1=0x00000000
+  [  3] D5_ALLOC_RAW  (0xd5) fl=0x00 a0=0x0001 a1=0x1960e000
+  [  4] D6_ALLOC_ALIGNED (0xd6) fl=0x00 a0=0x0001 a1=0x1960e000
+  [  5] D7_ALLOC_H    (0xd7) fl=0x00 a0=0x0001 a1=0x195be000
+  [  6] D8_ALLOC_CTX  (0xd8) fl=0x00 a0=0x0000 a1=0x00000000
+  [  7] D9_PREOSD_RC  (0xd9) fl=0x00 a0=0x0001 a1=0x00000000
+  [  8] BOOT_STEP     (0xd0) fl=0x00 a0=0x0011 a1=0x00000000
+  [  9] BOOT_STEP     (0xd0) fl=0x04 a0=0x0012 a1=0x00000000
+  [ 10] BOOT_STEP     (0xd0) fl=0x04 a0=0x0013 a1=0x00000000
+  [ 11] BOOT_STEP     (0xd0) fl=0x04 a0=0x0014 a1=0x00000000
+  [ 12] BOOT_STEP     (0xd0) fl=0x04 a0=0x0015 a1=0x1960e000
+  [ 13] BOOT_STEP     (0xd0) fl=0x04 a0=0x0016 a1=0x00000101
+  [ 14.. 23] SNAP(BOOT_BASE) t=100 obs_opens=0 fl=0x04
+      UI: C512=0x1176 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1,1,1)
+      AVIO: comb=(0xb8,0xb8) de0=0x13 df0=0x13 e00=0x10 plane0=6 pend=0 sync(cb=0,fl=0,ac30=0xf/all4=1)
+      GFX/L0: ls0=1 3FAC=1 3030=0x10(is20=0) g1=1 g2=0 p07_stock=1 L0==L1:1
+      L0[00..20]: bfbcffbffffffffffffbfffffffffffffbfffbffff
+      drv_v9[0..8]: ff fc fc ff ff df ff ff ff
+  [ 24] D3_HOOK_FIRST (0xd3) fl=0x04 a0=0x0001 a1=0x0000006c
+  [ 25.. 34] SNAP(STATE_CHG) t=665 obs_opens=0 fl=0x04
+      UI: C512=0x1001 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1,1,1)
+      AVIO: comb=(0xb8,0xb8) de0=0x13 df0=0x13 e00=0x10 plane0=6 pend=0 sync(cb=0,fl=0,ac30=0xf/all4=1)
+      GFX/L0: ls0=1 3FAC=1 3030=0x10(is20=0) g1=1 g2=0 p07_stock=1 L0==L1:1
+      L0[00..20]: bfbcffbffffffffffffbfffffffffffffbfffbffff
+      drv_v9[0..8]: ff fc fc ff ff df ff ff ff
+  [ 35] HOOK_ALIVE    (0x29) fl=0x04 a0=0x0003 a1=0x01010000
+  [ 36.. 45] SNAP(STATE_CHG) t=2490 obs_opens=0 fl=0x04
+      UI: C512=0x4011 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1,1,1)
+      AVIO: comb=(0xb9,0xb9) de0=0x17 df0=0x17 e00=0x14 plane0=6 pend=0 sync(cb=0,fl=0,ac30=0xf/all4=1)
+      GFX/L0: ls0=1 3FAC=1 3030=0x10(is20=0) g1=1 g2=0 p07_stock=1 L0==L1:1
+      L0[00..20]: bfbdffbffffffffffffbfffffffffffffbfffbffff
+      drv_v9[0..8]: ff fc fc ff ff df ff ff ff
+  [ 46.. 55] SNAP(STATE_CHG) t=4137 obs_opens=0 fl=0x04
+      UI: C512=0x1001 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1,1,1)
+      AVIO: comb=(0xb8,0xb8) de0=0x13 df0=0x13 e00=0x10 plane0=6 pend=0 sync(cb=0,fl=0,ac30=0xf/all4=1)
+      GFX/L0: ls0=1 3FAC=1 3030=0x10(is20=0) g1=1 g2=0 p07_stock=1 L0==L1:1
+      L0[00..20]: bfbcffbffffffffffffbfffffffffffffbfffbffff
+      drv_v9[0..8]: ff fc fc ff ff df ff ff ff
+  [ 56.. 65] SNAP(STATE_CHG) t=5910 obs_opens=0 fl=0x04
+      UI: C512=0x1002 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1,1,1)
+      AVIO: comb=(0xb9,0xb9) de0=0x17 df0=0x17 e00=0x14 plane0=6 pend=0 sync(cb=0,fl=0,ac30=0xf/all4=1)
+      GFX/L0: ls0=1 3FAC=1 3030=0x10(is20=0) g1=1 g2=0 p07_stock=1 L0==L1:1
+      L0[00..20]: bfbdffbffffffffffffbfffffffffffffbfffbffff
+      drv_v9[0..8]: ff fc fc ff ff df ff ff ff
+  [ 66.. 75] SNAP(STATE_CHG) t=13578 obs_opens=0 fl=0x04
+      UI: C512=0x1002 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1,1,1)
+      AVIO: comb=(0x00,0x00) de0=0x00 df0=0x00 e00=0x00 plane0=2 pend=0 sync(cb=0,fl=0,ac30=0xf/all4=1)
+      GFX/L0: ls0=1 3FAC=0 3030=0x10(is20=0) g1=1 g2=0 p07_stock=1 L0==L1:1
+      L0[00..20]: bfbc00bffffffffffffbfffffffffffffbfffbffff
+      drv_v9[0..8]: ff fc fc ff ff df ff ff ff
+  [ 76.. 85] SNAP(STATE_CHG) t=14275 obs_opens=0 fl=0x04
+      UI: C512=0x1002 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1,1,1)
+      AVIO: comb=(0xb8,0xb8) de0=0x13 df0=0x13 e00=0x10 plane0=6 pend=0 sync(cb=0,fl=0,ac30=0xf/all4=1)
+      GFX/L0: ls0=1 3FAC=0 3030=0x10(is20=0) g1=1 g2=0 p07_stock=1 L0==L1:1
+      L0[00..20]: bfbcffbffffffffffffbfffffffffffffbfffbffff
+      drv_v9[0..8]: ff fc fc ff ff df ff ff ff
+  [ 86] WAKE_REQ      (0x20) fl=0x24 a0=0x0100 a1=0x00020000
+  [ 87] WAKE_GATE1    (0x2a) fl=0x24 a0=0x0602 a1=0x00000101
+  [ 88] PLANE_ACT     (0x2c) fl=0x24 a0=0x0001 a1=0x00000000
+  [ 89] PLANE_ACT     (0x2c) fl=0x24 a0=0x0002 a1=0x00000003
+  [ 90] WAKE_GATE_CHG (0x2b) fl=0x24 a0=0x0202 a1=0x00020004
+  [ 91] WAKE_GATE_CHG (0x2b) fl=0x24 a0=0x0602 a1=0x00020007
+  [ 92] PLANE_ACT     (0x2c) fl=0x24 a0=0x0002 a1=0x00230026
+  [ 93] OBS_OPEN      (0x21) fl=0x25 a0=0x0000 a1=0x00000003
+  [ 94] OSD_GUARD     (0x2e) fl=0x25 a0=0x0600 a1=0x0000ff04
+  [ 95] OSD_GUARD     (0x2e) fl=0x25 a0=0x0200 a1=0x0000ff04
+  [ 96] OSD_GUARD     (0x2e) fl=0x25 a0=0x0200 a1=0x0000ff04
+  [ 97] OSD_GUARD     (0x2e) fl=0x25 a0=0x0600 a1=0x0000ff04
+  [ 98] OSD_GUARD     (0x2e) fl=0x25 a0=0x0600 a1=0x0000ff04
+  [ 99] OSD_GUARD     (0x2e) fl=0x25 a0=0x0200 a1=0x0000ff04
+  [100] OSD_GUARD     (0x2e) fl=0x25 a0=0x0200 a1=0x0000ff04
+  [101] OSD_GUARD     (0x2e) fl=0x25 a0=0x0600 a1=0x0000ff04
+  [102] OSD_GUARD     (0x2e) fl=0x25 a0=0x0600 a1=0x0000ff04
+  [103] OSD_GUARD     (0x2e) fl=0x25 a0=0x0200 a1=0x0000ff04
+  [104] OSD_GUARD     (0x2e) fl=0x25 a0=0x0600 a1=0x0000ff04
+  [105] OSD_GUARD     (0x2e) fl=0x25 a0=0x0600 a1=0x0000ff04
+  [106] OSD_GUARD     (0x2e) fl=0x25 a0=0x0200 a1=0x0000ff04
+  [107] OSD_GUARD     (0x2e) fl=0x25 a0=0x0200 a1=0x0000ff04
+  [108] OSD_GUARD     (0x2e) fl=0x25 a0=0x0600 a1=0x0000ff04
+  [109] OSD_GUARD     (0x2e) fl=0x25 a0=0x0600 a1=0x0000ff04
+  [110] OSD_GUARD     (0x2e) fl=0x25 a0=0x0200 a1=0x0000ff04
+  [111] OSD_GUARD     (0x2e) fl=0x25 a0=0x0600 a1=0x0000ff04
+  [112] OSD_GUARD     (0x2e) fl=0x25 a0=0x0600 a1=0x0000ff04
+  [113] OSD_GUARD     (0x2e) fl=0x25 a0=0x0200 a1=0x0000ff04
+  [114] OSD_GUARD     (0x2e) fl=0x25 a0=0x0200 a1=0x0000ff04
+  [115] OSD_GUARD     (0x2e) fl=0x25 a0=0x0600 a1=0x0000ff04
+  [116] OSD_GUARD     (0x2e) fl=0x25 a0=0x0600 a1=0x0000ff04
+  [117] OSD_GUARD     (0x2e) fl=0x25 a0=0x0200 a1=0x0000ff04
+  [118] OSD_GUARD     (0x2e) fl=0x25 a0=0x0200 a1=0x0000ff04
+  [119] OSD_GUARD     (0x2e) fl=0x25 a0=0x0600 a1=0x0000ff04
+  [120] OSD_GUARD     (0x2e) fl=0x25 a0=0x0200 a1=0x0000ff04
+  [121] OSD_GUARD     (0x2e) fl=0x25 a0=0x0200 a1=0x0000ff04
+  [122] OSD_GUARD     (0x2e) fl=0x25 a0=0x0600 a1=0x0000ff04
+  [123] OSD_GUARD     (0x2e) fl=0x25 a0=0x0600 a1=0x0000ff04
+  [124] OBS_CLOSE     (0x23) fl=0x14 a0=0x0001 a1=0x00000000
+  [125..134] SNAP(STATE_CHG) t=14317 obs_opens=1 fl=0x14
+      UI: C512=0x1001 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1,1,1)
+      AVIO: comb=(0xb9,0xb9) de0=0x17 df0=0x00 e00=0x00 plane0=2 pend=0 sync(cb=1,fl=1,ac30=0xe/all4=0)
+      GFX/L0: ls0=1 3FAC=0 3030=0x20(is20=1) g1=1 g2=1 p07_stock=1 L0==L1:1
+      L0[00..20]: bfbdffbffffffffffffbffffffffffffbbffbbbfff
+      drv_v9[0..8]: ff fc fc ff ff ff ff ff ff
+  [135..144] SNAP(STATE_CHG) t=19167 obs_opens=1 fl=0x14
+      UI: C512=0x1001 busy=2 state=(1, 2, 0) rec=0 ISP_SM=(1,1,1)
+      AVIO: comb=(0xb9,0xb9) de0=0x17 df0=0x17 e00=0x14 plane0=6 pend=0 sync(cb=0,fl=0,ac30=0xf/all4=1)
+      GFX/L0: ls0=1 3FAC=0 3030=0x20(is20=1) g1=1 g2=1 p07_stock=1 L0==L1:1
+      L0[00..20]: bfbdffbffffffffffffbffffffffffffbbffbbffff
+      drv_v9[0..8]: ff fc fc ff ff ff ff ff ff
+  [145..154] SNAP(STATE_CHG) t=20360 obs_opens=1 fl=0x14
+      UI: C512=0x1001 busy=0 state=(2, 2, 0) rec=0 ISP_SM=(1,1,1)
+      AVIO: comb=(0xb9,0xb9) de0=0x17 df0=0x17 e00=0x14 plane0=6 pend=0 sync(cb=0,fl=0,ac30=0xf/all4=1)
+      GFX/L0: ls0=1 3FAC=0 3030=0x20(is20=1) g1=1 g2=1 p07_stock=1 L0==L1:1
+      L0[00..20]: bfbdffbffffffffffffbffffffffffffbbffbbffff
+      drv_v9[0..8]: ff fc ff ff ff ff ff ff ff
+  [155..164] SNAP(STATE_CHG) t=24195 obs_opens=1 fl=0x14
+      UI: C512=0x3001 busy=2 state=(2, 1, 0) rec=0 ISP_SM=(1,1,1)
+      AVIO: comb=(0x00,0x00) de0=0x00 df0=0x00 e00=0x00 plane0=6 pend=0 sync(cb=1,fl=1,ac30=0x0/all4=0)
+      GFX/L0: ls0=1 3FAC=0 3030=0x20(is20=1) g1=1 g2=1 p07_stock=1 L0==L1:1
+      L0[00..20]: 00bcffbffffffffffffbffffffffffffbbffbb00ff
+      drv_v9[0..8]: ff fc fd ff ff ff ff ff ff
+  [165..174] SNAP(STATE_CHG) t=25314 obs_opens=1 fl=0x14
+      UI: C512=0x1001 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1,1,1)
+      AVIO: comb=(0x00,0x00) de0=0x00 df0=0x00 e00=0x00 plane0=6 pend=0 sync(cb=0,fl=0,ac30=0xf/all4=1)
+      GFX/L0: ls0=1 3FAC=0 3030=0x20(is20=1) g1=1 g2=1 p07_stock=1 L0==L1:1
+      L0[00..20]: 00bdffbffffffffffffbffffffffffffbbffbbffff
+      drv_v9[0..8]: ff fc ff ff ff ff ff ff ff
+  [175..184] SNAP(POST_PB_1.4s) t=25433 obs_opens=1 fl=0x14
+      UI: C512=0x1001 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1,1,1)
+      AVIO: comb=(0xb9,0xb9) de0=0x17 df0=0x17 e00=0x14 plane0=6 pend=0 sync(cb=0,fl=0,ac30=0xf/all4=1)
+      GFX/L0: ls0=1 3FAC=0 3030=0x20(is20=1) g1=1 g2=1 p07_stock=1 L0==L1:1
+      L0[00..20]: bfbdffbffffffffffffbffffffffffffbbffbbffff
+      drv_v9[0..8]: ff fc ff ff ff ff ff ff ff
+  [185..194] SNAP(POST_PB_3.4s) t=25594 obs_opens=1 fl=0x14
+      UI: C512=0x1001 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1,1,1)
+      AVIO: comb=(0xb9,0xb9) de0=0x17 df0=0x17 e00=0x14 plane0=6 pend=0 sync(cb=0,fl=0,ac30=0xf/all4=1)
+      GFX/L0: ls0=1 3FAC=0 3030=0x20(is20=1) g1=1 g2=1 p07_stock=1 L0==L1:1
+      L0[00..20]: bfbdffbffffffffffffbffffffffffffbbffbbffff
+      drv_v9[0..8]: ff fc ff ff ff ff ff ff ff
+  [195..204] SNAP(MANUAL_DISP) t=31443 obs_opens=1 fl=0x14
+      UI: C512=0x1001 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1,1,1)
+      AVIO: comb=(0xb9,0xb9) de0=0x17 df0=0x17 e00=0x14 plane0=6 pend=0 sync(cb=0,fl=0,ac30=0xf/all4=1)
+      GFX/L0: ls0=1 3FAC=0 3030=0x20(is20=1) g1=1 g2=1 p07_stock=1 L0==L1:1
+      L0[00..20]: bfbdffbffffffffffffbffffffffffffbbffbbffff
+      drv_v9[0..8]: ff fc ff ff ff ff ff ff ff
