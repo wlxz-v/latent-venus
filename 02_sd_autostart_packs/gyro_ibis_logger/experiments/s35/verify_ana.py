@@ -170,9 +170,10 @@ def main():
 
         assert read("II", M.LUT_DRV_BASE + 4 * 43) == (13, 13)
         assert read("I", BASE + 0x84) == (12,)
-        assert read("HH", BASE + 0x3A) == (4160, 3072)
-        assert read("HH", BASE + 0x30) == (4184, 3114)
-        assert read("H", BASE + 0x82) == (3148,)
+        assert read("HH", BASE + 0x3A) == (4160, 3088)
+        assert read("HH", BASE + 0x30) == (4184, 3130)
+        assert read("H", BASE + 0x82) == (3164,)
+        assert read("3H", BASE + 0x92) == (85, 2, 12)
         for system, rows in crops(p, words, ANA_MODES, 0).items():
             assert rows == [(13, w, h)] * 2
             print(name, system, rows)
@@ -190,7 +191,7 @@ def main():
             assert read("Q", 0x11D627E18) == (0x11E675F80,)
             assert all(read("II", addr + 4) == (4768, 3968) for addr, _ in M.OG6K_24_25_30P_DESCS)
         for queue in (0, 1):
-            assert trace(images, 13, words, queue) == {3: 1, 34: 31, 35: 2, 36: 0, 37: 6}
+            assert trace(images, 13, words, queue) == {3: 1, 34: 23, 35: 2, 36: 8, 37: 6}
         manifest = json.loads((HERE / "dist" / name / "manifest.json").read_text())
         video = manifest["video_" + name]
         assert video["adc_bits"] == 12 and video["sensor_driver"] == "0x0D"
@@ -208,6 +209,46 @@ def main():
             assert archive.read("S9GYRO.CFG").startswith(("MODE=" + name + "\r\n").encode())
             assert archive.read("S9GYRO.DAT")[:4] == name.encode()
         print(name, "12-bit window, register queues, UHD regression, archive passed")
+
+    verify_usb(p, words)
+
+
+def verify_usb(p, b465_words):
+    """B465-USB960: B465 plus the live view size table, run on the real firmware code."""
+    manifest = json.loads((HERE / "dist/B465-USB960/manifest.json").read_text())
+    with zipfile.ZipFile(HERE / "dist/B465-USB960/B465-USB960.zip") as archive:
+        for k, v in manifest["sd_root_files"].items():
+            assert hashlib.sha256(archive.read(k)).hexdigest() == v["sha256"]
+    rows = [[int(r[k], 16) for k in ("address", "stock", "new")] for r in manifest["video_B465"]["firmware_words"]]
+    assert rows[:-2] == [[int(r[k], 16) for k in ("va", "stock", "patch")] for r in b465_words]
+
+    def sizes(words):
+        uc = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
+        uc.mem_map(M.P06_BASE, (len(p) + 4095) & ~4095)
+        uc.mem_write(M.P06_BASE, p)
+        uc.mem_map(0x100000, 0x11000)
+        # The function also copies one firmware variable, left at zero here.
+        pointer = int.from_bytes(uc.mem_read(0x11C9C5678, 8), "little") + 0xC78
+        uc.mem_map(pointer & ~4095, 4096)
+        for a, old, new in words:
+            assert int.from_bytes(uc.mem_read(a, 8), "little") == old
+            uc.mem_write(a, struct.pack("<Q", new))
+        found = []
+        for code in range(9):
+            uc.mem_write(OUT, bytes(16))
+            uc.reg_write(UC_ARM64_REG_X0, OUT)
+            uc.reg_write(UC_ARM64_REG_X1, code)
+            uc.reg_write(UC_ARM64_REG_LR, STOP)
+            uc.reg_write(UC_ARM64_REG_SP, STOP - 32)
+            uc.emu_start(0x11C9C5510, STOP, count=200)
+            assert uc.reg_read(UC_ARM64_REG_PC) == STOP
+            found.append(struct.unpack("<II", uc.mem_read(OUT, 8)))
+        return found
+
+    before, after = sizes([]), sizes(rows[-2:])
+    assert (before[6], after[6]) == ((1280, 960), (1440, 1080))
+    assert before[:6] + before[7:] == after[:6] + after[7:]
+    print("B465-USB960 word list, live view sizes, archive passed")
 
 
 if __name__ == "__main__":

@@ -141,7 +141,14 @@ def configure_extra_rates(name, spec):
         raise ValueError("S35 pages would overlap the IBIS ring")
 
 
-def configure_s35(name, diagnostic=False):
+# USB live view size code 6 ("High"), FW 0210: 1280x960 becomes 1440x1080 in the size table.
+USB_HIGH_WORDS = (
+    (0x11C9C55D0, 0x5280A001D65F03C0, 0x5280B401D65F03C0),  # mov w1, #1280 -> #1440
+    (0x11C9C55D8, 0x52807801B9000001, 0x52808701B9000001),  # mov w1, #960 -> #1080
+)
+
+
+def configure_s35(name, diagnostic=False, usb_high=False):
     """Select one 3.3K profile before importing the cached assemblers."""
     global S35, DIAGNOSTIC, DAT_MAGIC, TILES_65_DATA
     if S35 or name not in ANA:
@@ -170,6 +177,10 @@ def configure_s35(name, diagnostic=False):
         VIDEO[i] = (fps, ANA[name], ANA[name], 3072 * clocks / 96000)
     if name in ALL_RATES:
         configure_extra_rates(name, spec)
+    if usb_high:
+        spec["firmware_words"].extend(
+            {"va": hex(a), "stock": hex(old), "patch": hex(new)} for a, old, new in USB_HIGH_WORDS
+        )
 
 
 def video_words(mode: int = M_4KOG60) -> list[tuple[int, int, int]]:

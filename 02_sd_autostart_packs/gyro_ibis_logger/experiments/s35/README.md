@@ -6,9 +6,10 @@ record 10-bit HEVC 4:2:0 MOV files. The normal logger release stays unchanged.
 
 | Pack | Camera selection | Output | Expected status |
 | --- | --- | --- | --- |
-| B465 | 6K 3:2 FULL | 4768×3968 full-height 6:5 | 118 of 118 |
-| B465 | 3.3K 4:3 APS-C | 3680×3072 S35 6:5 | 118 of 118 |
-| B443 | 3.3K 4:3 APS-C | 4096×3072 S35 4:3 | 97 of 97 |
+| B465 | 6K 3:2 FULL | 4768×3968 full-height 6:5 | 119 of 119 |
+| B465 | 3.3K 4:3 APS-C | 3680×3072 S35 6:5 | 119 of 119 |
+| B465-USB960 | Same two as B465 | Same, with larger USB live view | 121 of 121 |
+| B443 | 3.3K 4:3 APS-C | 4096×3072 S35 4:3 | 98 of 98 |
 
 B465 installs both 6:5 modes together. Change recording quality and image
 area in the camera between clips. No file replacement is needed to switch.
@@ -21,8 +22,8 @@ Select the **420/10-L** entry for each rate. The stock menu can still show
 | 50.00 Hz | 25p, 50p | 25p | 25, 50 |
 | 24.00 Hz | 24p, 48p | 24p | 24, 48 |
 
-The S35 active target is 4160×3072, cropped by 32 or 240 columns on each
-side. The 6:5 widths are approximate because of the encoder alignment.
+The S35 active target is 4160×3088, cropped by 32 or 240 columns and 8 rows on
+each side. The 6:5 widths are approximate because of the encoder alignment.
 No desqueeze is applied to the recording. Preview framing remains unverified.
 
 ## Build
@@ -33,8 +34,14 @@ emulated startup and recording tests before writing the archive.
 
 ```powershell
 python build.py B465
+python build.py B465 --usb-high
 python build.py B443
 ```
+
+`--usb-high` writes B465-USB960. The USB live view size High becomes 1440×1080 in
+the firmware table. An earlier pack with this change gave 1440×960 JPEGs at
+30 fps. The app still asks for High and the camera still reports 1280×960. The
+two words are checked against stock like all others.
 
 The ZIP and manifest are under `dist/<mode>/`. These are local build outputs.
 Add `--diagnostic` to include the logger's latest frame count, rate decision,
@@ -43,7 +50,8 @@ output folder.
 
 ## Validation status
 
-B443 and B465 have been tested in emulation only. The earlier A443 pack
+Except for S35 6:5 at 29.97 on camera, the current builds have been tested in
+emulation only. B465-USB960 with 121 words has not been on a camera. The earlier A443 pack
 recorded 4096×3072 at 23.98 and 47.95 on camera. A465 is untested on camera.
 These earlier builds only target 23.98, 24, 47.95 and 48, with 82 and 83
 changed firmware words respectively. Native 6K65 has separate test history
@@ -84,12 +92,25 @@ The NTSC 3.3K records at 0x11E3CEB28/40 use slot 43. Cinema records at
 0x11E3CE4E0/F8 use slot 44. Both select driver 13. The startup code checks
 both entries, the pointer to 0x11E3F5098 and its 12-bit field before applying
 the transaction. The descriptor height parameters change from 2800/2814/2772/2848
-to 3100/3114/3072/3148. Driver 13's own vertical start at 0x11CCC3C10 changes
-from 693 to 543 to preserve the inferred midpoint. Neither LUT entry changes.
+to 3116/3130/3088/3164. Driver 13's own vertical start at 0x11CCC3C10 changes
+from 693 to 535 to preserve the inferred midpoint. Neither LUT entry changes.
+
+Moving the start also moves the autofocus rows, which repeat every 12 rows. The
+word at 0x11E3F512A is the first such row in the readout. In stock drivers 12,
+13 and 14, (start + first row) % 12 is 8. Earlier builds (82, 83, 97 or 118
+words) used start 543 with the stock 83, and all S35 clips checked have a fixed
+12-row line pattern. Start 543 with 89 removed it on camera (P1037869, 29.97).
+Start 535 needs 85 for the same remainder.
+
+Builds with 3072 active rows recorded 6 wrong rows at the bottom, the last 3
+dark. The active area now has 8 spare rows on each side of the centered crop.
+P1037870 (S35 6:5, 29.97) has neither defect. Other rates and S35 4:3 are not
+camera-tested with these changes. S9GYRO.TXT shows 119 of 119 for B465 with and
+without the spare rows, so it cannot tell these two builds apart.
 
 The reduced blanking margin is the main open issue. Stock HMAX/VMAX remains
-616/3250 for 47.95 and 625/3200 for 48. Relative to the inferred 3148-line
-minimum, only 102 or 52 lines remain. The stock timing parameter ws5 is 220.
+616/3250 for 47.95 and 625/3200 for 48. Relative to the inferred 3164-line
+minimum, only 86 or 36 lines remain. The stock timing parameter ws5 is 220.
 Its hardware constraint is unresolved. The scan estimates assume a 96 MHz
 clock and that low recording rates retain the high-rate scan. A successful
 RAM status cannot prove the sensor transmitted all rows.
