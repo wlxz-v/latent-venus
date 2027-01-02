@@ -18,7 +18,10 @@
 
 > 这里的「激活」分两层：**底座激活**（State 8 开机链挂进 RAM）只做一次；日常用的是**卡上运行包自启**，不写 Flash、随卡走。
 
-1. **确认底座已装并激活（没装过才需要做）**：本包要求 **LUMIX DC-S9 固件 FW 0210 + State 8 持久化底座**。首次刷底座用仓库根目录 `S9_一键刷入工具.bat`（或 `01_state8_base/` 下 `_install.py`，详见[底座说明](01_state8_base/README.md)）。所谓底座「激活」是让 `HOOK (0x11CA5E4C4) → WRAPPER → LOADER` 三段链真正挂上，由 LOADER 去校验并读取卡根 `S9AUTO.BIN`——刷完或重启不到位时，**拔掉 USB、关机、拆下电池静置 30 秒彻底断电，再装回电池正常开机**（只拨电源开关不够；平时开机不要按 `Playback + AF-ON + 方向键下` 服务模式组合键）。
+1. **确认底座已装并激活（没装过才需要做）**：本包要求 **LUMIX DC-S9 固件 FW 0210 + State 8 持久化底座**，刷底座有 **安卓手机 App** 和 **电脑 PC 工具** 两条路（二选一）：
+   - **方式 A：安卓手机 App 刷底座（免电脑，推荐手机 OTG 用户）** — 安装官方 **Android Base Flasher `v2.2.1`**（包名 `io.wlxz.lvflasher`，安卓 7.0+，中英双语界面）：[下载 APK（`LatentVenus-BaseFlasher-2.2.1.apk`，117,967 B）](05_android_base_flasher/LatentVenus-BaseFlasher-2.2.1.apk)（SHA-256 `f762d3ee…20e202f5`） · [App 图文说明](05_android_base_flasher/README.md)。手机上四步走完：**①** 相机关机后按住 **回放 + AF-ON + ↓** 开机进入服务模式（屏幕/枚举为 `04DA:2370`），用**全功能 Type-C / USB 3.0 数据线（或 OTG 转接头 + 数据线）**连手机并授予 USB 权限（线材不全功能会直接刷失败）；**②** 在「连接」页点 **「打开串口」**（写 RAM `9340=1`，不写 EEPROM），保持开机**拔插一次 USB**，让相机重枚举为 CDC 串口 `04DA:FFFE`；**③** 切到底部 **「底座」** 页 → 点 **「探测状态」** → 点 **「刷入底座 → State 8」**（想退回原厂选「还原原厂 → State 0」，内置载荷自动 SHA-256 校验、写前备份与回读核对）；**④** 回到「连接」页点 **「关闭串口」**（`9340=0`）并拔插 USB 恢复正常连接，然后**关机拆电池静置 30 秒**再正常开机。
+   - **方式 B：电脑 PC 工具**：运行仓库根目录 `S9_一键刷入工具.bat`（或 `01_state8_base/` 下 `_install.py --chain install --steps 8 --resume --verify`，配合 `tools/exit_service.py` 清零 `9340`，详见 [PC 底座说明](01_state8_base/README.md)）。
+   - **激活生效判据（两条路共通）**：底座「激活」的本质是让 `HOOK (0x11CA5E4C4) → WRAPPER → LOADER` 三段链在 RAM 中挂好，由 LOADER 校验并读取卡根 `S9AUTO.BIN`。只拨电源开关**不算**完成激活——必须完成一次**拆电池静置 30 秒彻底断电后的正常开机**（平时正常开机不要按 `回放 + AF-ON + ↓` 服务模式组合键）。
 2. **把 8 个文件摆到 SD 卡根目录**：下载上面的 CN 或 EN ZIP，解压后把 **8 个文件原样放进卡根**（不要套子文件夹，CN/EN 二选一不混放）。**必须连本版 `S9AUTO.BIN` 一起整套替换**，不要沿用 v1.3.4 的旧 AUTO。
 3. **冷启动加载运行包**：插回相机正常开机。底座在冷启时自动装载 `S9AUTO.BIN`（三站点预清理）→ `S9CORE.BIN` 与外部字库 `S9FONT.BIN`。默认 `mode=0`：菜单核心就绪，但**开机不会自动帮你挂载扩展视频档**。
 4. **呼出菜单与按键**：默认**快速双击 `Q`（2×Q，约 84 ms 间隔）**打开 OSD。方向键 **上下**移动光标、**左右**切换 5 个栏目（视频模式 / 画质解锁 / 陀螺仪 / 扩展设置 / 系统管理）或调整选项，**SET** 执行确认，**BACK / Q** 关闭返回取景；**半按快门或按录像键**会立即收起菜单并放行原厂拍摄。唤醒键不顺手可在「扩展设置 → 唤醒按键」换成单按 Q、BACK+Q 等。
@@ -197,7 +200,7 @@
 | `S9GYRA.BIN` / `S9GYRO.CFG` / `S9GYRO.DAT` | 双语共用（哈希一致） | UNIV 陀螺仪记录器程序、配置与数据表 |
 
 **上手三步**：
-1. **确认底座与固件**：相机固件为 **FW 0210**，并已安装 State 8 底座。底座本身的安装/卸载请看 [`01_state8_base/README.md`](01_state8_base/README.md) 或 Android 端 [`05_android_base_flasher/README.md`](05_android_base_flasher/README.md)（务必使用可承载完整 USB 数据连接的数据线）。
+1. **确认底座与固件**：相机固件为 **FW 0210**，并已安装 State 8 底座。底座刷入/还原支持两种工具：① 安卓手机 App **Android Base Flasher v2.2.1**（[`LatentVenus-BaseFlasher-2.2.1.apk`](05_android_base_flasher/LatentVenus-BaseFlasher-2.2.1.apk)，用法与四步流程见 [`05_android_base_flasher/README.md`](05_android_base_flasher/README.md)）；② PC 端 `S9_一键刷入工具.bat`（[`01_state8_base/README.md`](01_state8_base/README.md)）。两条路都必须用**全功能 Type-C / USB 3.0 数据线**，并在刷完后拆电池 30 秒冷启动生效。
 2. **整包解压到卡根**：选一个语言 ZIP，解压后确认 8 个文件平铺在 SD 卡**根目录**（不要多套一层文件夹），插入相机开机。
 3. **双击 Q（`2×Q`）唤醒菜单**：默认设置已自动加载核心；按右 / SET 进入「视频模式」或「画质解锁」，挑一档切过去，看状态徽章与顶栏确认挂载。想恢复时按「恢复完全原厂」或第 5 栏「一键还原原厂」，再执行一次彻底断电（拆电池约 30 秒）后冷启动做最终验收。
 
