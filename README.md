@@ -4,7 +4,9 @@
 
 > **当前发布：`v1.4.0`（CN / EN 双包）** — 系统化重构跨启状态、快照新鲜度与视频模式切换 / 一键还原链路，配套三站点预清理 `S9AUTO.BIN`。默认 `mode=0 / mask=0 / ext=0xB0 / wake=2×Q`。
 
-[English](README_EN.md) · [下载 v1.4.0](https://github.com/wlxz-v/latent-venus/releases/tag/v1.4.0) · [v1.4.0 发布说明](03_osd_firmware_pack/v1.4.0/README_1.4.0.md) · [历史版本索引](03_osd_firmware_pack/README.md)
+🌐 **语言切换主页（顶部一键切换，不跳文件）**：[中文主页](https://wlxz-v.github.io/latent-venus/) · [English Website](https://wlxz-v.github.io/latent-venus/?lang=en)　｜　[下载 v1.4.0](https://github.com/wlxz-v/latent-venus/releases/tag/v1.4.0) · [v1.4.0 发布说明](03_osd_firmware_pack/v1.4.0/README_1.4.0.md) · [历史版本索引](03_osd_firmware_pack/README.md)
+
+> 打开上方主页后，点击页面右上角的 **English / 中文** 按钮即可在当前页面直接切换整站语言，无需跳转到 `README_EN.md` 等其他文件，选择会自动记忆。
 
 | 直接下载成品 SD 包 | 大小 | 解压 / 完整性 |
 | --- | --- | --- |

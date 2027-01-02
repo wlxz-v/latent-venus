@@ -4,7 +4,9 @@
 
 > **Current release: `v1.4.0` (CN / EN packs).** A systematic rework of cross-boot state, snapshot freshness, profile switching and one-touch factory restore, paired with a three-site preclean `S9AUTO.BIN`. Defaults: `mode=0 / mask=0 / ext=0xB0 / wake=2×Q`.
 
-[中文](README.md) · [Download v1.4.0](https://github.com/wlxz-v/latent-venus/releases/tag/v1.4.0) · [v1.4.0 release notes](03_osd_firmware_pack/v1.4.0/README_1.4.0_EN.md) · [Version archive](03_osd_firmware_pack/README.md)
+🌐 **Bilingual website (switch the whole page from the top bar, no file jump)**：[English Site](https://wlxz-v.github.io/latent-venus/?lang=en) · [中文主页](https://wlxz-v.github.io/latent-venus/)　｜　[Download v1.4.0](https://github.com/wlxz-v/latent-venus/releases/tag/v1.4.0) · [v1.4.0 release notes](03_osd_firmware_pack/v1.4.0/README_1.4.0_EN.md) · [Version archive](03_osd_firmware_pack/README.md)
+
+> Open the bilingual site above and click **English / 中文** in the top-right header to switch the entire page in place — no jumping between `README.md` and `README_EN.md` files; your language choice is remembered.
 
 | Ready-to-copy SD packs | Size | SHA-256 |
 | --- | --- | --- |
