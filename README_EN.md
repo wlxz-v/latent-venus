@@ -1,5 +1,6 @@
 # latent-venus — LUMIX DC-S9 · FW 0210 Firmware Research
 
+> 🇬🇧 **Native README tip:** The full English version is now also built directly into [`README.md` on the main repo page](https://github.com/wlxz-v/latent-venus#lv-english) — expand the **🇬🇧 English** fold on that page without opening this file.
 **State 8 Flash persistence base · SD-card RAM-only packs · 5-tab CN/EN OSD · 16 video + 8 quality profiles + UNIV gyro logging**
 
 > **Current release: `v1.4.0` (CN / EN packs).** A systematic rework of cross-boot state, snapshot freshness, profile switching and one-touch factory restore, paired with a three-site preclean `S9AUTO.BIN`. Defaults: `mode=0 / mask=0 / ext=0xB0 / wake=2×Q`.
