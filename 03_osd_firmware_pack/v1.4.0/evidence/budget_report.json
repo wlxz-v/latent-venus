@@ -1,0 +1,98 @@
+{
+  "version": "1.4.0",
+  "soft_max_bytes": 60000,
+  "hard_body_limit_bytes": 65472,
+  "osd_offset_max": 65535,
+  "layout_summary": {
+    "m3_slots": 160,
+    "tr_ctl_slots": 38,
+    "state_snap_slots": 19,
+    "m3_tail": 31264,
+    "m3_cap": 32768,
+    "scrub_whitelist_count": 5
+  },
+  "cores": {
+    "CN": {
+      "lang": "CN",
+      "total_bytes": 57988,
+      "header_bytes": 64,
+      "body_bytes": 57924,
+      "code_bytes": 50936,
+      "data_bytes": 6988,
+      "osd_body_offset": 54808,
+      "osd_body_offset_hex": "0xD618",
+      "osd_offset_headroom": 10727,
+      "soft_limit": 60000,
+      "soft_headroom": 2012,
+      "hard_limit": 65536,
+      "hard_headroom": 7548,
+      "hard_body_limit": 65472,
+      "hard_body_headroom": 7548,
+      "v134_baseline_bytes": 58524,
+      "delta_vs_v134_bytes": -536,
+      "features": {
+        "FULL_TRACE": true,
+        "LAYER0_FIX": true,
+        "PB_LEGACY": false,
+        "L0B0_GUARD": true,
+        "WARM_UNHOOK": true,
+        "PREV_PROTECT": true
+      },
+      "bytes": 57988,
+      "sha256": "a5b9d349963a169507f5585e3144565f2cd8c320630023d98368e3a58c6ec414",
+      "build_tag": "0x01400101",
+      "osd_off_hex": "0xD618",
+      "hw_hook_off_hex": "0x6D10",
+      "soft_headroom_bytes": 2012,
+      "hard_body_headroom_bytes": 7548
+    },
+    "EN": {
+      "lang": "EN",
+      "total_bytes": 58032,
+      "header_bytes": 64,
+      "body_bytes": 57968,
+      "code_bytes": 50936,
+      "data_bytes": 7032,
+      "osd_body_offset": 54852,
+      "osd_body_offset_hex": "0xD644",
+      "osd_offset_headroom": 10683,
+      "soft_limit": 60000,
+      "soft_headroom": 1968,
+      "hard_limit": 65536,
+      "hard_headroom": 7504,
+      "hard_body_limit": 65472,
+      "hard_body_headroom": 7504,
+      "v134_baseline_bytes": 58568,
+      "delta_vs_v134_bytes": -536,
+      "features": {
+        "FULL_TRACE": true,
+        "LAYER0_FIX": true,
+        "PB_LEGACY": false,
+        "L0B0_GUARD": true,
+        "WARM_UNHOOK": true,
+        "PREV_PROTECT": true
+      },
+      "bytes": 58032,
+      "sha256": "d79286b1a9aa6d1c6a356891d451e9a1e5969b0b8d44b501199a315de9a2377f",
+      "build_tag": "0x01400102",
+      "osd_off_hex": "0xD644",
+      "hw_hook_off_hex": "0x6D10",
+      "soft_headroom_bytes": 1968,
+      "hard_body_headroom_bytes": 7504
+    }
+  },
+  "pb_legacy_reference": {
+    "CN": {
+      "bytes": 59560,
+      "body_bytes": 59496,
+      "sha256": "5e073f93dc9830d84fe4f7abfc46facadc429d81946d5978d098659838ea272d",
+      "note": "In-memory reference only; NOT byte-equal to v1.3.4 (includes v1.4.0 STATE_SNAP/scrub/__hook_verify)."
+    },
+    "EN": {
+      "bytes": 59604,
+      "body_bytes": 59540,
+      "sha256": "8f203544b97706c5e81acf4d70693f0ae0ebca6b8e2efdb0cb5c66a5bf140d4c",
+      "note": "In-memory reference only; NOT byte-equal to v1.3.4 (includes v1.4.0 STATE_SNAP/scrub/__hook_verify)."
+    }
+  }
+}

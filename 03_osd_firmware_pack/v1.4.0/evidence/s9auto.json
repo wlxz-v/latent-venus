@@ -1,0 +1,30 @@
+{
+  "base_sha256": "91523560c064c8fefebf313cd215475b2a90f6aa358cd808535bded395b75318",
+  "sha256": "eb02db93625d20bd3d8f3338889861944d2e1ddb3ecd90a9e966112bc28459dd",
+  "bytes": 1912,
+  "body_bytes": 1896,
+  "body_hex": "0x768",
+  "headroom_bytes": 120,
+  "patch_off": "0x1e8",
+  "tail_off": "0x654",
+  "block_bytes": 276,
+  "key_scan_call_va": "0x11c9e6d90",
+  "key_scan_call_stock": "0x97fcc734",
+  "hook_sites": [
+    {
+      "va": "0x11c9e6d90",
+      "stock": "0x97fcc734",
+      "top6": "0x25"
+    },
+    {
+      "va": "0x11c973550",
+      "stock": "0xa9bd53f3",
+      "top6": "0x5"
+    },
+    {
+      "va": "0x11c8b65b0",
+      "stock": "0xa9bc53f3",
+      "top6": "0x5"
+    }
+  ]
+}

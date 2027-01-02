@@ -1,0 +1,106 @@
+Controller    <local-build>\out_EN\ctrl.json
+Card          <local-build>\card_EN
+Boot image    [ 0] 0x000008200000     129024 bytes
+Loaded        <local-build>\out_EN\b1_cc1.hesperus-state at 1000000615 instructions in 0.1s
+Input         1000000615 Press(MenuSet)
+Input         1400000396 Release(MenuSet)
+Input         1699998491 Press(MenuSet)
+Input         2099999786 Release(MenuSet)
+Input         2399999077 Press(MenuSet)
+Input         2799981568 Release(MenuSet)
+Input         3099982383 Press(Up)
+Input         3499991307 Release(Up)
+Input         3799982862 Press(MenuSet)
+Input         4199975027 Release(MenuSet)
+Input         4499982455 Press(MenuSet)
+Input         4899975550 Release(MenuSet)
+Input         7699822592 Press(CancelDelete)
+Input         7729999018 Press(QuickMenu)
+Input         7859999914 Release(QuickMenu)
+Input         7899999765 Release(CancelDelete)
+LCD           9599976576 <local-build>\out_EN\en_b1.9600000000.png
+Input         11799971073 Shutter(Half)
+Input         11899995510 Shutter(Released)
+LCD           13399907327 <local-build>\out_EN\en_b1.13400000000.png
+Saved         <local-build>\out_EN\en_b1_closed.hesperus-state (212 MiB in 0.6s)
+Controller    <local-build>\out_EN\ctrl.json saved
+Card synced   6 file(s) to <local-build>\card_EN
+State         Running
+Frames        13224
+Cycles        220414352858
+Instructions  14999899229
+PC            Some("0x11cef5e08")
+Mapped        56 region(s)
+Unmapped log  928 address(es)
+Console       472 byte(s)
+--- console ---
+
+
+U-Boot 2019.07-svn302781 (Jul 31 2026 - 11:15:24 +0900)
+
+Model: Socionext pvc04v MC8259
+DRAM:  160 MiB
+MMC:   
+In:    serial@e700070
+Out:   serial@e700070
+Err:   serial@e700070
+Net:   Net Initialization Skipped
+No ethernet found.
+Uncompressed size: 13834248 = 0xD31808
+## Flattened Device Tree blob at 401290000
+   Booting using the fdt blob at 0x401290000
+   Loading Device Tree to 000000040d28f000, end 000000040d298738 ... OK
+
+Starting kernel ...
+
+Region        exiu         0x00000c86f000 6 read(s) 5 write(s)
+Region        gic          0x00000d000000 669472 read(s) 1432737 write(s)
+Region        counter      0x00000d140000 20934441 read(s) 0 write(s)
+Region        pinctrl      0x00000d151000 375913 read(s) 242718 write(s)
+Region        clock        0x00000d152000 533276 read(s) 74806 write(s)
+Region        ssg          0x00000d156000 6591 read(s) 26373 write(s)
+Region        uart8        0x00000de00000 49235610 read(s) 3251560 write(s)
+Region        pmc-exiu     0x00000dff3000 6 read(s) 5 write(s)
+Region        pmc-adc      0x00000dff5000 285610 read(s) 87880 write(s)
+Region        pmc-pinctrl  0x00000dffb000 21971 read(s) 0 write(s)
+Region        timer32      0x00000e000000 757643 read(s) 447823 write(s)
+Region        uart5        0x00000e700050 2829304 read(s) 799578 write(s)
+Region        spi0         0x00000f000000 68174 read(s) 59377 write(s)
+Region        nand-dma-window 0x0000140400b0 148 read(s) 0 write(s)
+Region        sd1-dma-window 0x0000140fc0d0 2246 read(s) 2246 write(s)
+Region        pro          0x000016000000 866601 read(s) 4171915 write(s)
+Region        display      0x000016480000 33341 read(s) 185497 write(s)
+Region        addrconv     0x000016640000 0 read(s) 52788 write(s)
+Region        gpu          0x000016e00000 1861 read(s) 5663 write(s)
+Region        nand         0x000019800000 2086 read(s) 2086 write(s)
+Region        sd1          0x000019820000 293755 read(s) 137743 write(s)
+Region        apu-data     0x00001e000000 112047 read(s) 112062 write(s)
+Region        dram         0x000400000000 16364050 read(s) 282704 write(s)
+Hot read      0x00000de00001 x23003010 last pc=0x11ce30208
+Hot read      0x00000de00003 x22915130 last pc=0x11ce31c3c
+Hot read      0x00000d14000c x13951900 last pc=0x10f956554
+Hot read      0x00000d140008 x6975950 last pc=0x10f956550
+Hot read      0x00000e700053 x1103705 last pc=0x11d338ce4
+Hot read      0x00000e700054 x881600 last pc=0x11d3399e4
+Hot read      0x00000de00002 x615160 last pc=0x11ce31850
+Hot read      0x00000de0000f x593190 last pc=0x11ce32898
+Unmapped      0x000017281038 Read Word x32955 last=None at=220395671271 pc=0x11d3eca04
+Unmapped      0x000017281038 Write Word x32955 last=Some(4273) at=220395671274 pc=0x11d3eca10
+Unmapped      0x0000172897ec Read Word x26400 last=None at=220395721876 pc=0x11d3f2cc4
+Unmapped      0x0000172897ec Write Word x26400 last=Some(16178) at=220395721878 pc=0x11d3f2ccc
+Unmapped      0x000017280248 Write Word x26366 last=Some(0) at=220412331364 pc=0x11d3ee1c0
+Unmapped      0x00001ba00020 Read Double x21970 last=None at=220404471242 pc=0x11d3476f8
+Unmapped      0x000017289000 Write Word x19800 last=Some(1) at=220395721867 pc=0x11d3f2c70
+Unmapped      0x000017280e0c Write Word x19773 last=Some(63) at=220395671180 pc=0x11d3ec2a8
+Unmapped      0x000017281098 Read Word x19773 last=None at=220395671204 pc=0x11d3ec9cc
+Unmapped      0x000017281098 Write Word x19773 last=Some(163) at=220395671206 pc=0x11d3ec9d4
+Unmapped      0x00001728116c Read Word x19773 last=None at=220395671053 pc=0x11d3eca38
+Unmapped      0x000017281190 Read Word x19773 last=None at=220395671195 pc=0x11d3ec9a8
+Unmapped      0x000017281190 Write Word x19773 last=Some(0) at=220395671200 pc=0x11d3ec9bc
+Unmapped      0x000016490220 Read Word x13732 last=None at=220405326543 pc=0x11d39d68c
+Unmapped      0x000016490220 Write Word x13732 last=Some(0) at=220405326607 pc=0x11d39d620
+Unmapped      0x000016490320 Read Word x13732 last=None at=220405326559 pc=0x11d39d68c
+Unmapped      0x000016490320 Write Word x13732 last=Some(0) at=220405326679 pc=0x11d39d620
+Unmapped      0x000017280c54 Read Word x13182 last=None at=220395671258 pc=0x11d3ec218
+Unmapped      0x000017280c54 Write Word x13182 last=Some(2147549191) at=220395671261 pc=0x11d3ec224
+Unmapped      0x000017280d8c Read Word x13182 last=None at=220395667475 pc=0x11d3ec440

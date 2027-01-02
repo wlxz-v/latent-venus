@@ -1,0 +1,122 @@
+{
+  "mode": "full",
+  "suites_total": 14,
+  "suites_green": 14,
+  "pass": 808,
+  "fail": 0,
+  "elapsed_s": 250.2,
+  "results": [
+    {
+      "suite": "test_full_trace.py",
+      "returncode": 0,
+      "pass": 70,
+      "fail": 0,
+      "elapsed_s": 33.14,
+      "ok": true
+    },
+    {
+      "suite": "test_layer0_fix.py",
+      "returncode": 0,
+      "pass": 50,
+      "fail": 0,
+      "elapsed_s": 36.49,
+      "ok": true
+    },
+    {
+      "suite": "test_pb_diag.py",
+      "returncode": 0,
+      "pass": 50,
+      "fail": 0,
+      "elapsed_s": 20.7,
+      "ok": true
+    },
+    {
+      "suite": "test_raw18.py",
+      "returncode": 0,
+      "pass": 57,
+      "fail": 0,
+      "elapsed_s": 0.63,
+      "ok": true
+    },
+    {
+      "suite": "test_single_pool_v1.py",
+      "returncode": 0,
+      "pass": 24,
+      "fail": 0,
+      "elapsed_s": 20.72,
+      "ok": true
+    },
+    {
+      "suite": "test_state_machine.py",
+      "returncode": 0,
+      "pass": 80,
+      "fail": 0,
+      "elapsed_s": 17.48,
+      "ok": true
+    },
+    {
+      "suite": "test_v130_r3.py",
+      "returncode": 0,
+      "pass": 126,
+      "fail": 0,
+      "elapsed_s": 25.17,
+      "ok": true
+    },
+    {
+      "suite": "test_v140_core.py",
+      "returncode": 0,
+      "pass": 139,
+      "fail": 0,
+      "elapsed_s": 52.87,
+      "ok": true
+    },
+    {
+      "suite": "test_replay.py",
+      "returncode": 0,
+      "pass": 10,
+      "fail": 0,
+      "elapsed_s": 17.79,
+      "ok": true
+    },
+    {
+      "suite": "test_warm_residual_hooks.py",
+      "returncode": 0,
+      "pass": 32,
+      "fail": 0,
+      "elapsed_s": 20.1,
+      "ok": true
+    },
+    {
+      "suite": "test_dirty_pool.py",
+      "returncode": 0,
+      "pass": 58,
+      "fail": 0,
+      "elapsed_s": 13.45,
+      "ok": true
+    },
+    {
+      "suite": "test_v130_r1.py",
+      "returncode": 0,
+      "pass": 48,
+      "fail": 0,
+      "elapsed_s": 129.61,
+      "ok": true
+    },
+    {
+      "suite": "test_ldr_budget.py",
+      "returncode": 0,
+      "pass": 12,
+      "fail": 0,
+      "elapsed_s": 191.89,
+      "ok": true
+    },
+    {
+      "suite": "test_mode_switch_recovery.py",
+      "returncode": 0,
+      "pass": 52,
+      "fail": 0,
+      "elapsed_s": 35.85,
+      "ok": true
+    }
+  ]
+}

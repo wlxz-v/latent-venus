@@ -1,0 +1,226 @@
+{
+  "version": "1.4.0",
+  "build_tags": {
+    "CN": "0x01400101",
+    "EN": "0x01400102"
+  },
+  "real_camera_regression_status": "pending",
+  "assets": {
+    "S9AUTO_base_v133.BIN": {
+      "bytes": 1636,
+      "sha256": "91523560c064c8fefebf313cd215475b2a90f6aa358cd808535bded395b75318"
+    },
+    "S9MOD.PKG": {
+      "bytes": 115336,
+      "sha256": "e88c21deb1a2d59bfa6a6ab9f7bcf6da7cb5ec37c582c789376483911c772129"
+    },
+    "S9GYRA.BIN": {
+      "bytes": 1396,
+      "sha256": "28c69f85e635b159e96c6978243e796be1c0895773fe4888da01d552ff8dc7f4"
+    },
+    "S9GYRO.CFG": {
+      "bytes": 116,
+      "sha256": "715a182e6a6d7d91c2925e1d38b9b40dce763ca207d21eddb6577b4f5ce5ebc0"
+    },
+    "S9GYRO.DAT": {
+      "bytes": 352768,
+      "sha256": "6d717b111b013dfa733f46aa19565fea295aa523092f2625de434d06b25df3c2"
+    }
+  },
+  "budget_report": {
+    "version": "1.4.0",
+    "soft_max_bytes": 60000,
+    "hard_body_limit_bytes": 65472,
+    "osd_offset_max": 65535,
+    "layout_summary": {
+      "m3_slots": 160,
+      "tr_ctl_slots": 38,
+      "state_snap_slots": 19,
+      "m3_tail": 31264,
+      "m3_cap": 32768,
+      "scrub_whitelist_count": 5
+    },
+    "cores": {
+      "CN": {
+        "lang": "CN",
+        "total_bytes": 57988,
+        "header_bytes": 64,
+        "body_bytes": 57924,
+        "code_bytes": 50936,
+        "data_bytes": 6988,
+        "osd_body_offset": 54808,
+        "osd_body_offset_hex": "0xD618",
+        "osd_offset_headroom": 10727,
+        "soft_limit": 60000,
+        "soft_headroom": 2012,
+        "hard_limit": 65536,
+        "hard_headroom": 7548,
+        "hard_body_limit": 65472,
+        "hard_body_headroom": 7548,
+        "v134_baseline_bytes": 58524,
+        "delta_vs_v134_bytes": -536,
+        "features": {
+          "FULL_TRACE": true,
+          "LAYER0_FIX": true,
+          "PB_LEGACY": false,
+          "L0B0_GUARD": true,
+          "WARM_UNHOOK": true,
+          "PREV_PROTECT": true
+        },
+        "bytes": 57988,
+        "sha256": "a5b9d349963a169507f5585e3144565f2cd8c320630023d98368e3a58c6ec414",
+        "build_tag": "0x01400101",
+        "osd_off_hex": "0xD618",
+        "hw_hook_off_hex": "0x6D10",
+        "soft_headroom_bytes": 2012,
+        "hard_body_headroom_bytes": 7548
+      },
+      "EN": {
+        "lang": "EN",
+        "total_bytes": 58032,
+        "header_bytes": 64,
+        "body_bytes": 57968,
+        "code_bytes": 50936,
+        "data_bytes": 7032,
+        "osd_body_offset": 54852,
+        "osd_body_offset_hex": "0xD644",
+        "osd_offset_headroom": 10683,
+        "soft_limit": 60000,
+        "soft_headroom": 1968,
+        "hard_limit": 65536,
+        "hard_headroom": 7504,
+        "hard_body_limit": 65472,
+        "hard_body_headroom": 7504,
+        "v134_baseline_bytes": 58568,
+        "delta_vs_v134_bytes": -536,
+        "features": {
+          "FULL_TRACE": true,
+          "LAYER0_FIX": true,
+          "PB_LEGACY": false,
+          "L0B0_GUARD": true,
+          "WARM_UNHOOK": true,
+          "PREV_PROTECT": true
+        },
+        "bytes": 58032,
+        "sha256": "d79286b1a9aa6d1c6a356891d451e9a1e5969b0b8d44b501199a315de9a2377f",
+        "build_tag": "0x01400102",
+        "osd_off_hex": "0xD644",
+        "hw_hook_off_hex": "0x6D10",
+        "soft_headroom_bytes": 1968,
+        "hard_body_headroom_bytes": 7504
+      }
+    },
+    "pb_legacy_reference": {
+      "CN": {
+        "bytes": 59560,
+        "body_bytes": 59496,
+        "sha256": "5e073f93dc9830d84fe4f7abfc46facadc429d81946d5978d098659838ea272d",
+        "note": "In-memory reference only; NOT byte-equal to v1.3.4 (includes v1.4.0 STATE_SNAP/scrub/__hook_verify)."
+      },
+      "EN": {
+        "bytes": 59604,
+        "body_bytes": 59540,
+        "sha256": "8f203544b97706c5e81acf4d70693f0ae0ebca6b8e2efdb0cb5c66a5bf140d4c",
+        "note": "In-memory reference only; NOT byte-equal to v1.3.4 (includes v1.4.0 STATE_SNAP/scrub/__hook_verify)."
+      }
+    }
+  },
+  "delivery_files": [
+    {
+      "path": "S9_0210_1.4.0_CN.zip",
+      "bytes": 87930,
+      "sha256": "0ca758156e3d877dde05ea2f6676fd85b611de60bf80d543d8560b74809efe88"
+    },
+    {
+      "path": "S9_0210_1.4.0_EN.zip",
+      "bytes": 88086,
+      "sha256": "64bb1f173006e3e3f4337b6380601f43ea6de9182714bc6d64dcbab90a18890c"
+    },
+    {
+      "path": "decode_full_trace.py",
+      "bytes": 35386,
+      "sha256": "8b099b6a7a60aa79ecb4469857c7b0a73cbfb8742d5f9722e530873ea2c04b6f"
+    },
+    {
+      "path": "unpacked_CN/S9AUTO.BIN",
+      "bytes": 1912,
+      "sha256": "eb02db93625d20bd3d8f3338889861944d2e1ddb3ecd90a9e966112bc28459dd"
+    },
+    {
+      "path": "unpacked_CN/S9CORE.BIN",
+      "bytes": 57988,
+      "sha256": "a5b9d349963a169507f5585e3144565f2cd8c320630023d98368e3a58c6ec414"
+    },
+    {
+      "path": "unpacked_CN/S9FONT.BIN",
+      "bytes": 20088,
+      "sha256": "ee72c799b5e25b86f0e9169e95160292ecfec36c862549fbc5b1159d3bc28f5e"
+    },
+    {
+      "path": "unpacked_CN/S9GYRA.BIN",
+      "bytes": 1396,
+      "sha256": "28c69f85e635b159e96c6978243e796be1c0895773fe4888da01d552ff8dc7f4"
+    },
+    {
+      "path": "unpacked_CN/S9GYRO.CFG",
+      "bytes": 116,
+      "sha256": "715a182e6a6d7d91c2925e1d38b9b40dce763ca207d21eddb6577b4f5ce5ebc0"
+    },
+    {
+      "path": "unpacked_CN/S9GYRO.DAT",
+      "bytes": 352768,
+      "sha256": "6d717b111b013dfa733f46aa19565fea295aa523092f2625de434d06b25df3c2"
+    },
+    {
+      "path": "unpacked_CN/S9MOD.CFG",
+      "bytes": 28,
+      "sha256": "03239edf2d7bd96edf5b85309f900870e7e6d240e6fe977d20c526f4becf798d"
+    },
+    {
+      "path": "unpacked_CN/S9MOD.PKG",
+      "bytes": 115336,
+      "sha256": "e88c21deb1a2d59bfa6a6ab9f7bcf6da7cb5ec37c582c789376483911c772129"
+    },
+    {
+      "path": "unpacked_EN/S9AUTO.BIN",
+      "bytes": 1912,
+      "sha256": "eb02db93625d20bd3d8f3338889861944d2e1ddb3ecd90a9e966112bc28459dd"
+    },
+    {
+      "path": "unpacked_EN/S9CORE.BIN",
+      "bytes": 58032,
+      "sha256": "d79286b1a9aa6d1c6a356891d451e9a1e5969b0b8d44b501199a315de9a2377f"
+    },
+    {
+      "path": "unpacked_EN/S9FONT.BIN",
+      "bytes": 20088,
+      "sha256": "ee72c799b5e25b86f0e9169e95160292ecfec36c862549fbc5b1159d3bc28f5e"
+    },
+    {
+      "path": "unpacked_EN/S9GYRA.BIN",
+      "bytes": 1396,
+      "sha256": "28c69f85e635b159e96c6978243e796be1c0895773fe4888da01d552ff8dc7f4"
+    },
+    {
+      "path": "unpacked_EN/S9GYRO.CFG",
+      "bytes": 116,
+      "sha256": "715a182e6a6d7d91c2925e1d38b9b40dce763ca207d21eddb6577b4f5ce5ebc0"
+    },
+    {
+      "path": "unpacked_EN/S9GYRO.DAT",
+      "bytes": 352768,
+      "sha256": "6d717b111b013dfa733f46aa19565fea295aa523092f2625de434d06b25df3c2"
+    },
+    {
+      "path": "unpacked_EN/S9MOD.CFG",
+      "bytes": 28,
+      "sha256": "03239edf2d7bd96edf5b85309f900870e7e6d240e6fe977d20c526f4becf798d"
+    },
+    {
+      "path": "unpacked_EN/S9MOD.PKG",
+      "bytes": 115336,
+      "sha256": "e88c21deb1a2d59bfa6a6ab9f7bcf6da7cb5ec37c582c789376483911c772129"
+    }
+  ],
+  "sha256sums_verified": "19/19"
+}
