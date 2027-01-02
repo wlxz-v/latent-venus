@@ -1,0 +1,103 @@
+{
+  "target_version": "1.3.4",
+  "stage": "c1_warmunhook_l0b0",
+  "platform": "DC-S9 FW 0210",
+  "ram_only": true,
+  "release_name": "WARMUNHOOK_L0B0 / v1.3.4",
+  "notes": "1) Shutdown auto-unhook (S9CORE UI_STATE[0x1C]!=0) + pre-DMA S9AUTO_v134.BIN unhook; 2) Remove erroneous 3FAC==1 gate from __l0b0_guard_tick + fix __tft_sig cooldown swallow & L0[0] edge bypass; 3) Zero non-persistent M3_AREA slots + cold R3 sanitize + r3_trip magic guard + cold S9LOG body zero; 4) Defer S9LOG.BIN write in __diag_flush_sync while M3_BB_STATE==1 to preserve S9LOG_PREV.BIN archive.",
+  "s9auto_v134": {
+    "base_sha256": "91523560c064c8fefebf313cd215475b2a90f6aa358cd808535bded395b75318",
+    "sha256": "2ab2b9d35e05e596693a164bbed6f5deeca18f6bad371383bcd994ed5f53a7dd",
+    "bytes": 1848,
+    "body_bytes": 1832,
+    "body_hex": "0x728",
+    "headroom_bytes": 184,
+    "patch_off": "0x1e8",
+    "tail_off": "0x654",
+    "block_bytes": 212
+  },
+  "baseline_t2r6_sha256": {
+    "S9CORE_CN": "871f28a034fd95f107a2cbd4becbcf43e73d3b04eca55be663f16dc60d7244fb",
+    "S9CORE_EN": "2aac313d13ef84fdc10be457cf48a9aedd8e3596c71cedb7ea45201b15fb04ca",
+    "S9MOD_PKG": "cfd70eb492e5691a539326ae555910b5ce46d4ebb870d3611ca2eebf9078105d",
+    "S9FONT": "ee72c799b5e25b86f0e9169e95160292ecfec36c862549fbc5b1159d3bc28f5e"
+  },
+  "files": {
+    "CN": {
+      "S9AUTO.BIN": {
+        "bytes": 1848,
+        "sha256": "2ab2b9d35e05e596693a164bbed6f5deeca18f6bad371383bcd994ed5f53a7dd"
+      },
+      "S9CORE.BIN": {
+        "bytes": 58524,
+        "sha256": "16b09b20d401eb5e231f62ec5f98fd070a3a46bf339a42e506e8495e4f75b37b"
+      },
+      "S9FONT.BIN": {
+        "bytes": 20088,
+        "sha256": "ee72c799b5e25b86f0e9169e95160292ecfec36c862549fbc5b1159d3bc28f5e"
+      },
+      "S9GYRA.BIN": {
+        "bytes": 1396,
+        "sha256": "28c69f85e635b159e96c6978243e796be1c0895773fe4888da01d552ff8dc7f4"
+      },
+      "S9GYRO.CFG": {
+        "bytes": 116,
+        "sha256": "715a182e6a6d7d91c2925e1d38b9b40dce763ca207d21eddb6577b4f5ce5ebc0"
+      },
+      "S9GYRO.DAT": {
+        "bytes": 352768,
+        "sha256": "6d717b111b013dfa733f46aa19565fea295aa523092f2625de434d06b25df3c2"
+      },
+      "S9MOD.CFG": {
+        "bytes": 28,
+        "sha256": "03239edf2d7bd96edf5b85309f900870e7e6d240e6fe977d20c526f4becf798d"
+      },
+      "S9MOD.PKG": {
+        "bytes": 115336,
+        "sha256": "e88c21deb1a2d59bfa6a6ab9f7bcf6da7cb5ec37c582c789376483911c772129"
+      },
+      "S9_0210_1.3.4_CN.zip": {
+        "bytes": 84152,
+        "sha256": "74fd419f74dffb58918c174eb252218436b3e3c95247dff8abf2f5d1a4fc75be"
+      }
+    },
+    "EN": {
+      "S9AUTO.BIN": {
+        "bytes": 1848,
+        "sha256": "2ab2b9d35e05e596693a164bbed6f5deeca18f6bad371383bcd994ed5f53a7dd"
+      },
+      "S9CORE.BIN": {
+        "bytes": 58568,
+        "sha256": "8737a0ca91e1661e05c1939bd3bc64018226f835b07bf1ef0bd84979fc9e14a5"
+      },
+      "S9FONT.BIN": {
+        "bytes": 20088,
+        "sha256": "ee72c799b5e25b86f0e9169e95160292ecfec36c862549fbc5b1159d3bc28f5e"
+      },
+      "S9GYRA.BIN": {
+        "bytes": 1396,
+        "sha256": "28c69f85e635b159e96c6978243e796be1c0895773fe4888da01d552ff8dc7f4"
+      },
+      "S9GYRO.CFG": {
+        "bytes": 116,
+        "sha256": "715a182e6a6d7d91c2925e1d38b9b40dce763ca207d21eddb6577b4f5ce5ebc0"
+      },
+      "S9GYRO.DAT": {
+        "bytes": 352768,
+        "sha256": "6d717b111b013dfa733f46aa19565fea295aa523092f2625de434d06b25df3c2"
+      },
+      "S9MOD.CFG": {
+        "bytes": 28,
+        "sha256": "03239edf2d7bd96edf5b85309f900870e7e6d240e6fe977d20c526f4becf798d"
+      },
+      "S9MOD.PKG": {
+        "bytes": 115336,
+        "sha256": "e88c21deb1a2d59bfa6a6ab9f7bcf6da7cb5ec37c582c789376483911c772129"
+      },
+      "S9_0210_1.3.4_EN.zip": {
+        "bytes": 84266,
+        "sha256": "b8f85d44c5857d11277727e42f39cb61714575397fede3ace45e5b67de392767"
+      }
+    }
+  }
+}

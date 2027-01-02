@@ -1,0 +1,226 @@
+S9TRACE total_bytes=5120 valid_chunks=51 sessions=1 bad_chunks=0 trailing_partial_bytes=0
+
+=== Session #1 boot_id=0x017c767f (v1.3.4 c1_warmunhook_l0b0 EN) chunks=51 records=218 max_dropped=0 ===
+  [    0] +  0.0000s fl=HO=0,AR=0  TR_BOOT_START      lang=EN phase=2 H_lo=0x195be000 build=0x01340102 (v1.3.4 c1_warmunhook_l0b0 EN)
+  [    1] +  0.0000s (Δ    0.0ms) fl=HO=0,AR=0  TR_BOOT_HW         p07_retries=0 P07=0x2a1303e2 KEY_SCAN_CALL=0x97fcc734
+  [    2] +  0.0071s (Δ    7.1ms) fl=HO=0,AR=0  BOOT               a0=0x0000 a1=0x00000001
+  [    3] +  0.0071s (Δ    0.0ms) fl=HO=0,AR=0  CFG                a0=0x0000 a1=0x00800001
+  [    4] +  0.0071s (Δ    0.0ms) fl=HO=0,AR=0  TR_BOOT_CFG        src=1 wake_key=0 mode=0x0000 ext=0x0080 mask=0x00000000
+  [    5] +  0.0071s (Δ    0.0ms) fl=HO=0,AR=0  BOOT_STEP          a0=0x0010 a1=0x00000000
+  [    6] +  0.0071s (Δ    0.0ms) fl=HO=0,AR=0  D5_ALLOC_RAW       a0=0x0001 a1=0x1960e000
+  [    7] +  0.0071s (Δ    0.0ms) fl=HO=0,AR=0  D6_ALLOC_ALIGNED   a0=0x0001 a1=0x1960e000
+  [    8] +  0.0071s (Δ    0.0ms) fl=HO=0,AR=0  D7_ALLOC_H         a0=0x0001 a1=0x195be000
+  [    9] +  0.0071s (Δ    0.0ms) fl=HO=0,AR=0  D8_ALLOC_CTX       a0=0x0000 a1=0x00000000
+  [   10] +  0.0191s (Δ   12.0ms) fl=HO=0,AR=0  D9_PREOSD_RC       a0=0x0001 a1=0x00000000
+  [   11] +  0.0491s (Δ   30.0ms) fl=HO=0,AR=0  TR_BOOT_SUBSYS     GYRO status=0x53394716 detail=0x0008000f
+  [   12] +  0.0491s (Δ    0.0ms) fl=HO=0,AR=0  BOOT_STEP          a0=0x0011 a1=0x00000000
+  [   13] +  0.0491s (Δ    0.0ms) fl=AR=0       BOOT_STEP          a0=0x0012 a1=0x00000000
+  [   14] +  0.0491s (Δ    0.0ms) fl=AR=0       BOOT_STEP          a0=0x0013 a1=0x00000000
+  [   15] +  0.0491s (Δ    0.0ms) fl=AR=0       TR_BOOT_SUBSYS     REPLAY status=0x00000000 detail=0x00000000
+  [   16] +  0.0491s (Δ    0.0ms) fl=AR=0       BOOT_STEP          a0=0x0014 a1=0x00000000
+  [   17] +  0.0491s (Δ    0.0ms) fl=AR=0       BOOT_STEP          a0=0x0015 a1=0x1960e000
+  [   18] +  0.0572s (Δ    8.1ms) fl=AR=0       TR_BOOT_SUBSYS     FONT status=0x00000001 detail=0x000000c1
+  [   19] +  0.0572s (Δ    0.0ms) fl=AR=0       BOOT_STEP          a0=0x0016 a1=0x00000101
+  [   20] +  0.0572s (Δ    0.0ms) fl=AR=0       TR_ENTRY_REENTER   kind=FRESH count=1 H_lo=0x195be000
+  [   21] +  0.1201s (Δ   62.9ms) fl=AR=0       TR_BOOT_SUBSYS     SDFIX status=0x53395301 detail=0x00010103
+  [   22] +  0.9481s (Δ  828.0ms) fl=AR=0       SNAP(BOOT_BASE) obs_opens=0 ho=1 r3_trip=0 wk=0 ar=0 op=0 dr=0 rq=0 init=1
+      UI: C512=0x1176 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1, 1, 1)
+      AVIO: comb=(0xb8,0xb8) de0=0x13 df0=0x13 e00=0x10 ch=[6, 6, 6, 6] pnd=[0, 0, 0, 0] ac30=0xf ac28/45/40/42/43=0/0/0/0/0
+      GFX/L0: ls0=1 3FAC=1 3030=0x10(is20=0) g1=1 g2=0 p07_stock=1 L0==L1:1 diffs=[] L1[09,0A,10,12,14]=(fb,ff,fb,fb,ff)
+      L0[00..20]: bfbcffbffffffffffffbfffffffffffffbfffbffff
+      drv_v9[0..8]: ff fc fc ff ff df ff ff ff
+  [   28] +  5.0051s (Δ 4057.0ms) fl=AR=0       WORKER_HB          C512=0x1176 hook_calls=0 ui=(1, 1, 0) busy=0 pl0=6 e00=0x10 df0=0x13 rec=0 ho=1 L0==L1:1
+  [   29] +  6.0535s (Δ 1048.4ms) fl=AR=0       KH_FIRST_REC       HOOK_FIRST calls=1 C512=0x1176 busy=0x0000
+  [   30] +  6.0581s (Δ    4.6ms) fl=AR=0       SNAP(STATE_CHG) obs_opens=0 ho=1 r3_trip=0 wk=0 ar=0 op=0 dr=0 rq=0 init=1
+      UI: C512=0x1001 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1, 1, 1)
+      AVIO: comb=(0xb8,0xb8) de0=0x13 df0=0x13 e00=0x10 ch=[6, 6, 6, 6] pnd=[0, 0, 0, 0] ac30=0xf ac28/45/40/42/43=0/0/0/0/0
+      GFX/L0: ls0=1 3FAC=1 3030=0x10(is20=0) g1=1 g2=0 p07_stock=1 L0==L1:1 diffs=[] L1[09,0A,10,12,14]=(fb,ff,fb,fb,ff)
+      L0[00..20]: bfbcffbffffffffffffbfffffffffffffbfffbffff
+      drv_v9[0..8]: ff fc fc ff ff df ff ff ff
+  [   36] +  6.3381s (Δ  280.0ms) fl=AR=0       SNAP(STATE_CHG) obs_opens=0 ho=1 r3_trip=0 wk=0 ar=0 op=0 dr=0 rq=0 init=1
+      UI: C512=0x1001 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1, 1, 1)
+      AVIO: comb=(0xb9,0xb9) de0=0x17 df0=0x17 e00=0x14 ch=[6, 6, 6, 6] pnd=[0, 0, 0, 0] ac30=0xf ac28/45/40/42/43=0/0/0/0/0
+      GFX/L0: ls0=1 3FAC=1 3030=0x10(is20=0) g1=1 g2=0 p07_stock=1 L0==L1:1 diffs=[] L1[09,0A,10,12,14]=(fb,ff,fb,fb,ff)
+      L0[00..20]: bfbdffbffffffffffffbfffffffffffffbfffbffff
+      drv_v9[0..8]: ff fc fc ff ff df ff ff ff
+  [   42] + 10.0061s (Δ 3668.0ms) fl=AR=0       WORKER_HB          C512=0x1001 hook_calls=2 ui=(1, 1, 0) busy=0 pl0=6 e00=0x14 df0=0x17 rec=0 ho=1 L0==L1:1
+  [   43] + 13.9012s (Δ 3895.1ms) fl=AR=0       HOOK_ALIVE         a0=0x0003 a1=0x01010000
+  [   44] + 15.0081s (Δ 1106.9ms) fl=AR=0       WORKER_HB          C512=0x1001 hook_calls=4 ui=(1, 1, 0) busy=0 pl0=6 e00=0x14 df0=0x17 rec=0 ho=1 L0==L1:1
+  [   45] + 20.0101s (Δ 5002.0ms) fl=AR=0       WORKER_HB          C512=0x1001 hook_calls=4 ui=(1, 1, 0) busy=0 pl0=6 e00=0x14 df0=0x17 rec=0 ho=1 L0==L1:1
+  [   46] + 22.4861s (Δ 2476.0ms) fl=AR=0       SNAP(STATE_CHG) obs_opens=0 ho=1 r3_trip=0 wk=0 ar=0 op=0 dr=0 rq=0 init=1
+      UI: C512=0x4011 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1, 1, 1)
+      AVIO: comb=(0xb9,0xb9) de0=0x17 df0=0x17 e00=0x14 ch=[6, 6, 6, 6] pnd=[0, 0, 0, 0] ac30=0xf ac28/45/40/42/43=0/0/0/0/0
+      GFX/L0: ls0=1 3FAC=1 3030=0x10(is20=0) g1=1 g2=0 p07_stock=1 L0==L1:1 diffs=[] L1[09,0A,10,12,14]=(fb,ff,fb,fb,ff)
+      L0[00..20]: bfbdffbffffffffffffbfffffffffffffbfffbffff
+      drv_v9[0..8]: ff fc fc ff ff df ff ff ff
+  [   52] + 22.7561s (Δ  270.0ms) fl=AR=0       SNAP(STATE_CHG) obs_opens=0 ho=1 r3_trip=0 wk=0 ar=0 op=0 dr=0 rq=0 init=1
+      UI: C512=0x4011 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1, 1, 1)
+      AVIO: comb=(0xb8,0xb8) de0=0x13 df0=0x13 e00=0x10 ch=[6, 6, 6, 6] pnd=[0, 0, 0, 0] ac30=0xf ac28/45/40/42/43=0/0/0/0/0
+      GFX/L0: ls0=1 3FAC=1 3030=0x10(is20=0) g1=1 g2=0 p07_stock=1 L0==L1:1 diffs=[] L1[09,0A,10,12,14]=(fb,ff,fb,fb,ff)
+      L0[00..20]: bfbcffbffffffffffffbfffffffffffffbfffbffff
+      drv_v9[0..8]: ff fc fc ff ff df ff ff ff
+  [   58] + 25.0161s (Δ 2260.0ms) fl=AR=0       WORKER_HB          C512=0x4011 hook_calls=38 ui=(1, 1, 0) busy=0 pl0=6 e00=0x10 df0=0x13 rec=0 ho=1 L0==L1:1
+  [   59] + 30.0211s (Δ 5005.0ms) fl=AR=0       WORKER_HB          C512=0x4011 hook_calls=88 ui=(1, 1, 0) busy=0 pl0=6 e00=0x10 df0=0x13 rec=0 ho=1 L0==L1:1
+  [   60] + 35.0261s (Δ 5005.0ms) fl=AR=0       WORKER_HB          C512=0x4011 hook_calls=90 ui=(1, 1, 0) busy=0 pl0=6 e00=0x10 df0=0x13 rec=0 ho=1 L0==L1:1
+  [   61] + 37.1871s (Δ 2161.0ms) fl=AR=0       SNAP(STATE_CHG) obs_opens=0 ho=1 r3_trip=0 wk=0 ar=0 op=0 dr=0 rq=0 init=1
+      UI: C512=0x1001 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1, 1, 1)
+      AVIO: comb=(0xb8,0xb8) de0=0x13 df0=0x13 e00=0x10 ch=[6, 6, 6, 6] pnd=[0, 0, 0, 0] ac30=0xf ac28/45/40/42/43=0/0/0/0/0
+      GFX/L0: ls0=1 3FAC=1 3030=0x10(is20=0) g1=1 g2=0 p07_stock=1 L0==L1:1 diffs=[] L1[09,0A,10,12,14]=(fb,ff,fb,fb,ff)
+      L0[00..20]: bfbcffbffffffffffffbfffffffffffffbfffbffff
+      drv_v9[0..8]: ff fc fc ff ff df ff ff ff
+  [   67] + 37.4571s (Δ  270.0ms) fl=AR=0       SNAP(STATE_CHG) obs_opens=0 ho=1 r3_trip=0 wk=0 ar=0 op=0 dr=0 rq=0 init=1
+      UI: C512=0x1001 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1, 1, 1)
+      AVIO: comb=(0xb9,0xb9) de0=0x17 df0=0x17 e00=0x14 ch=[6, 6, 6, 6] pnd=[0, 0, 0, 0] ac30=0xf ac28/45/40/42/43=0/0/0/0/0
+      GFX/L0: ls0=1 3FAC=1 3030=0x10(is20=0) g1=1 g2=0 p07_stock=1 L0==L1:1 diffs=[] L1[09,0A,10,12,14]=(fb,ff,fb,fb,ff)
+      L0[00..20]: bfbdffbffffffffffffbfffffffffffffbfffbffff
+      drv_v9[0..8]: ff fc fc ff ff df ff ff ff
+  [   73] + 40.0321s (Δ 2575.0ms) fl=AR=0       WORKER_HB          C512=0x1001 hook_calls=91 ui=(1, 1, 0) busy=0 pl0=6 e00=0x14 df0=0x17 rec=0 ho=1 L0==L1:1
+  [   74] + 45.0371s (Δ 5005.0ms) fl=AR=0       WORKER_HB          C512=0x1001 hook_calls=93 ui=(1, 1, 0) busy=0 pl0=6 e00=0x14 df0=0x17 rec=0 ho=1 L0==L1:1
+  [   75] + 50.0421s (Δ 5005.0ms) fl=AR=0       WORKER_HB          C512=0x1001 hook_calls=94 ui=(1, 1, 0) busy=0 pl0=6 e00=0x14 df0=0x17 rec=0 ho=1 L0==L1:1
+  [   76] + 53.0491s (Δ 3007.0ms) fl=AR=0       SNAP(STATE_CHG) obs_opens=0 ho=1 r3_trip=0 wk=0 ar=0 op=0 dr=0 rq=0 init=1
+      UI: C512=0x1002 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1, 1, 1)
+      AVIO: comb=(0xb9,0xb9) de0=0x17 df0=0x17 e00=0x14 ch=[6, 6, 6, 6] pnd=[0, 0, 0, 0] ac30=0xf ac28/45/40/42/43=0/0/0/0/0
+      GFX/L0: ls0=1 3FAC=1 3030=0x10(is20=0) g1=1 g2=0 p07_stock=1 L0==L1:1 diffs=[] L1[09,0A,10,12,14]=(fb,ff,fb,fb,ff)
+      L0[00..20]: bfbdffbffffffffffffbfffffffffffffbfffbffff
+      drv_v9[0..8]: ff fc fc ff ff df ff ff ff
+  [   82] + 53.3191s (Δ  270.0ms) fl=AR=0       SNAP(STATE_CHG) obs_opens=0 ho=1 r3_trip=0 wk=0 ar=0 op=0 dr=0 rq=0 init=1
+      UI: C512=0x1002 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1, 1, 1)
+      AVIO: comb=(0xb8,0xb8) de0=0x13 df0=0x13 e00=0x10 ch=[6, 6, 6, 6] pnd=[0, 0, 0, 0] ac30=0xf ac28/45/40/42/43=0/0/0/0/0
+      GFX/L0: ls0=1 3FAC=1 3030=0x10(is20=0) g1=1 g2=0 p07_stock=1 L0==L1:1 diffs=[] L1[09,0A,10,12,14]=(fb,ff,fb,fb,ff)
+      L0[00..20]: bfbcffbffffffffffffbfffffffffffffbfffbffff
+      drv_v9[0..8]: ff fc fc ff ff df ff ff ff
+  [   88] + 55.0481s (Δ 1729.0ms) fl=AR=0       WORKER_HB          C512=0x1002 hook_calls=95 ui=(1, 1, 0) busy=0 pl0=6 e00=0x10 df0=0x13 rec=0 ho=1 L0==L1:1
+  [   89] + 60.0531s (Δ 5005.0ms) fl=AR=0       WORKER_HB          C512=0x1002 hook_calls=97 ui=(1, 1, 0) busy=0 pl0=6 e00=0x10 df0=0x13 rec=0 ho=1 L0==L1:1
+  [   90] + 65.0581s (Δ 5005.0ms) fl=AR=0       WORKER_HB          C512=0x1002 hook_calls=98 ui=(1, 1, 0) busy=0 pl0=6 e00=0x10 df0=0x13 rec=0 ho=1 L0==L1:1
+  [   91] + 70.0631s (Δ 5005.0ms) fl=AR=0       WORKER_HB          C512=0x1002 hook_calls=98 ui=(1, 1, 0) busy=0 pl0=6 e00=0x10 df0=0x13 rec=0 ho=1 L0==L1:1
+  [   92] + 75.0681s (Δ 5005.0ms) fl=AR=0       WORKER_HB          C512=0x1002 hook_calls=98 ui=(1, 1, 0) busy=0 pl0=6 e00=0x10 df0=0x13 rec=0 ho=1 L0==L1:1
+  [   93] + 80.0731s (Δ 5005.0ms) fl=AR=0       WORKER_HB          C512=0x1002 hook_calls=98 ui=(1, 1, 0) busy=0 pl0=6 e00=0x10 df0=0x13 rec=0 ho=1 L0==L1:1
+  [   94] + 85.0781s (Δ 5005.0ms) fl=AR=0       WORKER_HB          C512=0x1002 hook_calls=98 ui=(1, 1, 0) busy=0 pl0=6 e00=0x10 df0=0x13 rec=0 ho=1 L0==L1:1
+  [   95] + 90.0831s (Δ 5005.0ms) fl=AR=0       WORKER_HB          C512=0x1002 hook_calls=98 ui=(1, 1, 0) busy=0 pl0=6 e00=0x10 df0=0x13 rec=0 ho=1 L0==L1:1
+  [   96] + 95.0881s (Δ 5005.0ms) fl=AR=0       WORKER_HB          C512=0x1002 hook_calls=98 ui=(1, 1, 0) busy=0 pl0=6 e00=0x10 df0=0x13 rec=0 ho=1 L0==L1:1
+  [   97] +100.0931s (Δ 5005.0ms) fl=AR=0       WORKER_HB          C512=0x1002 hook_calls=98 ui=(1, 1, 0) busy=0 pl0=6 e00=0x10 df0=0x13 rec=0 ho=1 L0==L1:1
+  [   98] +105.0981s (Δ 5005.0ms) fl=AR=0       WORKER_HB          C512=0x1002 hook_calls=98 ui=(1, 1, 0) busy=0 pl0=6 e00=0x10 df0=0x13 rec=0 ho=1 L0==L1:1
+  [   99] +110.1031s (Δ 5005.0ms) fl=AR=0       WORKER_HB          C512=0x1002 hook_calls=98 ui=(1, 1, 0) busy=0 pl0=6 e00=0x10 df0=0x13 rec=0 ho=1 L0==L1:1
+  [  100] +115.1081s (Δ 5005.0ms) fl=AR=0       WORKER_HB          C512=0x1002 hook_calls=98 ui=(1, 1, 0) busy=0 pl0=6 e00=0x10 df0=0x13 rec=0 ho=1 L0==L1:1
+  [  101] +120.1131s (Δ 5005.0ms) fl=AR=0       WORKER_HB          C512=0x1002 hook_calls=98 ui=(1, 1, 0) busy=0 pl0=6 e00=0x10 df0=0x13 rec=0 ho=1 L0==L1:1
+  [  102] +121.9771s (Δ 1864.0ms) fl=AR=0       SNAP(STATE_CHG) obs_opens=0 ho=1 r3_trip=0 wk=0 ar=0 op=0 dr=0 rq=0 init=1
+      UI: C512=0x1002 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1, 1, 1)
+      AVIO: comb=(0x00,0x00) de0=0x00 df0=0x00 e00=0x00 ch=[6, 6, 6, 6] pnd=[0, 0, 0, 0] ac30=0xf ac28/45/40/42/43=0/0/0/0/0
+      GFX/L0: ls0=1 3FAC=0 3030=0x10(is20=0) g1=1 g2=0 p07_stock=1 L0==L1:1 diffs=[] L1[09,0A,10,12,14]=(fb,ff,fb,fb,ff)
+      L0[00..20]: bfbc00bffffffffffffbfffffffffffffbfffbffff
+      drv_v9[0..8]: ff fc fc ff ff df ff ff ff
+  [  108] +125.1191s (Δ 3142.0ms) fl=AR=0       WORKER_HB          C512=0x1002 hook_calls=98 ui=(1, 1, 0) busy=0 pl0=6 e00=0x00 df0=0x00 rec=0 ho=1 L0==L1:1
+  [  109] +127.8380s (Δ 2718.9ms) fl=AR=0       KH_KEY_EDGE        PRS BACK held=[BACK] wk=0 ho=1 init=1 op=0 dr=0 rq=0 ar=0 db=0 sk=0
+  [  110] +127.8380s (Δ    0.0ms) fl=AR=0       KH_CHORD_Q1        W0_SKEW_ARM edge=[BACK] held=[BACK]
+  [  111] +127.9461s (Δ  108.1ms) fl=AR=0       SNAP(STATE_CHG) obs_opens=0 ho=1 r3_trip=0 wk=0 ar=0 op=0 dr=0 rq=0 init=1
+      UI: C512=0x1002 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1, 1, 1)
+      AVIO: comb=(0xb8,0xb8) de0=0x13 df0=0x13 e00=0x10 ch=[6, 6, 6, 6] pnd=[0, 0, 0, 0] ac30=0xf ac28/45/40/42/43=0/0/0/0/0
+      GFX/L0: ls0=1 3FAC=0 3030=0x10(is20=0) g1=1 g2=0 p07_stock=1 L0==L1:1 diffs=[] L1[09,0A,10,12,14]=(fb,ff,fb,fb,ff)
+      L0[00..20]: bfbcffbffffffffffffbfffffffffffffbfffbffff
+      drv_v9[0..8]: ff fc fc ff ff df ff ff ff
+  [  117] +128.3241s (Δ  378.0ms) fl=AR=2       R3_EVENT           STATE_CHG state=3 reason=0x31 trip=0 trip_cnt=0 open=0 deny=0
+  [  118] +128.3241s (Δ    0.0ms) fl=AR=2       WAKE_REQ           a0=0x0100 a1=0x00020000
+  [  119] +128.3241s (Δ    0.0ms) fl=AR=2       WAKE_GATE1         a0=0x0602 a1=0x00000101
+  [  120] +128.3241s (Δ    0.0ms) fl=AR=2       PLANE_ACT          a0=0x0001 a1=0x00000000
+  [  121] +128.3311s (Δ    7.0ms) fl=AR=2       R3_EVENT           STATE_CHG state=2 reason=0x21 trip=0 trip_cnt=0 open=0 deny=0
+  [  122] +128.3451s (Δ   14.0ms) fl=AR=2       WAKE_GATE_CHG      a0=0x0202 a1=0x00010003
+  [  123] +128.3591s (Δ   14.0ms) fl=AR=2       WAKE_GATE_CHG      a0=0x0602 a1=0x00010005
+  [  124] +128.3591s (Δ    0.0ms) fl=AR=2       WAKE_PLANE_END_RC  tier=2 wait=5 rc=[0, 0, 0, 0] ch_after=[6, 6, 6, 6]
+  [  125] +128.3591s (Δ    0.0ms) fl=AR=2       PLANE_ACT          a0=0x0002 a1=0x00000005
+  [  126] +128.3731s (Δ   14.0ms) fl=AR=2       SNAP(PRE_OBS_OPEN) obs_opens=0 ho=1 r3_trip=0 wk=0 ar=2 op=0 dr=0 rq=1 init=1
+      UI: C512=0x1002 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1, 1, 1)
+      AVIO: comb=(0xb8,0xb8) de0=0x13 df0=0x13 e00=0x10 ch=[0, 0, 0, 0] pnd=[0, 0, 0, 0] ac30=0xf ac28/45/40/42/43=0/0/0/0/0
+      GFX/L0: ls0=1 3FAC=0 3030=0x10(is20=0) g1=1 g2=0 p07_stock=1 L0==L1:1 diffs=[] L1[09,0A,10,12,14]=(fb,ff,fb,fb,ff)
+      L0[00..20]: bfbcffbffffffffffffbfffffffffffffbfffbffff
+      drv_v9[0..8]: ff fc fc ff ff df ff ff ff
+  [  132] +128.4235s (Δ   50.4ms) fl=OPEN,AR=2  OBS_OPEN           a0=0x0000 a1=0x00000003
+  [  133] +128.4401s (Δ   16.6ms) fl=OPEN,AR=2  SNAP(POST_OBS_OPEN) obs_opens=1 ho=1 r3_trip=0 wk=0 ar=2 op=1 dr=0 rq=1 init=1
+      UI: C512=0x1002 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1, 1, 1)
+      AVIO: comb=(0x00,0x00) de0=0x00 df0=0x00 e00=0x00 ch=[2, 6, 6, 6] pnd=[0, 0, 0, 0] ac30=0xe ac28/45/40/42/43=1/1/0/0/0
+      GFX/L0: ls0=4 3FAC=0 3030=0x20(is20=1) g1=1 g2=1 p07_stock=0 L0==L1:1 diffs=[] L1[09,0A,10,12,14]=(ff,04,be,ff,ff)
+      L0[00..20]: bfbcffbfffffffffffff04ffffffffffbeffffbbff
+      drv_v9[0..8]: ff fc fc ff ff ff ff ff ff
+  [  139] +129.0071s (Δ  567.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0200 a1=0x0000ff04
+  [  140] +129.5831s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0200 a1=0x0000ff04
+  [  141] +130.1591s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0600 a1=0x0000ff04
+  [  142] +130.7351s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0600 a1=0x0000ff04
+  [  143] +131.3111s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0200 a1=0x0000ff04
+  [  144] +131.8871s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0200 a1=0x0000ff04
+  [  145] +132.4631s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0600 a1=0x0000ff04
+  [  146] +133.0391s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0200 a1=0x0000ff04
+  [  147] +133.6151s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0200 a1=0x0000ff04
+  [  148] +134.1911s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0600 a1=0x0000ff04
+  [  149] +134.7671s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0600 a1=0x0000ff04
+  [  150] +135.3431s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0200 a1=0x0000ff04
+  [  151] +135.9191s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0200 a1=0x0000ff04
+  [  152] +136.4951s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0600 a1=0x0000ff04
+  [  153] +137.0711s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0600 a1=0x0000ff04
+  [  154] +137.6471s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0200 a1=0x0000ff04
+  [  155] +138.2231s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0600 a1=0x0000ff04
+  [  156] +138.7991s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0600 a1=0x0000ff04
+  [  157] +139.3751s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0200 a1=0x0000ff04
+  [  158] +139.9511s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0200 a1=0x0000ff04
+  [  159] +140.5271s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0600 a1=0x0000ff04
+  [  160] +141.1031s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0600 a1=0x0000ff04
+  [  161] +141.6791s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0200 a1=0x0000ff04
+  [  162] +142.2551s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0600 a1=0x0000ff04
+  [  163] +142.8311s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0600 a1=0x0000ff04
+  [  164] +143.4071s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0200 a1=0x0000ff04
+  [  165] +143.9831s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0200 a1=0x0000ff04
+  [  166] +144.5591s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0600 a1=0x0000ff04
+  [  167] +145.1351s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0600 a1=0x0000ff04
+  [  168] +145.7111s (Δ  576.0ms) fl=OPEN,AR=2  OSD_GUARD          a0=0x0200 a1=0x0000ff04
+  [  169] +145.7741s (Δ   63.0ms) fl=OPEN,AR=2  MENU_ACTION        CLOSE cur/rsn=1 mode=0x0000 ext=0x0080 mask=0x00000000
+  [  170] +145.8281s (Δ   54.0ms) fl=OPEN,AR=2  RESTORE_DETAIL     close_reason=1 fail_mask=0x00(OK) err=0x0 09=fb/fb 0A=ff/ff
+  [  171] +145.8281s (Δ    0.0ms) fl=-          OBS_CLOSE          a0=0x0001 a1=0x00000000
+  [  172] +145.8281s (Δ    0.0ms) fl=-          SNAP(POST_OBS_CLOSE) obs_opens=1 ho=1 r3_trip=0 wk=0 ar=1 op=0 dr=0 rq=0 init=1
+      UI: C512=0x1001 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1, 1, 1)
+      AVIO: comb=(0xb9,0xb9) de0=0x17 df0=0x00 e00=0x00 ch=[6, 6, 6, 6] pnd=[0, 0, 0, 0] ac30=0xf ac28/45/40/42/43=0/0/0/0/0
+      GFX/L0: ls0=1 3FAC=0 3030=0x20(is20=1) g1=1 g2=1 p07_stock=1 L0==L1:1 diffs=[] L1[09,0A,10,12,14]=(fb,ff,bb,bb,ff)
+      L0[00..20]: bfbdffbffffffffffffbffffffffffffbbffbbffff
+      drv_v9[0..8]: ff fc fc ff ff ff ff ff ff
+  [  178] +145.8281s (Δ    0.0ms) fl=-          R3_EVENT           STATE_CHG state=0 reason=0x20 trip=0 trip_cnt=0 open=0 deny=0
+  [  179] +128.3180s (Δ-17510.1ms) fl=AR=0       KH_KEY_EDGE        PRS Q held=[BACK|Q] wk=0 ho=1 init=1 op=0 dr=0 rq=0 ar=0 db=0 sk=0 [KH-drain reorder]
+  [  180] +128.3180s (Δ    0.0ms) fl=AR=0       KH_CHORD_Q1        W0_HIT_OVERLAP edge=[Q] held=[BACK|Q]
+  [  181] +128.9380s (Δ  620.0ms) fl=OPEN,AR=2  KH_KEY_EDGE        REL Q held=[BACK] wk=0 ho=1 init=1 op=1 dr=0 rq=0 ar=2 db=0 sk=0
+  [  182] +129.1180s (Δ  180.0ms) fl=OPEN,AR=2  KH_KEY_EDGE        REL BACK held=[none] wk=0 ho=1 init=1 op=1 dr=0 rq=0 ar=2 db=0 sk=0
+  [  183] +145.7687s (Δ16650.7ms) fl=OPEN,AR=2  KH_KEY_EDGE        PRS SHUTTER_H held=[SHUTTER_H] wk=0 ho=1 init=1 op=1 dr=0 rq=0 ar=2 db=0 sk=0
+  [  184] +145.8281s (Δ   59.4ms) fl=-          WORKER_HB          C512=0x1001 hook_calls=104 ui=(1, 1, 0) busy=0 pl0=6 e00=0x00 df0=0x00 rec=0 ho=1 L0==L1:1
+  [  185] +145.8281s (Δ    0.0ms) fl=-          SNAP(STATE_CHG) obs_opens=1 ho=1 r3_trip=0 wk=0 ar=1 op=0 dr=0 rq=0 init=1
+      UI: C512=0x1001 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1, 1, 1)
+      AVIO: comb=(0xb9,0xb9) de0=0x17 df0=0x00 e00=0x00 ch=[6, 6, 6, 6] pnd=[0, 0, 0, 0] ac30=0xf ac28/45/40/42/43=0/0/0/0/0
+      GFX/L0: ls0=1 3FAC=0 3030=0x20(is20=1) g1=1 g2=1 p07_stock=1 L0==L1:1 diffs=[] L1[09,0A,10,12,14]=(fb,ff,bb,bb,ff)
+      L0[00..20]: bfbdffbffffffffffffbffffffffffffbbffbbffff
+      drv_v9[0..8]: ff fc fc ff ff ff ff ff ff
+  [  191] +146.1081s (Δ  280.0ms) fl=-          SNAP(STATE_CHG) obs_opens=1 ho=1 r3_trip=0 wk=0 ar=1 op=0 dr=0 rq=0 init=1
+      UI: C512=0x1001 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1, 1, 1)
+      AVIO: comb=(0xb9,0xb9) de0=0x17 df0=0x17 e00=0x14 ch=[6, 6, 6, 6] pnd=[0, 0, 0, 0] ac30=0xf ac28/45/40/42/43=0/0/0/0/0
+      GFX/L0: ls0=1 3FAC=0 3030=0x20(is20=1) g1=1 g2=1 p07_stock=1 L0==L1:1 diffs=[] L1[09,0A,10,12,14]=(fb,ff,bb,bb,ff)
+      L0[00..20]: bfbdffbffffffffffffbffffffffffffbbffbbffff
+      drv_v9[0..8]: ff fc fc ff ff ff ff ff ff
+  [  197] +147.2887s (Δ 1180.6ms) fl=-          KH_KEY_EDGE        REL SHUTTER_H held=[none] wk=0 ho=1 init=1 op=0 dr=0 rq=0 ar=1 db=0 sk=0
+  [  198] +150.8321s (Δ 3543.4ms) fl=-          WORKER_HB          C512=0x1001 hook_calls=105 ui=(1, 1, 0) busy=0 pl0=6 e00=0x14 df0=0x17 rec=0 ho=1 L0==L1:1
+  [  199] +155.8371s (Δ 5005.0ms) fl=-          WORKER_HB          C512=0x1001 hook_calls=105 ui=(1, 1, 0) busy=0 pl0=6 e00=0x14 df0=0x17 rec=0 ho=1 L0==L1:1
+  [  200] +160.8421s (Δ 5005.0ms) fl=-          WORKER_HB          C512=0x1001 hook_calls=105 ui=(1, 1, 0) busy=0 pl0=6 e00=0x14 df0=0x17 rec=0 ho=1 L0==L1:1
+  [  201] +165.8471s (Δ 5005.0ms) fl=-          WORKER_HB          C512=0x1001 hook_calls=105 ui=(1, 1, 0) busy=0 pl0=6 e00=0x14 df0=0x17 rec=0 ho=1 L0==L1:1
+  [  202] +170.8521s (Δ 5005.0ms) fl=-          WORKER_HB          C512=0x1001 hook_calls=105 ui=(1, 1, 0) busy=0 pl0=6 e00=0x14 df0=0x17 rec=0 ho=1 L0==L1:1
+  [  203] +175.8571s (Δ 5005.0ms) fl=-          WORKER_HB          C512=0x1001 hook_calls=105 ui=(1, 1, 0) busy=0 pl0=6 e00=0x14 df0=0x17 rec=0 ho=1 L0==L1:1
+  [  204] +180.8621s (Δ 5005.0ms) fl=-          WORKER_HB          C512=0x1001 hook_calls=105 ui=(1, 1, 0) busy=0 pl0=6 e00=0x14 df0=0x17 rec=0 ho=1 L0==L1:1
+  [  205] +185.8671s (Δ 5005.0ms) fl=-          WORKER_HB          C512=0x1001 hook_calls=105 ui=(1, 1, 0) busy=0 pl0=6 e00=0x14 df0=0x17 rec=0 ho=1 L0==L1:1
+  [  206] +190.8721s (Δ 5005.0ms) fl=-          WORKER_HB          C512=0x1001 hook_calls=105 ui=(1, 1, 0) busy=0 pl0=6 e00=0x14 df0=0x17 rec=0 ho=1 L0==L1:1
+  [  207] +195.8771s (Δ 5005.0ms) fl=-          WORKER_HB          C512=0x1001 hook_calls=105 ui=(1, 1, 0) busy=0 pl0=6 e00=0x14 df0=0x17 rec=0 ho=1 L0==L1:1
+  [  208] +200.8821s (Δ 5005.0ms) fl=-          WORKER_HB          C512=0x1001 hook_calls=105 ui=(1, 1, 0) busy=0 pl0=6 e00=0x14 df0=0x17 rec=0 ho=1 L0==L1:1
+  [  209] +205.8871s (Δ 5005.0ms) fl=-          WORKER_HB          C512=0x1001 hook_calls=105 ui=(1, 1, 0) busy=0 pl0=6 e00=0x14 df0=0x17 rec=0 ho=1 L0==L1:1
+  [  210] +207.3101s (Δ 1423.0ms) fl=-          SNAP(STATE_CHG) obs_opens=1 ho=1 r3_trip=0 wk=0 ar=1 op=0 dr=0 rq=0 init=1
+      UI: C512=0x1001 busy=0 state=(1, 1, 0) rec=0 ISP_SM=(1, 1, 1)
+      AVIO: comb=(0x00,0x00) de0=0x00 df0=0x00 e00=0x00 ch=[6, 6, 6, 6] pnd=[0, 0, 0, 0] ac30=0xf ac28/45/40/42/43=0/0/0/0/0
+      GFX/L0: ls0=1 3FAC=0 3030=0x20(is20=1) g1=1 g2=1 p07_stock=1 L0==L1:1 diffs=[] L1[09,0A,10,12,14]=(fb,ff,bb,bb,ff)
+      L0[00..20]: bfbd00bffffffffffffbffffffffffffbbffbbffff
+      drv_v9[0..8]: ff fc fc ff ff ff ff ff ff
+  [  216] +210.8931s (Δ 3583.0ms) fl=-          WORKER_HB          C512=0x1001 hook_calls=105 ui=(1, 1, 0) busy=0 pl0=6 e00=0x00 df0=0x00 rec=0 ho=1 L0==L1:1
+  [  217] +215.8981s (Δ 5005.0ms) fl=-          WORKER_HB          C512=0x1001 hook_calls=105 ui=(1, 1, 0) busy=0 pl0=6 e00=0x00 df0=0x00 rec=0 ho=1 L0==L1:1
+  --- Summary Session #1 ---
+  wake_reqs=1 obs_opens=1 wake_drops=0 dbl_cancels=0 dbl_expires=0 dropped=0
+  kh_bypasses=0 top_blockers=[] stalls={}
+  open_fails=[] restore_fails=[] snaps_L0!=L1=0 r3_trips=0
+  seq_gaps=0 missing_records=0 ts_regressions=1 kh_reorders=1 l0b0_recovers=0 sd_errs=0 short_writes=0 shutdown_unhooks=0
