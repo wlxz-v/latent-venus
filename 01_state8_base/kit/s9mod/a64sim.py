@@ -185,6 +185,15 @@ def _is_reg(text: str) -> bool:
     return len(low) > 1 and low[0] in "xw" and low[1:].isdigit()
 
 
+def _imm_shifted(rest: list) -> int:
+    """add/sub 立即数：`#imm` 或 `#imm, lsl #12`（capstone 不折叠这个移位）。"""
+    value = _num(rest[0])
+    for extra in rest[1:]:
+        if "lsl" in extra:
+            value <<= _num(extra)
+    return value
+
+
 class Machine(object):
     """执行反汇编后的指令序列。
 
@@ -374,7 +383,7 @@ class Machine(object):
                     addend >>= _num(extra)
             self.put(target, base + addend)
         else:
-            self.put(target, base + _num(rest[0]))
+            self.put(target, base + _imm_shifted(rest))
         self.pc += 1
         return False
 
@@ -386,7 +395,7 @@ class Machine(object):
         if rest and rest[0].startswith(("x", "w")):
             self.put(target, base - self.get(_reg(rest[0])))
         else:
-            self.put(target, base - _num(rest[0]))
+            self.put(target, base - _imm_shifted(rest))
         self.pc += 1
         return False
 
@@ -505,10 +514,7 @@ class Machine(object):
             self.put(target, self.mem.read(address, 4))
         else:
             self.put(target, self.mem.read(address, 8))
-        # 后索引写回：`ldrb w7, [x2], #1` 读完要把基址往前推一格。
-        step = self._post_index(ops[1:])
-        if step:
-            self.put(_reg(base_text), (base + step) & 0xFFFFFFFFFFFFFFFF)
+        self._writeback(ops[1:], base_text, base, address)
         self.pc += 1
         return False
 
@@ -533,8 +539,24 @@ class Machine(object):
             self.mem.write(address, 8, value)
         else:
             self.mem.write(address, 4, value)
+        self._writeback(ops[1:], base_text, base, address)
         self.pc += 1
         return False
+
+    def _writeback(self, ops, base_text, base, address):
+        """基址写回。
+
+        后索引 `ldrb w7, [x2], #1`：基址加增量；前索引 `str w9, [sp, #-0x10]!`：
+        基址改成有效地址。漏掉前索引时 S9CORE 的重试计数器（压在新栈槽里）
+        会被下一个函数的 `str x30, [sp]` 覆盖，循环永不结束。
+        """
+        text = " ".join(part.strip() for part in ops)
+        if text.rstrip().endswith("!"):
+            self.put(_reg(base_text), address)
+            return
+        step = self._post_index(ops)
+        if step:
+            self.put(_reg(base_text), (base + step) & 0xFFFFFFFFFFFFFFFF)
 
     def _address(self, ops):
         """从操作数尾部取出 "[x10, #8]" 的基址寄存器与偏移。
